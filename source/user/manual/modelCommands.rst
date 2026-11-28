@@ -18,6 +18,7 @@ The following are the commands added to the interpreter to define the **finite e
    section
    model/geomTransf
    model/beamIntegration
+   model/frictionModel
    model/damping
    model/mass
    model/region
