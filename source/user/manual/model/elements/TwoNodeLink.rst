@@ -5,7 +5,17 @@ Two Node Link Element
 
 This command is used to construct a twoNodeLink element object, which is defined by two nodes. The element can have zero or non-zero length. It can have 1 to 6 degrees of freedom; only the transverse and rotational DOFs are coupled when the element has non-zero length. For non-zero length you can optionally specify how P-Delta moments (around local x and y) are distributed among moment at node i, moment at node j, and shear couple (the three ratios sum to 1), and the shear center as a fraction of the element length from node i. The element does not contribute to Rayleigh damping by default. For non-zero length the local x-axis is from nodal geometry unless ``-orient`` is given; for zero length the geometry is ignored and orientation vectors define the spring directions.
 
-.. function:: element twoNodeLink $eleTag $iNode $jNode -mat $matTags -dir $dirs <-orient $x1 $x2 $x3 $y1 $y2 $y3> <-pDelta $Mratios> <-shearDist $sDratios> <-doRayleigh> <-mass $m>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element twoNodeLink $eleTag $iNode $jNode -mat $matTags -dir $dirs <-orient $x1 $x2 $x3 $y1 $y2 $y3> <-pDelta $Mratios> <-shearDist $sDratios> <-doRayleigh> <-mass $m>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('twoNodeLink', eleTag, iNode, jNode, '-mat', *matTags, '-dir', *dirs, <'-orient', x1, x2, x3, y1, y2, y3>, <'-pDelta', *Mratios>, <'-shearDist', *sDratios>, <'-doRayleigh'>, <'-mass', m>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -24,7 +34,7 @@ This command is used to construct a twoNodeLink element object, which is defined
    $sDratios, |floatList|, "| center of rotation from iNode as fraction of length (2D: 1 value, 3D: [dy, dz]);
    | range 0 to 1; default [0.5, 0.5]"
    -doRayleigh, |string|, include Rayleigh damping (optional)
-   $m,        |float|,    element mass (optional, default = 0.0)
+   $m,        |float|, "element mass (optional, default = 0.0)"
 
 .. note::
 
@@ -38,9 +48,9 @@ The twoNodeLink can be thought of as a zeroLength element with length. Unlike ze
 
 .. seealso::
 
-   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/Two_Node_Link_Element>`_
+   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/Two_Node_Link_Element>`__
 
-   `Two Node Link's Awakening (Portwood Digital) <https://portwooddigital.com/2025/02/23/two-node-links-awakening/>`_ for more on comparison with zeroLength and flexural response.
+   `Two Node Link's Awakening (Portwood Digital) <https://portwooddigital.com/2025/02/23/two-node-links-awakening/>`__ for more on comparison with zeroLength and flexural response.
 
 .. admonition:: Example
 

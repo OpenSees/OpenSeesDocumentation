@@ -5,7 +5,17 @@ Tri31 Element
 
 This command constructs a constant-strain triangular element using three nodes and one integration point. The command name in OpenSees is ``Tri31`` or ``tri31``. Use with ``-ndm 2 -ndf 2``.
 
-.. function:: element Tri31 $eleTag $iNode $jNode $kNode $thick $type $matTag <$pressure $rho $b1 $b2>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element Tri31 $eleTag $iNode $jNode $kNode $thick $type $matTag <$pressure $rho $b1 $b2>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('Tri31', eleTag, iNode, jNode, kNode, thick, type, matTag, <pressure, rho, b1, b2>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

@@ -9,13 +9,17 @@ This command is used to construct a LehighJoint2D element object, which is a 2D 
 Command Lines
 """""""""""""""""""""""
 
-TCL:
+.. tabs::
 
-.. function:: element LehighJoint2D $eleTag $iNode $jNnode $kNode $lNode $matTag1 $matTag2 $matTag3 $matTag4 $matTag5 $matTag6 $matTag7 $matTag8 $matTag9
+   .. tab:: Tcl
 
-Python:
+      .. function:: element LehighJoint2D $eleTag $iNode $jNode $kNode $lNode $matTag1 $matTag2 $matTag3 $matTag4 $matTag5 $matTag6 $matTag7 $matTag8 $matTag9
 
-.. function:: element('LehighJoint2D', eleTag, iNode, jNode, kNode, lNode, matTag1, matTag2, matTag3, matTag4, matTag5, matTag6, matTag7, matTag8, matTag9)
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('LehighJoint2D', eleTag, iNode, jNode, kNode, lNode, matTag1, matTag2, matTag3, matTag4, matTag5, matTag6, matTag7, matTag8, matTag9)
 
 where:
 

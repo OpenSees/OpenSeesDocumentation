@@ -1,11 +1,19 @@
 .. _UniaxialSection:
 
-UniaxialSection
-^^^^^^^^^^^^^^^
+Uniaxial Section
+****************
 
-This command constructs a section with a single force-deformation component modeled by one uniaxial material. The command name in OpenSees is ``Uniaxial``.
+.. tabs::
 
-.. function:: section Uniaxial $secTag $matTag $code
+   .. tab:: Tcl
+
+      .. function:: section Uniaxial $secTag $matTag $code
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.section('Uniaxial', secTag, matTag, code)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -13,20 +21,35 @@ This command constructs a section with a single force-deformation component mode
 
    $secTag, |integer|, unique section tag
    $matTag, |integer|, tag of the uniaxial material
-   $code, |string|, section response component: ``P``, ``Mz``, ``My``, ``Vy``, ``Vz``, or ``T``
+   $code, |string|, "the response component the material is assigned to"
 
-.. admonition:: Example
 
-   1. **Tcl Code**
+.. rubric:: Discussion
 
-   .. code-block:: tcl
+This command is used to construct a section with a single response component, whose force-deformation response is that of a uniaxial material, e.g. a moment-curvature relationship.
 
-      section Uniaxial 1 3 Mz
+The response codes are **P** (axial force), **Mz** (moment about the local z axis), **My** (moment about the local y axis), **Vy** (shear along y), **Vz** (shear along z) and **T** (torsion).
 
-   2. **Python Code**
+.. note::
 
-   .. code-block:: python
+   #. **Generic1D** is another name for this section.
 
-      ops.section('Uniaxial', 1, 3, 'Mz')
+.. admonition:: Example:
+
+   The following example defines a section whose moment-curvature response about the local z axis is given by material **3**.
+
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            section Uniaxial 1 3 Mz
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.section('Uniaxial', 1, 3, 'Mz')
 
 Code Developed by: |mhs|

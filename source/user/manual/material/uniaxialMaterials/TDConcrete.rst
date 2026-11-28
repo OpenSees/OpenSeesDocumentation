@@ -3,7 +3,17 @@ TDConcrete
 
 This command is used to construct a uniaxial time-dependent concrete material object with linear behavior in compression, nonlinear behavior in tension (REF: Tamai et al., 1988) and creep and shrinkage according to ACI 209R-92.
 
-.. function:: uniaxialMaterial TDConcrete $matTag $fc $fct $Ec $beta $tD $epsshu $psish $Tcr $phiu $psicr1 $psicr2 $tcast
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial TDConcrete $matTag $fc $fct $Ec $beta $tD $epsshu $psish $Tcr $phiu $psicr1 $psicr2 $tcast
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('TDConcrete', matTag, fc, fct, Ec, beta, tD, epsshu, psish, Tcr, phiu, psicr1, psicr2, tcast)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"

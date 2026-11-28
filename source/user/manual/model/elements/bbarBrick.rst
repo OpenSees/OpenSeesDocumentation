@@ -1,13 +1,21 @@
-.. _bbarBrick::
+.. _bbarBrick:
 
 bbarBrick Element
 ^^^^^^^^^^^^^^^^^
 
 This command is used to construct an eight-node mixed volume/pressure brick element object, which uses a trilinear isoparametric formulation.
 
-.. admonition:: Command
+.. tabs::
 
-   **element bbarBrick $eleTag $node1 $node2 $node3 $node4 $node5 $node6 $node7 $node8 $matTag <$b1 $b2 $b3>**
+   .. tab:: Tcl
+
+      .. function:: element bbarBrick $eleTag $node1 $node2 $node3 $node4 $node5 $node6 $node7 $node8 $matTag <$b1 $b2 $b3> <-lumped>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('bbarBrick', eleTag, node1, node2, node3, node4, node5, node6, node7, node8, matTag, <b1, b2, b3>, <'-lumped'>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -17,6 +25,7 @@ This command is used to construct an eight-node mixed volume/pressure brick elem
    $node1 .. $node8, 8 |integer|, nodes of brick (ordered as shown in fig below)
    $matTag, |integer|, tag of nDMaterial
    $b1 $b2 $b3, |listFloat|, optional: body forces in global x y z directions
+   -lumped, |string|, "optional: use a lumped mass matrix (default = consistent mass matrix)"
 
 
 .. figure:: brick.png

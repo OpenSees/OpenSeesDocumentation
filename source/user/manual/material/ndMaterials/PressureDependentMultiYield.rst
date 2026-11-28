@@ -13,9 +13,18 @@ During the application of gravity load (and static loads if any), material behav
 
 The command to generate such a material
 
-.. admonition:: function
+.. tabs::
 
-   nDMaterial PressureDependMultiYield $tag $nd $rho $refShearModul $refBulkModul $frictionAng $peakShearStra $refPress $pressDependCoe $PTAng $contrac $dilat1 $dilat2 $liquefac1 $liquefac2 $liquefac3 <$noYieldSurf=20 <$r1 $Gs1 …> $e=0.6 $cs1=0.9 $cs2=0.02 $cs3=0.7 $pa=101 <$c=0.3>>
+   .. tab:: Tcl
+
+      .. function:: nDMaterial PressureDependMultiYield $tag $nd $rho $refShearModul $refBulkModul $frictionAng $peakShearStra $refPress $pressDependCoe $PTAng $contrac $dilat1 $dilat2 $liquefac1 $liquefac2 $liquefac3 <$noYieldSurf <$r1 $Gs1 ...> $e $cs1 $cs2 $cs3 $pa <$c>>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('PressureDependMultiYield', tag, nd, rho, refShearModul, refBulkModul, frictionAng, peakShearStra, refPress, pressDependCoe, PTAng, contrac, dilat1, dilat2, liquefac1, liquefac2, liquefac3, <noYieldSurf, <r1, Gs1, ...>, e, cs1, cs2, cs3, pa, <c>>)
+
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"

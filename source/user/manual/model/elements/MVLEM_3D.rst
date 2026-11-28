@@ -1,4 +1,4 @@
-.. _MVLEM_3D::
+.. _MVLEM_3D:
 
 MVLEM_3D Element
 ^^^^^^^^^^^^^^^^
@@ -12,7 +12,7 @@ MVLEM_3D Element
 Description
 ################
 
-The MVLEM_3D model (Figure 1a) is a three-dimensional four-node element with 24 DOFs for nonlinear analysis of flexure-controlled non-rectangular reinforced concrete walls subjected to multidirectional loading. The model is an extension of the two-dimensional, two-node Multiple-Vertical-Line-Element-Model (`MVLEM <https://opensees.berkeley.edu/wiki/index.php/MVLEM_-_Multiple-Vertical-Line-Element-Model_for_RC_Walls>`_). The baseline MVLEM, which is essentially a line element for rectangular walls subjected to in-plane loading, is extended to a three-dimensional model formulation by: 1) applying geometric transformation of the element in-plane degrees of freedom that convert it into a four-node element formulation (Figure 1b), as well as by incorporating linear elastic out-of-plane behavior based on the Kirchhoff plate theory (Figure 1c). The in-plane and the out-of-plane element behaviors are uncoupled in the present model.
+The MVLEM_3D model (Figure 1a) is a three-dimensional four-node element with 24 DOFs for nonlinear analysis of flexure-controlled non-rectangular reinforced concrete walls subjected to multidirectional loading. The model is an extension of the two-dimensional, two-node Multiple-Vertical-Line-Element-Model (`MVLEM <https://opensees.berkeley.edu/wiki/index.php/MVLEM_-_Multiple-Vertical-Line-Element-Model_for_RC_Walls>`__). The baseline MVLEM, which is essentially a line element for rectangular walls subjected to in-plane loading, is extended to a three-dimensional model formulation by: 1) applying geometric transformation of the element in-plane degrees of freedom that convert it into a four-node element formulation (Figure 1b), as well as by incorporating linear elastic out-of-plane behavior based on the Kirchhoff plate theory (Figure 1c). The in-plane and the out-of-plane element behaviors are uncoupled in the present model.
 
 This element shall be used in Domain defined with **-ndm 3 -ndf 6**.
 
@@ -25,9 +25,17 @@ This element shall be used in Domain defined with **-ndm 3 -ndf 6**.
 Input Parameters
 ################
 
-.. admonition:: Command
+.. tabs::
 
-   element MVLEM_3D eleTag iNode jNode kNode lNode m -thick {Thicknesses} -width {Widths} -rho {Reinforcing_ratios} -matConcrete {Concrete_tags} -matSteel {Steel_tags} -matShear {Shear_tag} <-CoR c> <-ThickMod tMod> <-Poisson Nu> <-Density Dens>
+   .. tab:: Tcl
+
+      .. function:: element MVLEM_3D $eleTag $iNode $jNode $kNode $lNode $m -thick $thicknesses -width $widths -rho $rhos -matConcrete $concTags -matSteel $steelTags -matShear $shearTag <-CoR $c> <-ThickMod $tMod> <-Poisson $Nu> <-Density $Dens>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('MVLEM_3D', eleTag, iNode, jNode, kNode, lNode, m, '-thick', *thicknesses, '-width', *widths, '-rho', *rhos, '-matConcrete', *concTags, '-matSteel', *steelTags, '-matShear', shearTag, <'-CoR', c>, <'-ThickMod', tMod>, <'-Poisson', Nu>, <'-Density', Dens>)
 
 .. csv-table:: 
    :header: "Parameter", "Type", "Description"
@@ -66,12 +74,12 @@ The following recorders are available with the MVLEM_3D element.
 OpenSeesPy Documentation
 ########################
 
-OpenSeesPy user documetation for the MVLEM_3D element can be accessed from `HERE <https://openseespydoc.readthedocs.io/en/latest/src/MVLEM_3D.html>`_.
+OpenSeesPy user documetation for the MVLEM_3D element can be accessed from `HERE <https://openseespydoc.readthedocs.io/en/latest/src/MVLEM_3D.html>`__.
 
 Example
 #######
 
-Specimen TUB (Beyer et al. 2008) is analyzed using the MVLEM_3D. Figure 2a shows the photo of the test specimen and the multidirectional displacement pattern applied at the top of the wall, while Figure 2b-c show the MVLEM_3D model of specimen TUB. Tcl Input files can be downloaded from `MVLEM-3D GitHub Page <https://github.com/kkolozvari/MVLEM-3D>`_.
+Specimen TUB (Beyer et al. 2008) is analyzed using the MVLEM_3D. Figure 2a shows the photo of the test specimen and the multidirectional displacement pattern applied at the top of the wall, while Figure 2b-c show the MVLEM_3D model of specimen TUB. Tcl Input files can be downloaded from `MVLEM-3D GitHub Page <https://github.com/kkolozvari/MVLEM-3D>`__.
 
 .. figure:: figures/MVLEM/MVLEM_3D_TUB_model.jpg
 	:align: center
@@ -96,4 +104,4 @@ Figure 4 compares experimentally measured and analytically predicted load deform
 References
 ##########
 
-K. Kolozvari, K. Kalbasi, K. Orakcal & J. W. Wallace, "Three-Dimensional Model for Nonlinear Analysis of Slender Flanged Reinforced Concrete Walls", Engineering Structures, `Volume 236, 1 June 2021, 112105 <https://doi.org/10.1016/j.engstruct.2021.112105>`_.
+K. Kolozvari, K. Kalbasi, K. Orakcal & J. W. Wallace, "Three-Dimensional Model for Nonlinear Analysis of Slender Flanged Reinforced Concrete Walls", Engineering Structures, `Volume 236, 1 June 2021, 112105 <https://doi.org/10.1016/j.engstruct.2021.112105>`__.

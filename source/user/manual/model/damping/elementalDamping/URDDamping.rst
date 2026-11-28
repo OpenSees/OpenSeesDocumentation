@@ -2,32 +2,43 @@
 .. _URDDamping:
 
 Universal Rate-Dependent (URD) Damping
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**************************************
 
-This command is used to construct a universal rate-dependent damping model.
+This command is used to construct a universal rate-dependent damping model, which can approximate an arbitrary relationship between damping and frequency [1]_.
 
 Two ways to define URD damping are provided.
 
 **Approach 1**  Only the target loss factor distribution is used. The command will calculate the best approximation using the least-squares approach. More details are provided in `reference [1] <http://dx.doi.org/10.1016/j.engstruct.2022.113894>`_.
 
-.. function:: damping URD $dampingTag $n $freq1 $lossFactor1 … $freqn $lossFactorn <-tol $Tlrnc> <-activateTime $Ta> <-deactivateTime $Td> <-fact $tsTagScaleFactorVsTime> <-print>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: damping URD $dampingTag $n $freq1 $lossFactor1 ... $freqn $lossFactorn <-tol $tol> <-iter $maxIter> <-activateTime $Ta> <-deactivateTime $Td> <-fact $tsTag> <-print>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.damping('URD', dampingTag, n, freq1, lossFactor1, ..., freqn, lossFactorn, '-tol', tol, '-iter', maxIter, '-activateTime', Ta, '-deactivateTime', Td, '-factor', tsTag, '-print')
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $dampingTag, |integer|, integer tag identifying damping
-   $n, |integer|, dimension of the frequency–loss factor pairs
-   $fj, |float|, frequency of the **j** th frequency–loss factor pair (in units of T^−1)
-   $lossFactorj, |float|, loss factor of the **j** th frequency–loss factor pair
-   $Tlrnc, |float|, tolerance criteria (relative error) used when calculating the best approximation (optional: default is 0.05)
-   $Ta, |float|, time when the damping is activated
-   $Td, |float|, time when the damping is deactivated
-   $tsTagScaleFactorVsTime, |integer|, time series tag identifying the scale factor of the damping versus time
-   -print, |string|, argument to print the calculated optimal parameters for the URD damping
+   $dampingTag, |integer|, unique tag among damping objects
+   $n, |integer|, number of frequency - loss factor pairs
+   $freqj, |float|, "frequency of the **j** th pair, in cycles per unit time (e.g. Hz)"
+   $lossFactorj, |float|, loss factor at the **j** th frequency
+   $tol, |float|, "tolerance (relative error) used when calculating the best approximation (optional: default = 0.05)"
+   $maxIter, |integer|, "maximum number of iterations used when calculating the best approximation (optional: default = 100)"
+   $Ta, |float|, time at which the damping starts to act (optional: default = 0.0)
+   $Td, |float|, time at which the damping stops acting (optional: default = no end)
+   $tsTag, |integer|, "tag of a time series whose value scales the damping over time (optional). In Python the option is **-factor**; in Tcl **-fact** or **-factor**"
+   -print, |string|, print the optimal parameters calculated for the URD damping (optional)
    
 
-.. admonition:: NOTE    
+.. note::
 
    The loss factor can be set to twice the viscous damping ratio. For example, if a viscous damping ratio of 0.05 is to be used, then the loss factor would be 2 * 0.05 = 0.1.
    
@@ -42,21 +53,31 @@ Two ways to define URD damping are provided.
 	
 **Approach 2**  Optimal parameters for URD damping are used. These parameters may be obtained using Matlab and other software to achieve the best approximation. More details are provided in `reference [1] <http://dx.doi.org/10.1016/j.engstruct.2022.113894>`_.
 
-.. function:: damping URDbeta $dampingTag $nc $fc_1 $beta_1 … $fc_nc $beta_nc <-activateTime $Ta> <-deactivateTime $Td> <-fact $tsTagScaleFactorVsTime>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: damping URDbeta $dampingTag $nc $fc_1 $beta_1 ... $fc_nc $beta_nc <-activateTime $Ta> <-deactivateTime $Td> <-fact $tsTag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.damping('URDbeta', dampingTag, nc, fc_1, beta_1, ..., fc_nc, beta_nc, '-activateTime', Ta, '-deactivateTime', Td, '-factor', tsTag)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $dampingTag, |integer|, integer tag identifying damping
-   $nc, |integer|, dimension of vector **beta_opt**
-   $fc_j, |float|, the **j** th cutoff frequency (in units of T^−1)
-   $beta_j, |float|, **j** th term of the adjustment factor **beta_opt**
-   $Ta, |float|, time when the damping is activated
-   $Td, |float|, time when the damping is deactivated
-   $tsTagScaleFactorVsTime, |integer|, time series tag identifying the scale factor of the damping versus time
+   $dampingTag, |integer|, unique tag among damping objects
+   $nc, |integer|, number of terms of the vector **beta_opt**
+   $fc_j, |float|, "the **j** th cutoff frequency, in cycles per unit time (e.g. Hz)"
+   $beta_j, |float|, the **j** th term of the adjustment factor **beta_opt**
+   $Ta, |float|, time at which the damping starts to act (optional: default = 0.0)
+   $Td, |float|, time at which the damping stops acting (optional: default = no end)
+   $tsTag, |integer|, "tag of a time series whose value scales the damping over time (optional). In Python the option is **-factor**; in Tcl **-fact** or **-factor**"
    
-.. admonition:: NOTE    
+.. note::
     
 	The loss factor at frequency `f` is:
 	
@@ -68,7 +89,7 @@ Two ways to define URD damping are provided.
 
 
 	
-.. admonition:: Example 
+.. admonition:: Example:
 
    The following shows several examples to construct universal rate-dependent damping models with different target damping-frequency relation.
 
@@ -98,7 +119,7 @@ Two ways to define URD damping are provided.
 		URD Damping
 
 		
-   The following is an example for an SDOF system.
+   The following is a complete Tcl example for an SDOF system.
 
    .. literalinclude:: URDDamping.tcl
       :language: tcl

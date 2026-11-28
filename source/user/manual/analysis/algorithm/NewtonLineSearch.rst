@@ -1,44 +1,76 @@
 .. _NewtonLineSearch:
 
 Newton Line Search Algorithm
-----------------
-This command is used to construct a NewtonLineSearch algorithm object which introduces line search to the Newton-Raphson algorithm to solve the nonlinear residual equation. Line search increases the effectiveness of the Newton method when convergence is slow due to roughness of the residual. The command is of the following form: 
+****************************
 
-.. function:: algorithm NewtonLineSearch <-type $typeSearch> <-tol $tol> <-maxIter $maxIter> <-minEta $minEta> <-maxEta $maxEta> <-factorOnce>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: algorithm NewtonLineSearch <-type $typeSearch> <-tol $tol> <-maxIter $maxIter> <-minEta $minEta> <-maxEta $maxEta> <-pFlag $pFlag> <-factorOnce>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.algorithm('NewtonLineSearch', '-type', typeSearch, '-tol', tol, '-maxIter', maxIter, '-minEta', minEta, '-maxEta', maxEta, '-pFlag', pFlag, '-factorOnce')
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $typeSearch, |string|,  Line Search Algorithm. Optional Default is InitialInterpolated. Valid Types are: Bisection Secant RegulaFalsi
-   InitialInterpolated.
-   $tol, |float|,  tolerance for search. optional. The default is 0.8.
-   $maxIter, |integer|, maximum number of iteration to try. The default is 10.
-   $minEta, |float|, a minimum :math:`\eta` value. Optional; The default is 0.1
-   $maxEta, |float|, a maximum :math:`\eta` value. Optional; The default is 10.0
-   -factorOnce, |string|, optional flag to assemble and factor the current tangent on the first Newton iteration of the first analysis step, keep it fixed in later iterations and later steps, and update it only after a domain change (for example, nodes or elements added or removed).
+   $typeSearch, |string|, "line search algorithm: **InitialInterpolated**, **Bisection**, **Secant** or **RegulaFalsi** (also **LinearInterpolated**) (optional: default = InitialInterpolated)"
+   $tol, |float|, "tolerance for the line search (optional: default = 0.8)"
+   $maxIter, |integer|, "maximum number of line search iterations (optional: default = 10)"
+   $minEta, |float|, "minimum value of :math:`\eta` (optional: default = 0.1)"
+   $maxEta, |float|, "maximum value of :math:`\eta` (optional: default = 10.0)"
+   $pFlag, |integer|, "flag controlling the output printed by the line search (optional: default = 1)"
+   -factorOnce, |string|, "assemble and factor the current tangent in the first iteration of the first step, and keep it for all later iterations and steps, until the domain changes, e.g. nodes or elements are added or removed (optional)"
+
+
+.. rubric:: Discussion
+
+This command is used to construct a NewtonLineSearch algorithm, which adds a line search to the :ref:`Newton` method. A line search makes the Newton method more effective when convergence is slow because the residual is rough.
+
+The rationale behind line search is that:
+
+#. The direction :math:`\delta\mathbf{U}` found by the Newton-Raphson method is often a good direction, but the step size is not.
+#. It is cheaper to compute the residual at several points along :math:`\delta\mathbf{U}` than to form and factor a new tangent.
+
+In NewtonLineSearch, the Newton-Raphson method is used to compute :math:`\delta\mathbf{U}`, but the update is modified to
+
+.. math::
+
+   \mathbf{U}_{n+1} = \mathbf{U}_n + \eta \, \delta\mathbf{U}
+
+The line search algorithms use different root-finding methods to find :math:`\eta`, a root of the function
+
+.. math::
+
+   s(\eta) = \delta\mathbf{U}^T \, \mathbf{R}(\mathbf{U}_n + \eta \, \delta\mathbf{U})
+
+with :math:`s(0) = \delta\mathbf{U}^T \, \mathbf{R}(\mathbf{U}_n)`. The search stops when :math:`|s(\eta)| < tol \, |s(0)|`.
 
 .. note::
 
-   Newton line search normally reforms the current tangent every Newton iteration. ``-factorOnce`` keeps the tangent from the first iteration fixed thereafter.
+   Newton line search normally forms the current tangent in every iteration. ``-factorOnce`` keeps the tangent of the first iteration for all later iterations and steps.
 
-Theory
-^^^^^^^^^^^^^^
+.. admonition:: Example:
 
-The rationale behind line search is that:
-    1. The direction behind :math:`\delta_U` found by the Newton-Raphson method is often a good direction, but the step size :math:`\Delta_U` is not.
-    2. It is cheaper to compute the residual for several point along :math:`\Delta_U` rather than form and factor a new system Jacobian.
+   The following example creates a NewtonLineSearch algorithm using a bisection line search.
 
-In NewtonLineSearch, the regular Newton-Raphson method is used to compute the :math:`\Delta_U` but the update that is used is modified.. The modified update is:
+   .. tabs::
 
-:math:`U_{n+1} = U_n + \eta \delta_U`
+      .. tab:: Tcl
 
+         .. code-block:: tcl
 
-The different line search algorithms use different root finding methods to obtain <math>\eta\,\!</math>, a root to the function <math>s(\eta)</math> defined as: 
+            algorithm NewtonLineSearch -type Bisection
 
-:math:`s_\eta = \delta_U R(U_{n} + \eta \delta_U)`
+      .. tab:: Python
 
-with
-:math:`s_0 = \delta-U R(U_n)`
+         .. code-block:: python
+
+            ops.algorithm('NewtonLineSearch', '-type', 'Bisection')
 
 Code Developed by: |fmk|

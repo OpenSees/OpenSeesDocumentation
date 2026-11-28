@@ -1,4 +1,4 @@
-.. _MEFI::
+.. _MEFI:
 
 MEFI Element
 ^^^^^^^^^^^^^^^^^^^^
@@ -19,33 +19,25 @@ This command is used to construct a MEFI element object for two-dimensional prob
   
 .. tabs::
 
-  .. tab:: Tcl
+   .. tab:: Tcl
 
-     .. function:: element MEFI $eleTag $iNode $jNode $kNode $lNode $numFib -width $widths -sec $secTags
+      .. function:: element MEFI $eleTag $iNode $jNode $kNode $lNode $numFib -width $widths -sec $secTags
 
-     .. csv-table::
-		:header: "Argument", "Type", "Description"
-		:widths: 25, 10, 40
+   .. tab:: Python
 
-		 "$eleTag",     						"*integer*", 	"unique element object tag"
-		 "$iNode $jNode $kNode $lNode", 		"*integer*", 	"element node tags defined in counterclockwise direction"
-		 "$numFib",								"*integer*", 	"number of element macro-fibers"
-		 "$widths",								"*list float*", "a list of *numFib* macro-fiber widths"
-		 "$secTags",    						"*list int*", 	"a list of *numFib* macro-fiber section tags"
-		    
-  .. tab:: OpenSeesPy
+      .. code-block:: python
 
-   .. function:: element('MEFI', eleTag, *eleNodes, numFib, '-width', *widths, '-sec', *secTags)
+         ops.element('MEFI', eleTag, iNode, jNode, kNode, lNode, numFib, '-width', *widths, '-sec', *secTags)
 
-   .. csv-table::
-      :header: "Argument", "Type", "Description"
-      :widths: 25, 10, 40
+.. csv-table::
+   :header: "Argument", "Type", "Description"
+   :widths: 25, 10, 40
 
-      "``eleTag``",     "*integer*",      "unique element object tag"
-      "``eleNodes``",   "*list(int)*",    "list of four node tags defined in counterclockwise direction"
-      "``numFib``",     "*integer*",      "number of element macro-fibers"
-      "``widths``",     "*list(float)*",  "a list of *numFib* macro-fiber widths"
-      "``secTags``",    "*list(int)*",    "a list of *numFib* macro-fiber section tags"
+   "$eleTag", |integer|, "unique element object tag"
+   "$iNode $jNode $kNode $lNode", |integer|, "element node tags defined in counterclockwise direction"
+   "$numFib", |integer|, "number of element macro-fibers"
+   "$widths", |listFloat|, "a list of *numFib* macro-fiber widths"
+   "$secTags", |listInt|, "a list of *numFib* macro-fiber section tags"
 
 
 The three-dimensional Membrane Fiber element (MEFI_3D) is a four-node element with six degrees of freedom (DOFs) per node: three translational DOFs and three rotational DOFs.
@@ -65,39 +57,29 @@ This command is used to construct a MEFI element object for three-dimensional pr
   
 .. tabs::
 
-  .. tab:: Tcl
+   .. tab:: Tcl
 
-     .. function:: element MEFI $eleTag $iNode $jNode $kNode $lNode $numFib -width $widths -sec $secTags <-thickMod $thickMod> <-poisson $poisson>
+      .. function:: element MEFI $eleTag $iNode $jNode $kNode $lNode $numFib -width $widths -sec $secTags <-thickMod $thickMod> <-poisson $poisson>
 
-     .. csv-table::
-		:header: "Argument", "Type", "Description"
-		:widths: 25, 10, 40
+   .. tab:: Python
 
-		 "$eleTag",     						"*integer*", 	"unique element object tag"
-		 "$iNode $jNode $kNode $lNode", 		"*integer*", 	"element node tags defined in counterclockwise direction"
-		 "$numFib",								"*integer*", 	"number of element macro-fibers"
-		 "$widths",								"*list float*", "a list of *numFib* macro-fiber widths"
-		 "$secTags",    						"*list int*", 	"a list of *numFib* macro-fiber section tags"
-		 "$thickMod",    						"*float*", 		"thickness modification factor for out-of-plane bending (optional, default = 0.63)"
-		 "$poisson",    						"*float*", 		"Poisson's ratio for out-of-plane bending (optional; default = 0.25)"
-		    
-  .. tab:: OpenSeesPy
+      .. code-block:: python
 
-   .. function:: element('MEFI', eleTag, *eleNodes, numFib, '-width', *widths, '-sec', *secTags, '-thickMod', thickMod, '-poisson', poisson)
+         ops.element('MEFI', eleTag, iNode, jNode, kNode, lNode, numFib, '-width', *widths, '-sec', *secTags, <'-thickMod', thickMod>, <'-poisson', poisson>)
 
-   .. csv-table::
-      :header: "Argument", "Type", "Description"
-      :widths: 25, 10, 40
+.. csv-table::
+   :header: "Argument", "Type", "Description"
+   :widths: 25, 10, 40
 
-      "``eleTag``",     "*integer*",      "unique element object tag"
-      "``eleNodes``",   "*list(int)*",    "list of four node tags defined in counterclockwise direction"
-      "``numFib``",     "*integer*",      "number of element macro-fibers"
-      "``widths``",     "*list(float)*",  "a list of *numFib* macro-fiber widths"
-      "``secTags``",    "*list(int)*",    "a list of *numFib* macro-fiber section tags"
-      "``thickMod``",   "*float*",         "thickness modification factor for out-of-plane bending (optional, default = 0.63)"
-      "``poisson``",    "*float*",         "Poisson's ratio for out-of-plane bending (optional; default = 0.25)"
+   "$eleTag", |integer|, "unique element object tag"
+   "$iNode $jNode $kNode $lNode", |integer|, "element node tags defined in counterclockwise direction"
+   "$numFib", |integer|, "number of element macro-fibers"
+   "$widths", |listFloat|, "a list of *numFib* macro-fiber widths"
+   "$secTags", |listInt|, "a list of *numFib* macro-fiber section tags"
+   "$thickMod", |float|, "thickness modification factor for out-of-plane bending (optional, default = 0.63)"
+   "$poisson", |float|, "Poisson's ratio for out-of-plane bending (optional; default = 0.25)"
 
-   
+
 The following recorders are available with the MEFI element.
 
 .. csv-table:: 
@@ -115,7 +97,7 @@ The following recorders are available with the MEFI element.
    | 2. ``widths`` and ``secTags`` must have length ``numFib``.
    | 3. Nodes must be defined in counterclockwise order.
    | 4. The sum of ``widths`` should equal the element width.
-   | 5. For additional information please visit `MEFI GitHub Page <https://github.com/carloslopezolea/MEFI>`_
+   | 5. For additional information please visit `MEFI GitHub Page <https://github.com/carloslopezolea/MEFI>`__
    
 .. admonition:: Command Example
 
@@ -135,7 +117,7 @@ The following recorders are available with the MEFI element.
    
 .. admonition:: Pushover Example 
 
-   The following example creates a pushover analysis for a reinforced concrete wall. The example is based on specimen RW-A20-P10-S38 tested by Tran and Wallace (`2012 <https://escholarship.org/uc/item/1538q2p8>`_).
+   The following example creates a pushover analysis for a reinforced concrete wall. The example is based on specimen RW-A20-P10-S38 tested by Tran and Wallace (`2012 <https://escholarship.org/uc/item/1538q2p8>`__).
 
    1. **Tcl Code**
 
@@ -300,7 +282,7 @@ The following recorders are available with the MEFI element.
    
 **REFERENCES:**
 
-#. López, C. N., Rojas, F., & Massone, L. M. (2022). Membrane fiber element for reinforced concrete walls – the benefits of macro and micro modeling approaches. Engineering Structures, 254, 113819. (`link <https://www.sciencedirect.com/science/article/abs/pii/S0141029621018897>`_).
-#. Suquillo, B., Rojas, F., López, C. et al. MEFI-3D: a membrane fiber element for non-planar reinforced concrete structural walls. Bull Earthquake Eng 24, 211–238 (2026). (`link <https://link.springer.com/article/10.1007/s10518-025-02204-y>`_).
+#. López, C. N., Rojas, F., & Massone, L. M. (2022). Membrane fiber element for reinforced concrete walls – the benefits of macro and micro modeling approaches. Engineering Structures, 254, 113819. (`link <https://www.sciencedirect.com/science/article/abs/pii/S0141029621018897>`__).
+#. Suquillo, B., Rojas, F., López, C. et al. MEFI-3D: a membrane fiber element for non-planar reinforced concrete structural walls. Bull Earthquake Eng 24, 211–238 (2026). (`link <https://link.springer.com/article/10.1007/s10518-025-02204-y>`__).
 
 **Code Developed by:** `C. N. López <mailto:carloslopezolea@ug.uchile.cl>`_

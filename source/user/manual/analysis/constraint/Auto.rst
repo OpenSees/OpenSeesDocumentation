@@ -1,55 +1,74 @@
 .. _AutoConstraintHandler:
 
+.. _constraintsAuto:
+
 Auto Constraint Handler
-^^^^^^^^^^^^^^^^^^^^^^^
+***********************
 
-| This command is used to construct an Auto constraint handler.
-| This handler combines the advantages of both the Transformation and the Penalty methods.
-| In the current implementation, single-point constraints are handled with the Transformation method, while multi-point constraints are handled with the Penalty method.
-| The following is the command to construct such a constraint handler:
+.. tabs::
 
-.. function:: constraints Auto <-verbose> <-autoPenalty $oom> <-userPenalty $userPenalty>
+   .. tab:: Tcl
+
+      .. function:: constraints Auto <-verbose> <-autoPenalty $oom> <-userPenalty $userPenalty>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.constraints('Auto', '-verbose', '-autoPenalty', oom, '-userPenalty', userPenalty)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-     -verbose, |string|, "(optional, default = not-defined) If defined, OpenSees will report some debug information."
-     -autoPenalty $oom, |string| + |float|, "(optional, default = -autoPenalty defined, oom = 3). With this option, each multi-point constraint will be assigned an automatic penalty value :math:`\alpha_M=10^{koom + oom}`, where :math:`koom=round(\log_{10}(K))` is the approximate order-of-magnitute of the (initial) stiffness matrix at the nodes involved in the multi-point constraint."
-     -userPenalty $userPenalty, |string| + |float|, "(optional, default = note-defined). If defined, a uniform penalty parameter :math:`\alpha_M=userPenalty` will be used for all multi-point constraints"
-
-.. admonition:: Example 1
-
-   The following example shows how to construct an Auto Method constraint handler with the default settings: automatic penalty values computed for each multi-point constraints
-
-   1. **Tcl Code**
-
-   .. code-block:: tcl
-
-      constraints Auto
+   -verbose, |string|, "print information about the penalty values used (optional)"
+   $oom, |float|, "with **-autoPenalty**, each multi-point constraint is given an automatic penalty value :math:`\alpha_M = 10^{koom + oom}`, where :math:`koom = round(\log_{10}(K))` is the approximate order of magnitude of the (initial) stiffness at the nodes of the constraint (optional: default = 3)"
+   $userPenalty, |float|, "with **-userPenalty**, the same penalty value :math:`\alpha_M` is used for all multi-point constraints (optional)"
 
 
-   2. **Python Code**
+.. rubric:: Discussion
 
-   .. code-block:: python
+This command is used to construct an Auto constraint handler, which combines the advantages of the :ref:`constraintsTransformation` and :ref:`constraintsPenalty` methods: single-point constraints are handled with the transformation method, and multi-point constraints with the penalty method. By default the penalty value of each multi-point constraint is chosen automatically, from the stiffness at the nodes it connects.
 
-      constraints('Auto')
+.. note::
 
-.. admonition:: Example 2
+   #. **-autoPenalty** (the default) and **-userPenalty** cannot both be given.
+   #. With the automatic penalty values, the penalty factor does not have to be chosen by hand, and is scaled to the stiffness of each part of the model.
 
-   The following example shows how to construct an Auto Method constraint handler with extra settings to print debug information (-verbose) and to compute penalty values for each constraints as 4 order-of-magnitute larger than the stiffness found on the nodes involved in each multi-point constraint.
+.. admonition:: Example 1:
 
-   1. **Tcl Code**
+   The following example creates an Auto constraint handler with the default settings, i.e. automatic penalty values for each multi-point constraint.
 
-   .. code-block:: tcl
+   .. tabs::
 
-      constraints Auto -verbose -autoPenalty 4
+      .. tab:: Tcl
 
+         .. code-block:: tcl
 
-   2. **Python Code**
+            constraints Auto
 
-   .. code-block:: python
+      .. tab:: Python
 
-      constraints('Auto', '-verbose', '-autoPenalty', 4)
+         .. code-block:: python
+
+            ops.constraints('Auto')
+
+.. admonition:: Example 2:
+
+   The following example creates an Auto constraint handler that prints information (**-verbose**) and uses penalty values **4** orders of magnitude larger than the stiffness at the nodes of each multi-point constraint.
+
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            constraints Auto -verbose -autoPenalty 4
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.constraints('Auto', '-verbose', '-autoPenalty', 4)
 
 Code Developed by: **Massimo Petracca** at ASDEA Software, Italy.

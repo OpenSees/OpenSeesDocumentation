@@ -5,7 +5,17 @@ ShellNLDKGT Element
 
 This command constructs a three-node triangular shell element with geometric nonlinearity based on the updated Lagrangian formulation. It extends the :ref:`ShellDKGT` element for large-deformation analysis. Use with ``-ndm 3 -ndf 6``.
 
-.. function:: element ShellNLDKGT $eleTag $iNode $jNode $kNode $secTag <-damp $dampTag>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element ShellNLDKGT $eleTag $iNode $jNode $kNode $secTag <-damp $dampTag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('ShellNLDKGT', eleTag, iNode, jNode, kNode, secTag, <'-damp', dampTag>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

@@ -1,35 +1,52 @@
 .. _ElasticMembranePlateSection:
 
-ElasticMembranePlateSection
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ElasticMembranePlateSection Section
+***********************************
 
-This command constructs an elastic membrane-plate section for shell elements. The section provides both in-plane membrane stiffness and out-of-plane plate bending stiffness.
+.. tabs::
 
-.. function:: section ElasticMembranePlateSection $secTag $E $nu $h <$rho> <$EpModifier>
+   .. tab:: Tcl
+
+      .. function:: section ElasticMembranePlateSection $secTag $E $nu $h <$rho> <$EpModifier>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.section('ElasticMembranePlateSection', secTag, E, nu, h, <rho>, <EpModifier>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
    $secTag, |integer|, unique section tag
-   $E, |float|, Young's modulus for membrane action
-   $nu, |float|, Poisson's ratio
-   $h, |float|, section thickness
-   $rho, |float|, mass density (optional, default 0)
-   $EpModifier, |float|, multiplier applied to $E for out-of-plane plate bending stiffness (optional, default 1)
+   $E, |float|, elastic modulus
+   $nu, |float|, Poisson ratio
+   $h, |float|, thickness
+   $rho, |float|, "mass density (optional: default = 0.0)"
+   $EpModifier, |float|, "factor on the elastic modulus for the out-of-plane (plate bending) stiffness (optional: default = 1.0)"
 
-.. admonition:: Example
 
-   1. **Tcl Code**
+.. rubric:: Discussion
 
-   .. code-block:: tcl
+This command is used to construct an elastic section for shell elements, with in-plane (membrane) stiffness and out-of-plane (plate bending) stiffness, e.g. for the ShellMITC4 and ShellDKGQ elements. **$EpModifier** can be used to reduce the bending stiffness, e.g. to account for cracking.
 
-      section ElasticMembranePlateSection 1 3000.0 0.2 10.0 0.0 1.0
+.. admonition:: Example:
 
-   2. **Python Code**
+   The following example defines a 10 in. thick concrete slab, in kip and inch units.
 
-   .. code-block:: python
+   .. tabs::
 
-      ops.section('ElasticMembranePlateSection', 1, 3000.0, 0.2, 10.0, 0.0, 1.0)
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            section ElasticMembranePlateSection 1 3000.0 0.2 10.0
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.section('ElasticMembranePlateSection', 1, 3000.0, 0.2, 10.0)
 
 Code Developed by: |fmk|

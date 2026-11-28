@@ -1,36 +1,50 @@
-Reverse Cuthill McKee Numberer
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. _numbererRCM:
 
-This command is used to construct an RCM degree-of-freedom numbering object to provide the mapping between the degrees-of-freedom at the nodes and the equation numbers. An RCM numberer uses the reverse Cuthill-McKee scheme to order the matrix equations. The command to construct an RCM numberer is a follows:
+Reverse Cuthill-McKee Numberer
+******************************
 
-.. function:: numberer RCM
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: numberer RCM
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.numberer('RCM')
+
+
+.. rubric:: Discussion
+
+This command is used to construct a Reverse Cuthill-McKee (RCM) degree-of-freedom numberer [1]_ [2]_. It reorders the nodes, using the graph of the nodes connected by elements, so as to reduce the bandwidth and profile of the matrix, and numbers the degrees-of-freedom of each node one after the other in that order.
 
 .. note::
 
-   For very small problems and for the sparse matrix solvers which provide their own numbering scheme, order is not really important so plain numberer is just fine. For large models and analysis using solver types other than the sparse solvers, the order will have a major impact on performance of the solver and the plain handler is a poor choice.
+   #. RCM is the numberer to use with the banded and profile systems, e.g. **BandGeneral**, **BandSPD** and **ProfileSPD**, as their memory and time to solve depend on the bandwidth or profile.
+   #. It is the default numberer if none has been created when the :ref:`analysis` command is given.
+   #. For the sparse systems that reorder the equations themselves, e.g. **Umfpack**, **SuperLU** and **SparseSYM**, it makes little difference.
 
-.. admonition:: Example 
+.. admonition:: Example:
 
-   The following example shows how to construct a reverse Cuthill-McKee numberer.
+   The following example creates a reverse Cuthill-McKee numberer.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: tcl
+      .. tab:: Tcl
 
-      numberer RCM
+         .. code-block:: tcl
 
+            numberer RCM
 
-   2. **Python Code**
+      .. tab:: Python
 
-   .. code-block:: python
+         .. code-block:: python
 
-      numberer('RCM')
-
-.. [REFERNCES]
-
-   E. Cuthill and J. McKee. Reducing the bandwidth of sparse symmetric matrices In Proc. 24th Nat. Conf. ACM, pages 157–172, 1969.
-
-   J. A. George and J. W-H. Liu, Computer Solution of Large Sparse Positive Definite Systems, Prentice-Hall, 1981
-
+            ops.numberer('RCM')
 
 Code Developed by: |fmk|
+
+.. [1] E. Cuthill and J. McKee, "Reducing the bandwidth of sparse symmetric matrices", Proceedings of the 24th National Conference of the ACM, 157-172, 1969.
+.. [2] J. A. George and J. W-H. Liu, Computer Solution of Large Sparse Positive Definite Systems, Prentice-Hall, 1981.

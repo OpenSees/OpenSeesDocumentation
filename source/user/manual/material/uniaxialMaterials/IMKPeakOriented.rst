@@ -6,7 +6,17 @@ IMKPeakOriented Material
 
 This command is used to construct a material with a peak-oriented hysteretic response based on the modified Ibarra-Medina-Krawinkler deterioration model.
 
-.. function:: uniaxialMaterial IMKPeakOriented $Mat_Tag $Ke $dp_pos $dpc_pos $du_pos $Fy_pos $FmaxFy_pos $FresFy_pos $dp_neg $dpc_neg $du_neg $Fy_neg $FmaxFy_neg $FresFy_neg $Lamda_S $Lamda_C $Lamda_A $Lamda_K $c_S $c_C $c_A $c_K $D_pos $D_neg
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial IMKPeakOriented $Mat_Tag $Ke $dp_pos $dpc_pos $du_pos $Fy_pos $FmaxFy_pos $FresFy_pos $dp_neg $dpc_neg $du_neg $Fy_neg $FmaxFy_neg $FresFy_neg $Lamda_S $Lamda_C $Lamda_A $Lamda_K $c_S $c_C $c_A $c_K $D_pos $D_neg
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('IMKPeakOriented', Mat_Tag, Ke, dp_pos, dpc_pos, du_pos, Fy_pos, FmaxFy_pos, FresFy_pos, dp_neg, dpc_neg, du_neg, Fy_neg, FmaxFy_neg, FresFy_neg, Lamda_S, Lamda_C, Lamda_A, Lamda_K, c_S, c_C, c_A, c_K, D_pos, D_neg)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -43,7 +53,7 @@ This command is used to construct a material with a peak-oriented hysteretic res
 
    Lamda is used to compute the reference energy based on the following equation Ref_Energy = Lamda * Fy
 
-.. [IbarraEtAl2005] Ibarra, L. F., Medina, R. A., and Krawinkler, H. (2005). "Hysteretic models that incorporate strength and stiffness deterioration." Earthquake Engineering & Structural Dynamics, 34(12), 1489-1511, Doi: 10.1002/eqe.495.
+* Ibarra, L. F., Medina, R. A., and Krawinkler, H. (2005). "Hysteretic models that incorporate strength and stiffness deterioration." Earthquake Engineering & Structural Dynamics, 34(12), 1489-1511, Doi: 10.1002/eqe.495.
 
 
 .. _fig-IMKPeakOriented:

@@ -1,34 +1,63 @@
-.. include:: sub.txt
-
 .. _FixedLocation-BeamIntegration:
 
-===============
- FixedLocation
-===============
+FixedLocation Integration
+*************************
 
-.. function:: beamIntegration('FixedLocation',tag,N,*secTags,*locs)
-   :noindex:
+.. tabs::
 
-   Create a FixedLocation beamIntegration object.
-   This option allows user-specified locations of the integration points. The associated integration
-   weights are computed by the method of undetermined coefficients (Vandermonde
-   system)
+   .. tab:: Tcl
 
-   .. math::
+      .. function:: beamIntegration FixedLocation $tag $N $secTag1 ... $secTagN $loc1 ... $locN
 
-      \sum^N_{i=1}x_i^{j-1}w_i = \int_0^1x^{j-1}dx = \frac{1}{j},\qquad (j=1,...,N)
+   .. tab:: Python
 
-   Note that :ref:`NewtonCotes-BeamIntegration` integration is recovered when the integration point locations are equally spaced.
+      .. code-block:: python
 
-   ========================   =============================================================
-   ``tag`` |int|              tag of the beam integration
-   ``N`` |int|                number of integration points along the element.
-   ``secTags`` |listi|        A list previous-defined section objects.
-   ``locs`` |listf|           Locations of integration points along the element.
-   ========================   =============================================================
+         ops.beamIntegration('FixedLocation', tag, N, *secTags, *locs)
+
+.. csv-table::
+   :header: "Argument", "Type", "Description"
+   :widths: 10, 10, 40
+
+   $tag, |integer|, unique beam integration tag
+   $N, |integer|, number of integration points
+   $secTag1 ... $secTagN, |integerList|, "the N section tags, one for each integration point"
+   $loc1 ... $locN, |floatList|, "the N locations of the integration points, in natural coordinates, 0 at end I and 1 at end J"
 
 
-   Places ``N`` integration points along the element, whose locations are defined in ``locs``.
-   on the natural domain [0, 1]. The force-deformation response at each integration
-   point is defined by the ``secs``. Both the ``locs`` and ``secs``
-   should be of length ``N``. The order of accuracy for Fixed Location integration is N-1.
+.. rubric:: Discussion
+
+This command is used to construct a FixedLocation beamIntegration object, in which the locations of the integration points are given by the user, and the weights are computed by the method of undetermined coefficients, i.e. by solving the Vandermonde system
+
+.. math::
+
+   \sum_{i=1}^{N} x_i^{j-1} w_i = \int_0^1 x^{j-1} dx = \frac{1}{j}, \qquad j = 1, \ldots, N
+
+so the rule is exact for polynomials of degree :math:`N-1`. :ref:`NewtonCotes <NewtonCotes-BeamIntegration>` integration is recovered when the points are equally spaced.
+
+.. note::
+
+   #. The integration points can be placed at locations of interest, e.g. under concentrated loads, or at changes in section.
+   #. For some locations, the computed weights can be negative, which is not desirable in nonlinear analysis. Check the weights, e.g. with :ref:`MidDistance <MidDistance-BeamIntegration>` as an alternative.
+
+.. admonition:: Example:
+
+   The following example creates a FixedLocation integration with **5** points at **0.0, 0.2, 0.5, 0.8** and **1.0**, using section **1** at the ends and section **2** at the interior points.
+
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            beamIntegration FixedLocation 1 5 1 2 2 2 1  0.0 0.2 0.5 0.8 1.0
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            secTags = [1, 2, 2, 2, 1]
+            locs = [0.0, 0.2, 0.5, 0.8, 1.0]
+            ops.beamIntegration('FixedLocation', 1, len(secTags), *secTags, *locs)
+
+Code Developed by: |mhs|

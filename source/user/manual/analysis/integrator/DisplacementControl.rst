@@ -1,56 +1,86 @@
-DisplacementControl Command
----------------------------
+.. _DisplacementControl:
 
-This command is used to construct a DisplacementControl integrator object. In an analysis step with Displacement Control we seek to determine the time step that will result in a displacement increment for a particular degree-of-freedom at a node to be a prescribed value.
+DisplacementControl Integrator
+******************************
 
+.. tabs::
 
-.. function:: integrator DisplacementControl $node $dof $incr <$numIter :math`\Delta U \text{min}` $:math:\Delta U \text{max}`>
+   .. tab:: Tcl
 
+      .. function:: integrator DisplacementControl $nodeTag $dof $dU <$numIter $dUmin $dUmax> <-initial>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.integrator('DisplacementControl', nodeTag, dof, dU, numIter, dUmin, dUmax, '-initial')
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $node, |integer|, node whose response controls solution
-
-   $dof, |integer|, degree of freedom at the node; valid options: 1 through ndf at node.
-   $incr, |float|, first displacement increment <math>\Delta U_{\text{dof}}</math>
-   $numIter, |integer|, the number of iterations the user would like to occur in the solution algorithm. Optional; default = 1.0.
-   $dUmin, |float|,   the min step size the user will allow. optional; default :math:`\Delta U_{min} = \Delta U_0`
-   $dUmax, |float|, the max step size the user will allow. optional: default :math:`\Delta U_{max} = \Delta U_0`
-   
-:math:`f(x_n+\Delta x) = 0`
+   $nodeTag, |integer|, tag of the node whose response controls the solution
+   $dof, |integer|, "degree-of-freedom at the node, 1 through ndf"
+   $dU, |float|, "the displacement increment :math:`\Delta U_{dof}` at each step"
+   $numIter, |integer|, "the number of iterations the user would like the algorithm to take to converge; the step size is adjusted by the ratio of this number to the number taken in the previous step (optional: default = 1)"
+   $dUmin, |float|, "the minimum displacement increment (optional: default = $dU)"
+   $dUmax, |float|, "the maximum displacement increment (optional: default = $dU)"
+   -initial, |string|, "use the initial stiffness, instead of the current one, to compute the load factor increment (optional)"
 
 
+.. rubric:: Discussion
 
-integrator DisplacementControl 1 2 0.1; # displacement control algorithm seeking constant increment of 0.1 at node 1 at 2'nd dof.
+This command is used to construct a DisplacementControl integrator, for a static analysis. At each step, the integrator determines the load factor (time) increment that gives the prescribed displacement increment :math:`\Delta U_{dof}` at the specified degree-of-freedom of the node. As the load factor can decrease, as well as increase, displacement control can trace the response past a limit point, e.g. into the softening branch of a pushover curve.
 
-
-Theory
-=======
-
-If we write the governing finite element equation at :math:`t + \Delta t\` as:
+The governing equation at :math:`t + \Delta t` is
 
 .. math::
 
-    R(U_{t+\Delta t}, \lambda_{t+\Delta t}) = \lambda_{t+\Delta t} F^{ext} - F(U_{t+\Delta t}) \!`
+   R(U_{t+\Delta t}, \lambda_{t+\Delta t}) = \lambda_{t+\Delta t} F^{ext} - F(U_{t+\Delta t}) = 0
 
-where :math:`F(U_{t+\Delta t})\!` are the internal forces which are a function of the displacements :math:`U_{t+\Delta t}\!`, :math:`F^{ext}\!` is the set of reference loads and :math:`\lambda\!` is the load multiplier. Linearizing the equation results in:
-
-.. math::
-
-   K_{t+\Delta t}^{*i} \Delta U_{t+\Delta t}^{i+1} = \left ( \lambda^i_{t+\Delta t} + \Delta \lambda^i \right ) F^{ext} - F(U_{t+\Delta t})
-
-This equation represents n equations in :math:`n+1`` unknowns, and so an additional equation is needed to solve the equation. For displacement control, we introduce a new constraint equation in which in each analysis step we set to ensure that the displacement increment for the degree-of-freedom <math>\text{dof}</math> at the specified node is:
+where :math:`F(U_{t+\Delta t})` are the internal forces, which are a function of the displacements :math:`U_{t+\Delta t}`, :math:`F^{ext}` is the set of reference loads and :math:`\lambda` is the load factor. Linearizing the equation gives
 
 .. math::
 
-   \Delta U_\text{dof} = \text{incr}\!</math>
+   K_{t+\Delta t}^{*i} \Delta U_{t+\Delta t}^{i+1} = \left( \lambda^i_{t+\Delta t} + \Delta \lambda^i \right) F^{ext} - F(U^i_{t+\Delta t})
 
-MORE TO COME:
+These are :math:`n` equations in :math:`n+1` unknowns, the displacement increments and the load factor increment, so an additional equation is needed. For displacement control, it is the constraint that the displacement increment in the step at the controlled degree-of-freedom is
 
+.. math::
 
-In Displacement Control the :math:`\Delta_U\text{dof}` set to :math:`t + \lambda_{t+1}` where,
+   \Delta U_{dof} = dU
 
+As for :ref:`LoadControl`, the optional arguments are used to change the step size during the analysis:
 
-:math:`\Delta U_\text{dof}^{t+1} = \max \left ( \Delta U_{min}, \min \left ( \Delta U_\text{max}, \frac{\text{numIter}}{\text{lastNumIter}} \Delta U_\text{dof}^{t} \right ) \right )`
+.. math::
+
+   \Delta U_{dof,n} = \max \left( \Delta U_{min}, \min \left( \Delta U_{max}, \frac{numIter}{lastNumIter} \Delta U_{dof,n-1} \right) \right)
+
+.. note::
+
+   #. The node must exist when the command is given.
+   #. The three optional arguments must be given together.
+   #. The loads to be scaled, :math:`F^{ext}`, are those in the active load patterns. Usually these use a **Linear** time series. If there are no active loads, the load factor cannot be determined.
+   #. Displacement control fails at a point where the controlled displacement itself reverses, e.g. snap-back. Use :ref:`ArcLengthControl` or :ref:`MinimumUnbalancedDisplacementNorm` instead.
+
+.. admonition:: Example:
+
+   The following example creates a DisplacementControl integrator that, at each step, seeks a displacement increment of **0.1** in the **2** direction at node **1**, then performs **50** steps, to a displacement of **5.0**.
+
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            integrator DisplacementControl 1 2 0.1
+            analyze 50
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.integrator('DisplacementControl', 1, 2, 0.1)
+            ops.analyze(50)
+
+Code Developed by: |fmk|

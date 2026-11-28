@@ -5,7 +5,17 @@ VS3D4 Element
 
 This command constructs a four-node quadrilateral viscous-spring boundary element for absorbing and transmitting outgoing waves at solid domain boundaries. The element supports sensitivity analysis. Use with ``-ndm 3 -ndf 3``.
 
-.. function:: element VS3D4 $eleTag $iNode $jNode $kNode $lNode $E $G $rho $R <$alphaN $alphaT>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element VS3D4 $eleTag $iNode $jNode $kNode $lNode $E $G $rho $R <$alphaN $alphaT>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('VS3D4', eleTag, iNode, jNode, kNode, lNode, E, G, rho, R, <alphaN, alphaT>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

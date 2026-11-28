@@ -11,8 +11,17 @@ MVLEM Element
 The MVLEM (Multiple-Vertical-Line-Element-Model) element is a two-node macro-element for flexure-dominated reinforced concrete walls in 2D. The element has six global degrees of freedom (three at the center of each rigid top and bottom beam). Flexural response is modeled by vertical macro-fibers; shear response is modeled by an uncoupled horizontal shear spring at height ``c`` from the bottom node. Use with ``-ndm 2 -ndf 3``.
 
 For the 3D extension, see the ``MVLEM_3D`` element.
+.. tabs::
 
-.. function:: element MVLEM $eleTag $Dens $iNode $jNode $m $c -thick {Thicknesses} -width {Widths} -rho {Reinforcing_ratios} -matConcrete {Concrete_tags} -matSteel {Steel_tags} -matShear {Shear_tag}
+   .. tab:: Tcl
+
+      .. function:: element MVLEM $eleTag $Dens $iNode $jNode $m $c -thick $thicknesses -width $widths -rho $rhos -matConcrete $concTags -matSteel $steelTags -matShear $shearTag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('MVLEM', eleTag, Dens, iNode, jNode, m, c, '-thick', *thicknesses, '-width', *widths, '-rho', *rhos, '-matConcrete', *concTags, '-matSteel', *steelTags, '-matShear', shearTag)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

@@ -5,7 +5,17 @@ SimpleContact2D Element
 
 This command constructs a two-dimensional contact element between a primary line segment (nodes i-j) and a secondary node using a Lagrange multiplier node. Use with ``-ndm 2``.
 
-.. function:: element SimpleContact2D $eleTag $iNode $jNode $secondaryNode $lambdaNode $matTag $tolGap $tolForce
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element SimpleContact2D $eleTag $iNode $jNode $secondaryNode $lambdaNode $matTag $tolGap $tolForce
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('SimpleContact2D', eleTag, iNode, jNode, secondaryNode, lambdaNode, matTag, tolGap, tolForce)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

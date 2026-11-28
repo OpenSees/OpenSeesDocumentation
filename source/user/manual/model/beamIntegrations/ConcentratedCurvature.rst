@@ -1,44 +1,57 @@
 .. _ConcentratedCurvature:
 
-ConcentratedCurvature
-^^^^^^^^^^^^^^^^^^^^^
+ConcentratedCurvature Integration
+*********************************
 
-This command creates a Concentrated-Plasticity beamIntegration object. This integration places one integration point at each element end, representing the plastic hinge and three elastic-curvature integration points along the elastic segment.
+.. tabs::
 
-.. function:: beamIntegration ConcentratedCurvature $integrationTag $secTagI $LpI $secTagJ $LpJ $secTagE
+   .. tab:: Tcl
 
-.. function:: beamIntegration('ConcentratedCurvature',integrationTag,secTagI,LpI,secTagJ,LpJ,secTagE)
+      .. function:: beamIntegration ConcentratedCurvature $tag $secTagI $lpI $secTagJ $lpJ $secTagE
 
-.. list-table:: 
-   :widths: 10 10 40
-   :header-rows: 1
+   .. tab:: Python
 
-   * - Argument
-     - Type
-     - Description
-   * - $integrationTag
-     - |integer|
-     - Integer tag identifying beamIntegration
-   * - $secTagI 
-     - |integer|
-     - Tag of previously-defined section object for plastic hinge at node-I end of the element. (see note 1 below)
-   * - $LpI 
-     - |float|
-     - Node-I plastic-hinge length.
-   * - $secTagJ
-     - |integer| 
-     - Tag of previously-defined section object for plastic hinge at node-J end of the element. (see note 1 below)
-   * - $LpJ 
-     - |float|
-     - Node-J plastic-hinge length.
-   * - $secTagE 
-     - |integer| 
-     - Tag of previously-defined Elastic section object elastic behavior along element length. (see note 2 below)
-   
+      .. code-block:: python
 
-Note 1: The plastic-hinge behavior at the element ends represents plastic-hinge deformations assumed to be constant over the plastic-hinge length (LpNodeI and LpNodeJ) but located at the element ends. Bending must be defined in terms of bending moment vs curvature, 
-Axial must be defined in terms of axial force vs axial strain, etc. All deformations must be represented by the section. YES YOU MAY USE A FIBER SECTION!!! 
+         ops.beamIntegration('ConcentratedCurvature', tag, secTagI, lpI, secTagJ, lpJ, secTagE)
 
-Note 2: Use an elastic section which defines elastic moment-curvature, force-strain deformations
+.. csv-table::
+   :header: "Argument", "Type", "Description"
+   :widths: 10, 10, 40
 
-Code Developed (2023) by: |Silvia Mazzoni (Silvia's Brainery) & Michael Scott (Oregon State University)|
+   $tag, |integer|, unique beam integration tag
+   $secTagI, |integer|, "tag of the section for the plastic hinge at end I (see note 1)"
+   $lpI, |float|, length of the plastic hinge at end I
+   $secTagJ, |integer|, "tag of the section for the plastic hinge at end J (see note 1)"
+   $lpJ, |float|, length of the plastic hinge at end J
+   $secTagE, |integer|, "tag of the elastic section for the element length (see note 2)"
+
+
+.. rubric:: Discussion
+
+This command is used to construct a ConcentratedCurvature beamIntegration object. It places one integration point at each end of the element, representing the plastic hinge, and three elastic-curvature integration points along the elastic segment.
+
+.. note::
+
+   #. The plastic hinge deformations are assumed constant over the hinge lengths, :math:`l_{pI}` and :math:`l_{pJ}`, but located at the element ends. Bending must be defined in terms of bending moment vs curvature, and axial response in terms of axial force vs axial strain, etc. All the deformations must be represented by the section, and a fiber section may be used.
+   #. Use an elastic section, which defines the elastic moment-curvature and force-strain response.
+
+.. admonition:: Example:
+
+   The following example creates a ConcentratedCurvature integration with hinge section **1** and a hinge length of **10.0** at both ends, and elastic section **2** along the element.
+
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            beamIntegration ConcentratedCurvature 1 1 10.0 1 10.0 2
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.beamIntegration('ConcentratedCurvature', 1, 1, 10.0, 1, 10.0, 2)
+
+Code Developed (2023) by: |silvia| and |mhs|

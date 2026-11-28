@@ -5,9 +5,23 @@ Flexure-Shear Interaction Displacement-Based Beam Column Element
 
 This command constructs a distributed-plasticity, displacement-based beam-column element that couples flexural and shear deformations. The command name in OpenSees is ``dispBeamColumnInt``. The formulation follows Massone et al. (2006) and is limited to 2D analysis (``ndm=2``, ``ndf=3``).
 
-.. function:: element dispBeamColumnInt $eleTag $iNode $jNode $numIntgrPts $secTag $transfTag $cRot <-mass $massDens>
+.. tabs::
 
-.. function:: element dispBeamColumnInt $eleTag $iNode $jNode $numIntgrPts -sections {$secTag1 ...} $transfTag $cRot <-mass $massDens>
+   .. tab:: Tcl
+
+      .. function:: element dispBeamColumnInt $eleTag $iNode $jNode $numIntgrPts $secTag $transfTag $cRot <-mass $massDens>
+
+      .. function:: element dispBeamColumnInt $eleTag $iNode $jNode $numIntgrPts -sections $secTag1 ... $secTagN $transfTag $cRot <-mass $massDens>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('dispBeamColumnInt', eleTag, iNode, jNode, numIntgrPts, secTag, transfTag, cRot, <'-mass', massDens>)
+
+      .. code-block:: python
+
+         ops.element('dispBeamColumnInt', eleTag, iNode, jNode, numIntgrPts, '-sections', secTag1, ..., secTagN, transfTag, cRot, <'-mass', massDens>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

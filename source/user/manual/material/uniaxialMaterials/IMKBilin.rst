@@ -6,7 +6,17 @@ IMKBilin Material
 
 This command is used to construct a material with a hysteretic bilinear response based on the modified Ibarra-Medina-Krawinkler deterioration model.
 
-.. function:: uniaxialMaterial IMKBilin $matTag $Ke $dp_pos $dpc_pos $du_pos $Fy_pos $FmaxFy_pos $FresFy_pos $dp_neg $dpc_neg $du_neg $Fy_neg $FmaxFy_neg $FresFy_neg $Lamda_S $Lamda_C $Lamda_K $c_S $c_C $c_K $D_pos $D_neg
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial IMKBilin $matTag $Ke $dp_pos $dpc_pos $du_pos $Fy_pos $FmaxFy_pos $FresFy_pos $dp_neg $dpc_neg $du_neg $Fy_neg $FmaxFy_neg $FresFy_neg $Lamda_S $Lamda_C $Lamda_K $c_S $c_C $c_K $D_pos $D_neg
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('IMKBilin', matTag, Ke, dp_pos, dpc_pos, du_pos, Fy_pos, FmaxFy_pos, FresFy_pos, dp_neg, dpc_neg, du_neg, Fy_neg, FmaxFy_neg, FresFy_neg, Lamda_S, Lamda_C, Lamda_K, c_S, c_C, c_K, D_pos, D_neg)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -94,7 +104,7 @@ Lignos, D. G., and Krawinkler, H. (2011). "*Deterioration modeling of steel comp
 Lignos, D. G., Hartloper, A., Elkady, A., Deierlein, G. G., and Hamburger, R. (2019). "*Proposed updates to the asce 41 nonlinear modeling parameters for wide-flange steel columns in support of performance-based seismic engineering.*" Journal of Structural Engineering, 145(9), 04019083, DOI: https://doi.org/10.1061/(ASCE)ST.1943-541X.0002353.
 
 Code inquiry or bug reporting 
-==========
+=============================
 
 - Kazuki Ichinohe, University of Tokyo, e-mail: z-ichinohe@g.ecc.u-tokyo.ac.jp
 

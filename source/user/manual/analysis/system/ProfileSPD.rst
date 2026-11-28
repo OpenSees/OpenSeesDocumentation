@@ -1,18 +1,33 @@
+.. _systemProfileSPD:
+
 ProfileSPD System
------------------
+*****************
 
-This command is used to construct a ProfileSPD linear system of equation object. As the name implies, this class is used for symmetric positive definite matrix systems. The matrix is stored as shown below in a 1 dimensional array with only those values below the first non-zero row in any column being stored. This is sometimes also referred to as a skyline storage scheme. The following command is used to construct such a system:
+.. tabs::
 
-.. function:: system ProfileSPD
+   .. tab:: Tcl
 
-An n×n matrix A= is a symmetric positive definite matrix if:
+      .. function:: system ProfileSPD
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.system('ProfileSPD')
+
+
+.. rubric:: Discussion
+
+This command is used to construct a ProfileSPD linear system of equations, for symmetric positive definite matrices. The matrix is stored in a one-dimensional array using a skyline (profile) storage scheme, which stores less than a banded scheme when the bandwidth varies from column to column. It is the default system if none is specified.
+
+An n×n matrix :math:`A` is symmetric positive definite if:
 
 1. :math:`a_{i,j} = a_{j,i}`
-2. :math:`y^T A y != 0` for all non-zero vectors y with real entries (:math:`y \in \mathbb{R}^n`).
+2. :math:`y^T A y > 0` for all non-zero vectors :math:`y \in \mathbb{R}^n`.
 
-In the skyline or profile storage scheme only the entries below the first no-zero row entry in any column are stored if storing by rows: The reason for this is that as no reordering of the rows is required in gaussian eleimination because the matrix is SPD, no non-zero entries will ocur in the elimination process outside the area stored.
+In the skyline (or profile) storage scheme, only the entries of each column from the first non-zero entry down to the diagonal are stored. As no reordering of the rows is needed in Gaussian elimination of an SPD matrix, no non-zero entries are created outside this area during the solution.
 
-For example, a symmetric 6-by-6 matrix with a structure as shown below:
+For example, a symmetric 5-by-5 matrix with the structure shown below:
 
 .. math::
 
@@ -40,21 +55,27 @@ with a further array containing indices of diagonal elements:
    1 & 3 & 5 & 6 & 10 
    \end{bmatrix}
 
-.. admonition:: Example 
+.. note::
 
-   The following example shows how to construct a ProfileSPD system
+   #. The matrix must be symmetric and positive definite. It cannot be used, for example, with elements or materials whose tangent is not symmetric, with the **Lagrange** constraint handler, or when the tangent stops being positive definite. Use :ref:`systemBandGeneral` or a sparse general system in these cases.
+   #. The storage, and the time to solve, depend on the profile, which depends on the numbering of the equations. Use a numberer that reduces the profile, e.g. **RCM**.
 
-   1. **Tcl Code**
+.. admonition:: Example:
 
-   .. code-block:: tcl
+   The following example creates a **ProfileSPD** system.
 
-      system ProfileSPD
+   .. tabs::
 
+      .. tab:: Tcl
 
-   2. **Python Code**
+         .. code-block:: tcl
 
-   .. code-block:: python
+            system ProfileSPD
 
-      system('ProfileSPD')
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.system('ProfileSPD')
 
 Code Developed by: |fmk|

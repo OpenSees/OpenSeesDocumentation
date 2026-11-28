@@ -3,9 +3,19 @@
 HystereticAsym Material (Smooth asymmetric hysteresis)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This command is used to construct the uniaxial HystereticAsym material proposed by Vaiana et al. [VaianaEtAl2021]_. It produces smooth and asymmetric hysteretic loops with hardening-softening behavior.
+This command is used to construct the uniaxial HystereticAsym material proposed by Vaiana et al. [#VaianaEtAl2021]_. It produces smooth and asymmetric hysteretic loops with hardening-softening behavior.
 
-.. function:: uniaxialMaterial HystereticAsym $matTag $ka $kb $fo $beta1 $beta2 $gamma  <-alpha>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial HystereticAsym $matTag $ka $kb $fo $beta1 $beta2 $gamma <-alpha>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('HystereticAsym', matTag, ka, kb, fo, beta1, beta2, gamma, <'-alpha'>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -24,7 +34,7 @@ This command is used to construct the uniaxial HystereticAsym material proposed 
 
    The HystereticAsym material provides the response sensitivity for reliability and parametric analysis. Possible calls for the parameters are 'ka', 'kb', 'fo', 'b1', 'b2' and 'gamma'.
    
-The equations describing HystereticAsym behavior are described in [VaianaEtAl2021]_. Only minor changes have been made in its implementation for OpenSees. The model may reproduce either force-displacement or stress-strain relationships.
+The equations describing HystereticAsym behavior are described in [#VaianaEtAl2021]_. Only minor changes have been made in its implementation for OpenSees. The model may reproduce either force-displacement or stress-strain relationships.
 
 The model works as a sort of smooth, bilinear model whose response is modulated by nonlinear functions in order to obtain hardening, softening and asymmetry. Specifically, if :math:`\beta_1 = \beta_2 = \gamma = 0` then the loop is symmetric and bilinear:
 
@@ -95,5 +105,5 @@ loops have been obtained by assuming $ka = 5.0, $kb = 0.5, $fo = 0.45 and:
 Code Developed by: `Salvatore Sessa <https://www.docenti.unina.it/salvatore.sessa2/>`_, University of Naples Federico II, Italy 
 
 
-.. [VaianaEtAl2021] Vaiana, N., Sessa, S. and Rosati, L. (2021). "A generalized class of uniaxial rate-independent models for simulating asymmetric mechanical hysteresis phenomena." Mechanical Systems and Signal Processing, 146: 106984. `DOI: https://doi.org/10.1016/j.ymssp.2020.106984 <https://www.sciencedirect.com/science/article/abs/pii/S0888327020303708?via%3Dihub>`_
+.. [#VaianaEtAl2021] Vaiana, N., Sessa, S. and Rosati, L. (2021). "A generalized class of uniaxial rate-independent models for simulating asymmetric mechanical hysteresis phenomena." Mechanical Systems and Signal Processing, 146: 106984. `DOI: https://doi.org/10.1016/j.ymssp.2020.106984 <https://www.sciencedirect.com/science/article/abs/pii/S0888327020303708?via%3Dihub>`_
 

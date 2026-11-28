@@ -1,13 +1,24 @@
-.. _PM4Sand:
+.. _J2CyclicBoundingSurface:
 
 J2CyclicBoundingSurface Material
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Code Developed by: **Alborz Ghofrani** and |pedro| at U.Washington.
 
-This command is used to construct a J2CyclicBoundingSurface material ([Borja-Amies1994]_).
+This command is used to construct a J2CyclicBoundingSurface material ([#Borja-Amies1994]_).
 
-   J2CyclicBoundingSurface $matTag $G $K $Su $Den $h $m $h0 $chi $beta
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: nDMaterial J2CyclicBoundingSurface $matTag $G $K $Su $Den $h $m $h0 $chi $beta
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('J2CyclicBoundingSurface', matTag, G, K, Su, Den, h, m, h0, chi, beta)
+
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -42,7 +53,7 @@ This command is used to construct a J2CyclicBoundingSurface material ([Borja-Ami
 
       updateMaterialStage -material $matTag -stage 1
 
-.. [Borja-Amies1994] Borja R., Amies A., "Multiaxial Cyclic Plasticity Model for Clays". Journal of Geotech. Engrg., 1994, 120(6):1051-1070
+.. [#Borja-Amies1994] Borja R., Amies A., "Multiaxial Cyclic Plasticity Model for Clays". Journal of Geotech. Engrg., 1994, 120(6):1051-1070
 
 
 .. admonition:: Example 1
@@ -50,4 +61,4 @@ This command is used to construct a J2CyclicBoundingSurface material ([Borja-Ami
    This example, provides an conventional triaxial compression test using one 8-node SSPBrick element and J2CyclicBoundingSurface material model.
 
    .. literalinclude:: J2CyclicBoundingSurfaceExample1.tcl
-      :language: tcl
+      :language: none

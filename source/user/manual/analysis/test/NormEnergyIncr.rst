@@ -1,44 +1,61 @@
 .. _EnergyIncr:
 
-Energy Increment
-----------------
+EnergyIncr Test
+***************
 
-This command is used to construct a convergence test which uses the energy increment, :math:`0.5 (x^T b)`, where the two vector come from the matrix equation :math:`Ax=b`, to determine if convergence has been reached. What the right-hand-side of the matrix equation is depends on integrator and constraint handler chosen. Usually, though not always, :math:`x` is equal to the incremental displacement and :math:`b` the unbalanced force. The command to create a NormEnergyIncr test is the following:
+.. tabs::
 
-.. function:: test EnergyIncr $tol $iter <$pFlag>
+   .. tab:: Tcl
+
+      .. function:: test EnergyIncr $tol $iter <$pFlag> <$nType> <$maxTol>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.test('EnergyIncr', tol, iter, pFlag, nType, maxTol)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $tol, |float|, the tolerance criteria used to check for convergence
-   $iter, |integer|, the max number of iterations to check before returning failure condition
-   $pFlag, |integer|, " | print flag (optional: default is 0) valid options:
-    | 0 print nothing
-    | 1 print information on norms each time test() is invoked
-    | 2 print information on norms and number of iterations at end of successful test
-    | 4 at each step it will print the norms and also the <math>\Delta U</math> and <math>R(U)</math> vectors.
-    | 5 if it fails to converge at end of $numIter it will print an error message BUT RETURN A SUCCESSFUL test."
+   $tol, |float|, tolerance used to check for convergence
+   $iter, |integer|, maximum number of iterations before the step fails
+   $pFlag, |integer|, "| print flag (optional: default = 0):
+   | **0** print nothing
+   | **1** print the norms at each iteration
+   | **2** print the norms and number of iterations at the end of a successful step
+   | **4** print the norms, and the :math:`\Delta \mathbf{U}` and :math:`\mathbf{R}(\mathbf{U})` vectors, at each iteration
+   | **5** if the step fails to converge in **$iter** iterations, print a warning BUT RETURN SUCCESS
+   | **6** as 2 and 5 together"
+   $nType, |integer|, "type of norm: **0** max-norm, **1** 1-norm, **2** 2-norm, ... (optional: default = 2)"
+   $maxTol, |float|, "the test fails at once if the norm exceeds this value, e.g. because the solution is diverging (optional: default = 1.7e307, i.e. no limit)"
+
+
+.. rubric:: Discussion
+
+This command is used to construct a convergence test that uses the energy increment, :math:`\frac{1}{2} \mathbf{x}^T \mathbf{b}`, where both vectors come from the matrix equation :math:`\mathbf{A} \mathbf{x} = \mathbf{b}`, to decide whether convergence has been reached: the step has converged when the energy increment is less than **tol**. What the right-hand side :math:`\mathbf{b}` and the solution :math:`\mathbf{x}` are depends on the integrator and constraint handler. Usually, though not always, :math:`\mathbf{b}` is the unbalanced force and :math:`\mathbf{x}` the displacement increment.
 
 .. note::
 
-   When using a :ref:`penalty` constraint handler, large forces (those necessary to enforce the constraint) are included in the :math:`x` vector. Even for very small changes in the displacement, if user has selected overly large penalty factor, large forces can appear in the :math:`x` vector.
+   #. When using the :ref:`constraintsPenalty` constraint handler, the large forces needed to enforce the constraints are included in the :math:`\mathbf{b}` vector. If the penalty factors are very large, these can be large even for very small changes in displacement.
 
 .. admonition:: Example:
 
-   The following examples demonstrate the command to create a NormEnergyIncr test which allows 10 iterations till failure with an energy increment :math:`0.5 (x^T b)` of **1.0e-2**.
+   The following example creates an EnergyIncr test with a tolerance of **1.0e-10** and a maximum of **10** iterations.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: tcl
+      .. tab:: Tcl
 
-      test EnergyIncr 1.0e-2  10 2
+         .. code-block:: tcl
 
-   2. **Python Code**
+            test EnergyIncr 1.0e-10 10
 
-   .. code-block:: python
+      .. tab:: Python
 
-      test('EnergyIncr', 1.0e-2, 10, 2)
+         .. code-block:: python
 
+            ops.test('EnergyIncr', 1.0e-10, 10)
 
 Code Developed by: |fmk|

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 500" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+  <!-- UML class diagram of an OpenSees analysis.
+       open diamond  = aggregation, "contains" (the class at the diamond end contains the others)
+       open triangle = generalization, "is a type of" (concrete subclasses listed below)
+       italic name   = abstract class, "general category"
+       (intermediate base classes such as SolutionAlgorithm, IncrementalIntegrator and
+        SystemOfEqn are omitted) -->
+  <defs>
+    <marker id="agg" viewBox="0 0 16 10" refX="16" refY="5" markerWidth="16" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0,5 L8,0 L16,5 L8,10 z" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+    </marker>
+    <marker id="gen" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L14,7 L0,14 z" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .box  { fill: #2980b9; stroke: #1f618d; stroke-width: 1.5; }
+      .name { fill: #ffffff; font-weight: bold; text-anchor: middle; }
+      .abs  { font-style: italic; }
+      .cls  { fill: #1f4e79; font-size: 13.5px; }
+      .absl { font-style: italic; font-weight: bold; }
+      .note { fill: #333333; font-size: 14px; }
+      .link { stroke: #444; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+  <rect class="box" x="430" y="20" width="140" height="44" rx="6"/>
+  <text class="name abs" x="500.0" y="48.3" font-size="18px">Analysis</text>
+  <line class="link" x1="570" y1="42" x2="615" y2="42" marker-start="url(#gen)"/>
+  <text class="cls" x="622" y="37">StaticAnalysis</text>
+  <text class="cls" x="622" y="55">DirectIntegrationAnalysis</text>
+  <text class="cls" x="622" y="73">…</text>
+  <line class="link" x1="500" y1="64" x2="500" y2="112" marker-start="url(#agg)"/>
+  <line class="link" x1="90.0" y1="112" x2="940.0" y2="112"/>
+  <line class="link" x1="90.0" y1="112" x2="90.0" y2="140"/>
+  <rect class="box" x="10" y="140" width="160" height="44" rx="6"/>
+  <text class="name abs" x="90.0" y="167.2" font-size="15px">ConstraintHandler</text>
+  <line class="link" x1="305.0" y1="112" x2="305.0" y2="140"/>
+  <rect class="box" x="240" y="140" width="130" height="44" rx="6"/>
+  <text class="name" x="305.0" y="167.2" font-size="15px">DOF_Numberer</text>
+  <line class="link" x1="472.5" y1="112" x2="472.5" y2="140"/>
+  <rect class="box" x="400" y="140" width="145" height="44" rx="6"/>
+  <text class="name abs" x="472.5" y="167.2" font-size="15px">ConvergenceTest</text>
+  <line class="link" x1="637.5" y1="112" x2="637.5" y2="140"/>
+  <rect class="box" x="575" y="140" width="125" height="44" rx="6"/>
+  <text class="name abs" x="637.5" y="167.2" font-size="15px">EquiSolnAlgo</text>
+  <line class="link" x1="790.0" y1="112" x2="790.0" y2="140"/>
+  <rect class="box" x="730" y="140" width="120" height="44" rx="6"/>
+  <text class="name abs" x="790.0" y="167.2" font-size="15px">Integrator</text>
+  <line class="link" x1="940.0" y1="112" x2="940.0" y2="140"/>
+  <rect class="box" x="885" y="140" width="110" height="44" rx="6"/>
+  <text class="name abs" x="940.0" y="167.2" font-size="15px">LinearSOE</text>
+  <line class="link" x1="90.0" y1="184" x2="90.0" y2="206" marker-start="url(#gen)"/>
+  <line class="link" x1="10" y1="206" x2="90.0" y2="206"/>
+  <line class="link" x1="10" y1="206" x2="10" y2="216"/>
+  <text class="cls" x="10" y="232">PlainHandler</text>
+  <text class="cls" x="10" y="250">PenaltyConstraintHandler</text>
+  <text class="cls" x="10" y="268">LagrangeConstraintHandler</text>
+  <text class="cls" x="10" y="286">TransformationConstraintHandler</text>
+  <text class="cls" x="10" y="304">…</text>
+  <line class="link" x1="275" y1="184" x2="275" y2="206" marker-start="url(#gen)"/>
+  <line class="link" x1="240" y1="206" x2="275" y2="206"/>
+  <line class="link" x1="240" y1="206" x2="240" y2="216"/>
+  <text class="cls" x="240" y="232">PlainNumberer</text>
+  <line class="link" x1="345" y1="184" x2="345" y2="262" marker-start="url(#agg)"/>
+  <rect class="box" x="245" y="262" width="125" height="30" rx="6"/>
+  <text class="name abs" x="307.5" y="281.9" font-size="14px">GraphNumberer</text>
+  <line class="link" x1="307" y1="292" x2="307" y2="314" marker-start="url(#gen)"/>
+  <line class="link" x1="250" y1="314" x2="307" y2="314"/>
+  <line class="link" x1="250" y1="314" x2="250" y2="324"/>
+  <text class="cls" x="250" y="340">RCM</text>
+  <text class="cls" x="250" y="358">AMDNumberer</text>
+  <text class="cls" x="250" y="376">…</text>
+  <line class="link" x1="472.5" y1="184" x2="472.5" y2="206" marker-start="url(#gen)"/>
+  <line class="link" x1="400" y1="206" x2="472.5" y2="206"/>
+  <line class="link" x1="400" y1="206" x2="400" y2="216"/>
+  <text class="cls" x="400" y="232">CTestNormDispIncr</text>
+  <text class="cls" x="400" y="250">CTestNormUnbalance</text>
+  <text class="cls" x="400" y="268">CTestEnergyIncr</text>
+  <text class="cls" x="400" y="286">…</text>
+  <line class="link" x1="637.5" y1="184" x2="637.5" y2="206" marker-start="url(#gen)"/>
+  <line class="link" x1="575" y1="206" x2="637.5" y2="206"/>
+  <line class="link" x1="575" y1="206" x2="575" y2="216"/>
+  <text class="cls" x="575" y="232">Linear</text>
+  <text class="cls" x="575" y="250">NewtonRaphson</text>
+  <text class="cls" x="575" y="268">ModifiedNewton</text>
+  <text class="cls" x="575" y="286">KrylovNewton</text>
+  <text class="cls" x="575" y="304">…</text>
+  <line class="link" x1="790.0" y1="184" x2="790.0" y2="206" marker-start="url(#gen)"/>
+  <line class="link" x1="730" y1="206" x2="790.0" y2="206"/>
+  <line class="link" x1="730" y1="206" x2="730" y2="216"/>
+  <text class="cls absl" x="730" y="232">StaticIntegrator</text>
+  <text class="cls" x="744" y="250">LoadControl</text>
+  <text class="cls" x="744" y="268">DisplacementControl</text>
+  <text class="cls" x="744" y="286">ArcLength</text>
+  <text class="cls" x="744" y="304">…</text>
+  <text class="cls absl" x="730" y="322">TransientIntegrator</text>
+  <text class="cls" x="744" y="340">Newmark</text>
+  <text class="cls" x="744" y="358">HHT</text>
+  <text class="cls" x="744" y="376">CentralDifference</text>
+  <text class="cls" x="744" y="394">…</text>
+  <line class="link" x1="915" y1="184" x2="915" y2="206" marker-start="url(#gen)"/>
+  <line class="link" x1="885" y1="206" x2="915" y2="206"/>
+  <line class="link" x1="885" y1="206" x2="885" y2="216"/>
+  <text class="cls" x="885" y="232">BandGenLinSOE</text>
+  <text class="cls" x="885" y="250">BandSPDLinSOE</text>
+  <text class="cls" x="885" y="268">ProfileSPDLinSOE</text>
+  <text class="cls" x="885" y="286">SparseGenColLinSOE</text>
+  <text class="cls" x="885" y="304">UmfpackGenLinSOE</text>
+  <text class="cls" x="885" y="322">…</text>
+  <line class="link" x1="995" y1="162" x2="1045" y2="162" marker-start="url(#agg)"/>
+  <line class="link" x1="1045" y1="162" x2="1045" y2="360"/>
+  <rect class="box" x="890" y="345" width="155" height="30" rx="6"/>
+  <text class="name abs" x="967.5" y="364.9" font-size="14px">LinearSOESolver</text>
+  <line class="link" x1="960" y1="375" x2="960" y2="397" marker-start="url(#gen)"/>
+  <line class="link" x1="890" y1="397" x2="960" y2="397"/>
+  <line class="link" x1="890" y1="397" x2="890" y2="407"/>
+  <text class="cls" x="890" y="423">BandGenLinLapackSolver</text>
+  <text class="cls" x="890" y="441">ProfileSPDLinDirectSolver</text>
+  <text class="cls" x="890" y="459">UmfpackGenLinSolver</text>
+  <text class="cls" x="890" y="477">…</text>
+  <line class="link" x1="20" y1="400" x2="64" y2="400" marker-start="url(#agg)"/>
+  <text class="note" x="76" y="405">contains</text>
+  <line class="link" x1="20" y1="432" x2="64" y2="432" marker-start="url(#gen)"/>
+  <text class="note" x="76" y="437">is a type of (types listed below the triangle)</text>
+  <text class="note" x="20" y="470" font-style="italic">Italic</text>
+  <text class="note" x="64" y="470">: general category (only its types are created)</text>
+</svg>

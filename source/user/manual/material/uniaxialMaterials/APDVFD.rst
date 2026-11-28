@@ -1,3 +1,9 @@
+:orphan:
+
+.. warning::
+
+   **DISABLED:** because of known issues and unreliable results, this material has been temporarily removed from the compiled versions of OpenSees (Tcl and Python). The command prints a message and fails. The source code remains available. This page is kept for reference, and is not linked from the :ref:`uniaxialMaterial` page.
+
 .. _APDVFD:
 
 APDVFD Material

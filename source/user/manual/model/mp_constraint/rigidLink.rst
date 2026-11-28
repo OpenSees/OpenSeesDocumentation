@@ -1,88 +1,79 @@
-Rigid Link
-^^^^^^^^^^
+.. _rigidLink:
 
-This command is used to construct a single MP_Constraint object.
+rigidLink Command
+*****************
 
-.. function:: rigidLink $type $retainedNodeTag $constrainedNodeTag
+This command is used to construct a single multi-point constraint (MP_Constraint) that connects a constrained node to a retained node as if by a rigid bar or a rigid beam.
 
-.. csv-table:: 
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: rigidLink $type $rNodeTag $cNodeTag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.rigidLink(type, rNodeTag, cNodeTag)
+
+.. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $type, |string|,  "| string-based argument for rigid-link type:
-   | **bar** only the translational degree-of-freedom will be constrained to be exactly the same as those at the master node 
-   | **beam** both the translational and rotational degrees of freedom are constrained."
-   $retainedNodeTag, |integer|, integer tag identifying the retained node
-   $constrainedNodeTag, |integer|, integer tag identifying the constrained node
+   $type, |string|, "| type of rigid link:
+   | **bar**: only the translational degrees-of-freedom are constrained, to be the same as those at the retained node.
+   | **beam**: both the translational and rotational degrees-of-freedom are constrained."
+   $rNodeTag, |integer|, tag of the retained (primary) node
+   $cNodeTag, |integer|, tag of the constrained (secondary) node
 
 .. note::
-   
-   1. By retained node, we mean the node who's degrees-of-freedom are retained in the system of equations. The constrained nodes degrees-of-freedom need not appear in the system (depending on the constraint handler). 
-   2. For 2d and 3d problems with a **beam** type link, the constraint matrix (that matrix relating the responses at constrained node, :math:`U_c`, to responses at retained node, :math:`U_r`, i.e. :math:`U_c = C_{cr} U_r`, is constructed assuming small rotations. For 3d problems this results in the following constraint matrix:
+
+   #. The retained node's degrees-of-freedom stay in the system of equations. Whether the constrained node's degrees-of-freedom do depends on the :ref:`constraints` handler.
+   #. Both nodes must exist, have the same number of coordinates, and have the same **ndf**, which must be at least **ndm**.
+   #. For a **beam** link, the constraint matrix :math:`C_{cr}` relating the response at the constrained node to the response at the retained node, :math:`U_c = C_{cr} U_r`, is based on small rotations. For 3d problems (**ndf** = 6) it is:
 
       .. math::
-        :label: rigidConstraintBeam3D
 
-	\begin{bmatrix}
-		1 & 0 & 0 & 0 & \Delta Z & -\Delta Y \\
-		0 & 1 & 0 & -\Delta Z & 0 & \Delta X \\
-		0 & 0 & 1 & \Delta Y & -\Delta X & 0 \\
-		0 & 0 & 0 & 1 & 0 & 0 \\
-		0 & 0 & 0 & 0 & 1 & 0 \\
-		0 & 0 & 0 & 0 & 0 & 1 
-	\end{bmatrix}
-   
+         \begin{bmatrix}
+            1 & 0 & 0 & 0 & \Delta Z & -\Delta Y \\
+            0 & 1 & 0 & -\Delta Z & 0 & \Delta X \\
+            0 & 0 & 1 & \Delta Y & -\Delta X & 0 \\
+            0 & 0 & 0 & 1 & 0 & 0 \\
+            0 & 0 & 0 & 0 & 1 & 0 \\
+            0 & 0 & 0 & 0 & 0 & 1
+         \end{bmatrix}
 
-      For 2d problems, the constraint matrix is the following:
+      and for 2d problems (**ndf** = 3) it is:
 
       .. math::
-        :label: rigidConstraintBeam3D
-      
-	\begin{bmatrix}
-		1 & 0 & -\Delta Y \\
-		0 & 1 & \Delta X \\
-		0 & 0 & 1
-	\end{bmatrix}
 
-      where :math:`\Delta X` is x coordinate of constrained node minus the x coordinate of the retained node. :math:`\Delta Y` and :math:`\Delta Z` being similarily defined for y and z coordinates of the nodes.
+         \begin{bmatrix}
+            1 & 0 & -\Delta Y \\
+            0 & 1 & \Delta X \\
+            0 & 0 & 1
+         \end{bmatrix}
 
+      where :math:`\Delta X`, :math:`\Delta Y` and :math:`\Delta Z` are the coordinates of the constrained node minus those of the retained node.
 
-   3. For 2d and 3d problems with a **rod** type link the constraint matrix, that which matrix relates the responses at translational degrees-of-freedom at the constrained node to corresponding responses at retained node, is the identity matrix. For 3d problems this results in the following constraint matrix:
+   #. For a **bar** link, the constraint matrix is the identity matrix, relating only the **ndm** translational degrees-of-freedom. The same constraint can be created with the :ref:`equalDOF` command, e.g. ``equalDOF $rNodeTag $cNodeTag 1 2 3`` in 3d.
 
-   .. math::
-        :label: rigidConstraintBeam3D
-
-	\begin{bmatrix}
-		1 & 0 & 0  \\
-		0 & 1 & 0  \\
-		0 & 0 & 1 
-	\end{bmatrix}
-   
-
-   For 2d problems, the constraint matrix is the following:
-
-      .. math::
-        :label: rigidConstraintBeam3D
-      
-	\begin{bmatrix}
-		1 & 0 \\
-		0 & 1 \\
-	\end{bmatrix}   
-
-   4. The rod constraint can also be generated using the equalDOF command.
-      
 .. admonition:: Example:
 
-   The following command will constrain node **3** to move rigidly following rules for small rotations to displacements and rotations at node **2** is
+   The following example constrains node **3** to follow node **2** as if the two were joined by a rigid beam.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: none
+      .. tab:: Tcl
 
-      rigidLink beam 2 3
+         .. code-block:: tcl
 
-   2. **Python Code**
+            rigidLink beam 2 3
 
-   .. code-block:: python
+      .. tab:: Python
 
-      rigidLink('beam',2,3)
+         .. code-block:: python
+
+            ops.rigidLink('beam', 2, 3)
+
+Code Developed by: |fmk|

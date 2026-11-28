@@ -1,11 +1,21 @@
 .. _JankowskiImpact :
 
 Jankowski Impact Material
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct the uniaxial Jankowski Impact Material 
 
-.. function:: uniaxialMaterial JankowskiImpact  $matTag $Kh $xi $Meff $gap <$n>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial JankowskiImpact $matTag $Kh $xi $Meff $gap <$n>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('JankowskiImpact', matTag, Kh, xi, Meff, gap, <n>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -22,7 +32,7 @@ This command is used to construct the uniaxial Jankowski Impact Material
 
    This material is implemented as a compression-only gap material, so $gap should be input as a negative value.
 
-.. Description::
+
 This material model follows the constitutive law
 
   .. math:: f_c(t) = \left\{ \begin{array}{ }k_h (\delta(t)-g)^n + c_J(t) \dot{\delta}(t) & \quad \dot{\delta}(t) > 0 \\ k_h (\delta(t)-g)^n                 & \quad {\dot{\delta(t)} \leq 0} \end{array}\right.
@@ -50,10 +60,10 @@ Note that the flat displacement from 0 to roughly minus 0.01 inch displacement i
 Code Developed by: Patrick J. Hughes, UC San Diego
 
 
-.. [Jankowski2005]  Non-linear viscoelastic modelling of earthquake-induced structural pounding. Earthquake Engineering and Structural Dynamics 2005; 34(6): 595–611. DOI: 10.1002/eqe.434.
+* Non-linear viscoelastic modelling of earthquake-induced structural pounding. Earthquake Engineering and Structural Dynamics 2005; 34(6): 595-611. DOI: 10.1002/eqe.434.
 
-.. [Jankowski2006] Analytical expression between the impact damping ratio and the coefficient of restitution in the non-linear viscoelastic model of structural pounding. Earthquake Engineering and Structural Dynamics 2006; 35(4): 517–524. DOI: 10.1002/eqe.537.
+* Analytical expression between the impact damping ratio and the coefficient of restitution in the non-linear viscoelastic model of structural pounding. Earthquake Engineering and Structural Dynamics 2006; 35(4): 517-524. DOI: 10.1002/eqe.537.
 
-.. [Jankowski2007] Jankowski R. Theoretical and experimental assessment of parameters for the non-linear viscoelastic model of structural pounding. Journal of Theoretical and Applied Mechanics (Poland) 2007.
+* Jankowski R. Theoretical and experimental assessment of parameters for the non-linear viscoelastic model of structural pounding. Journal of Theoretical and Applied Mechanics (Poland) 2007.
 
-.. [Hughes2020]  Hughes PJ, Mosqueda G. Evaluation of uniaxial contact models for moat wall pounding simulations. Earthquake Engineering and Structural Dynamics 2020(March): 12–14. DOI: 10.1002/eqe.3285.
+* Hughes PJ, Mosqueda G. Evaluation of uniaxial contact models for moat wall pounding simulations. Earthquake Engineering and Structural Dynamics 2020(March): 12-14. DOI: 10.1002/eqe.3285.

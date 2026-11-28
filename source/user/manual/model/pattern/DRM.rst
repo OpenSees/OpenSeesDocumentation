@@ -1,3 +1,5 @@
+:orphan:
+
 .. _DRM:
 
 DRM Load Pattern

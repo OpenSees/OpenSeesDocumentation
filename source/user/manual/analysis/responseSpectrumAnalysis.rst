@@ -3,19 +3,33 @@
 responseSpectrumAnalysis Command
 ********************************
 
-|  This command is used to perform a response spectrum analysis.
-|  The response spectrum analysis performs N linear analysis steps, where N is the number of eigenvalues requested in a previous call to :ref:`eigen`.
-|  For each analysis step, it computes the modal displacements. When the i-th analysis step is complete, all previously defined recorders will be called, so they will record all the results requested by the user, pertaining to the current modal displacements.
-|  The modal combination of these modal displacements (and derived results such as beam forces) is up to the user, and can be easily done via TCL or Python scripting.
+The response spectrum can be given in a :ref:`timeSeries`:
 
-|  The command can be called in two different ways, depending on how you store the Tn/Sa (response spectrum function) values.
-|  They can be either stored in a timeSeries ...
+.. tabs::
 
-.. function:: responseSpectrumAnalysis $tsTag $direction <-scale $scale> <-mode $mode>
+   .. tab:: Tcl
 
-|  ... or in two lists
+      .. function:: responseSpectrumAnalysis $tsTag $direction <-scale $scale> <-mode $mode>
 
-.. function:: responseSpectrumAnalysis $direction -Tn $Tn -Sa $Sa <-scale $scale> <-mode $mode>
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.responseSpectrumAnalysis(tsTag, direction, '-scale', scale, '-mode', mode)
+
+or as two lists of periods and accelerations:
+
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: responseSpectrumAnalysis $direction -Tn $Tn -Sa $Sa <-scale $scale> <-mode $mode>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.responseSpectrumAnalysis(direction, '-Tn', *Tn, '-Sa', *Sa, '-scale', scale, '-mode', mode)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -31,6 +45,16 @@ responseSpectrumAnalysis Command
    $scale, |float|, "User-defined scale factor for the computed modal displacements. Not used, placeholder for future implementation."
     -mode, |string|, "Tells the command to compute the modal displacements for just 1 specified mode (by default all modes are processed)."
    $mode, |integer|, "The 1-based index of the unique mode to process."
+
+
+.. rubric:: Discussion
+
+|  This command is used to perform a response spectrum analysis.
+|  The response spectrum analysis performs N linear analysis steps, where N is the number of eigenvalues requested in a previous call to :ref:`eigen`.
+|  For each analysis step, it computes the modal displacements. When the i-th analysis step is complete, all previously defined recorders will be called, so they will record all the results requested by the user, pertaining to the current modal displacements.
+|  The modal combination of these modal displacements (and derived results such as beam forces) is up to the user, and can be easily done via TCL or Python scripting.
+
+|  The command can be called in two different ways, depending on how the Tn/Sa (response spectrum function) values are stored: in a timeSeries, or in two lists.
 
 .. note::
    *  This command can be used only if a previous call to :ref:`eigen` and :ref:`modalProperties` has been performed.

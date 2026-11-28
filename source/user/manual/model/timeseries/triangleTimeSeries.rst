@@ -1,43 +1,60 @@
-Triangular TimeSeries
-^^^^^^^^^^^^^^^^^^^^^
+.. _triangleTimeSeries:
 
-This command is used to construct a TimeSeries object in which the load factor is some triangular function of the time in the domain.
+Triangle TimeSeries
+*******************
+
+This command is used to construct a TimeSeries object in which the load factor is a periodic triangular wave of the time in the domain, between a start and an end time. Each period the load factor rises linearly from 0 to **cFactor**, falls to **-cFactor**, and returns to 0. Outside the interval tStart to tEnd the load factor is 0.0.
 
 .. figure:: figures/TriangularTimeSeries.png
-	:align: center
-	:figclass: align-center
+   :align: center
+   :figclass: align-center
 
-	Triangle Time Series
+   Triangle Time Series
 
-.. function:: timeSeries Triangle $tag $tStart $tEnd $period <-shift $shift> <-factor $cFactor>
+.. tabs::
 
-.. csv-table:: 
+   .. tab:: Tcl
+
+      .. function:: timeSeries Triangle $tag $tStart $tEnd $period <-factor $cFactor> <-shift $shift> <-zeroShift $zeroShift>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.timeSeries('Triangle', tag, tStart, tEnd, period, '-factor', cFactor, '-shift', shift, '-zeroShift', zeroShift)
+
+.. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   	    $tag, |integer|, unique tag among TimeSeries objects
-	    $tStart, |float|, starting time of non-zero load factor
-	    $tEnd, |float|,	ending time of non-zero load factor
-	    $period, |float|, characteristic period of triangular wave
-	    $shift, |float|,   phase shift in seconds (optional: default = 0.0)
-	    $cFactor, |float|, the load amplification factor (optional: default = 1.0)
+   $tag, |integer|, unique tag among TimeSeries objects
+   $tStart, |float|, start time of the non-zero load factor
+   $tEnd, |float|, end time of the non-zero load factor
+   $period, |float|, period of the triangular wave
+   $cFactor, |float|, amplitude of the triangular wave (optional: default = 1.0)
+   $shift, |float|, phase shift **in time units** (optional: default = 0.0)
+   $zeroShift, |float|, constant added to the load factor between tStart and tEnd (optional: default = 0.0)
+
+.. note::
+
+   A triangular wave is a convenient way to apply a cyclic displacement history, e.g. with a :ref:`sp <Spload>` command in a Plain pattern, in which each cycle loads, unloads, reverses and returns to zero at a constant rate.
 
 .. admonition:: Example:
 
-   The following code demonstrates how user would create a trigonemtric time series with a tag of **1**, has a start time of **0.0**, an end time of **10.0**, a period of **1.0**, and a max load factor of **2.0**.
+   The following example creates a triangular time series with tag **1**, a start time of **0.0**, an end time of **10.0**, a period of **1.0** and an amplitude of **2.0**.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: none
+      .. tab:: Tcl
 
-      timeSeries Triangle 1 0.0 10.0 1.0 -factor 2.0
+         .. code-block:: tcl
 
+            timeSeries Triangle 1 0.0 10.0 1.0 -factor 2.0
 
-   2. **Python Code**
+      .. tab:: Python
 
-   .. code-block:: python
+         .. code-block:: python
 
-      timSeries('Triangle',  1, 0.0, 10.0, 1.0, '-factor', 2.0)
-
+            ops.timeSeries('Triangle', 1, 0.0, 10.0, 1.0, '-factor', 2.0)
 
 Code Developed by: |andreas|

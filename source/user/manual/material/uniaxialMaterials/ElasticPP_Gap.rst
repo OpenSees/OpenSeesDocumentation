@@ -5,7 +5,17 @@ Elastic-Perfectly Plastic Gap Material
 
 This command constructs an elastic-perfectly plastic gap uniaxial material.
 
-.. function:: uniaxialMaterial ElasticPPGap $matTag $E $Fy $gap <$eta damage>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial ElasticPPGap $matTag $E $Fy $gap <$eta damage>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('ElasticPPGap', matTag, E, Fy, gap, <eta, 'damage'>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -17,6 +27,24 @@ This command constructs an elastic-perfectly plastic gap uniaxial material.
    $gap, |float|, initial gap
    $eta, |float|, optional damping tangent (default 0.0)
    damage, |string|, optional ``damage`` flag to enable damage behavior
+
+.. figure:: figures/ElasticPP_Gap/ElasticPPGap.gif
+   :align: center
+   :width: 60%
+
+   Elastic-perfectly plastic gap material: tension gap (left) and compression gap (right)
+
+.. figure:: figures/ElasticPP_Gap/ElasticPPGapPlotA.png
+   :align: center
+   :width: 60%
+
+   Cyclic response with noDamage: the gap is re-centered on reversal
+
+.. figure:: figures/ElasticPP_Gap/ElasticPPGapPlotB.png
+   :align: center
+   :width: 60%
+
+   Cyclic response with damage: the gap grows
 
 .. admonition:: Example
 
@@ -32,4 +60,4 @@ This command constructs an elastic-perfectly plastic gap uniaxial material.
 
       ops.uniaxialMaterial('ElasticPPGap', 1, 1000.0, 10.0, 0.01)
 
-Code Developed by: |fmk|
+Code Developed by: Kevin Mackie, University of Central Florida

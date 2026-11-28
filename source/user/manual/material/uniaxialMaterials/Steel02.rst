@@ -4,10 +4,20 @@
 Steel02 Material
 ^^^^^^^^^^^^^^^^
 
-This command is used to construct a uniaxial Giuffre-Menegotto-Pinto steel material object with isotropic strain hardening.
+This command is used to construct a uniaxial Giuffre-Menegotto-Pinto steel material object with isotropic strain hardening [#FilippouEtAl1983]_.
 
 
-.. function:: uniaxialMaterial Steel02 $matTag $Fy $E $b $R0 $cR1 $cR2 <$a1 $a2 $a3 $a4 $sigInit>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Steel02 $matTag $Fy $E $b $R0 $cR1 $cR2 <$a1 $a2 $a3 $a4 $sigInit>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Steel02', matTag, Fy, E, b, R0, cR1, cR2, <a1, a2, a3, a4, sigInit>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -24,6 +34,18 @@ This command is used to construct a uniaxial Giuffre-Menegotto-Pinto steel mater
    $a4, |float|, isotropic hardening parameter. (optional: default = 1.0). see note.
    $sigInit, |float|, Initial Stress Value (optional: default = 0.0) 
 
+
+.. figure:: figures/Steel02/Steel02HystereticB.jpg
+   :align: center
+   :width: 60%
+
+   Steel02 Material -- Hysteretic Behavior of Model with Isotropic Hardening in Compression
+
+.. figure:: figures/Steel02/Steel02HystereticC.jpg
+   :align: center
+   :width: 60%
+
+   Steel02 Material -- Hysteretic Behavior of Model with Isotropic Hardening in Tension
 
 .. note::
 
@@ -45,7 +67,7 @@ This command is used to construct a uniaxial Giuffre-Menegotto-Pinto steel mater
       }
 
 
-.. [FilippouEtAl1983] Filippou, F. C., Popov, E. P., Bertero, V. V. (1983). "Effects of Bond Deterioration on Hysteretic Behavior of Reinforced Concrete Joints". Report EERC 83-19, Earthquake Engineering Research Center, University of California, Berkeley.
+.. [#FilippouEtAl1983] Filippou, F. C., Popov, E. P., Bertero, V. V. (1983). "Effects of Bond Deterioration on Hysteretic Behavior of Reinforced Concrete Joints". Report EERC 83-19, Earthquake Engineering Research Center, University of California, Berkeley.
 
 
 .. _fig-steel02:

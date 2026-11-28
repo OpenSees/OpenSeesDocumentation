@@ -5,7 +5,17 @@ PySimple1 Material
 
 This command is used to construct a PySimple1 uniaxial material object:
 
-.. function:: uniaxialMaterial PySimple1 $matTag $soilType $pult $Y50 $Cd <$c>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial PySimple1 $matTag $soilType $pult $Y50 $Cd <$c>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('PySimple1', matTag, soilType, pult, Y50, Cd, <c>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -31,7 +41,7 @@ This command is used to construct a PySimple1 uniaxial material object:
    In general the :ref:`HilberHughesTaylorMethod` algorithm is preferred over a :ref:`newmark` algorithm when using this material. This is due to the numerical oscillations that can develop with viscous damping forces under transient loading with certain solution algorithms and damping ratios.
 
 
-The equations describing PySimple1 behavior are described in [BoulangerEtAl1999]_. Only minor changes have been made in its implementation for OpenSees.
+The equations describing PySimple1 behavior are described in [#BoulangerEtAl1999]_. Only minor changes have been made in its implementation for OpenSees.
 
 The nonlinear :math:`p-y` behavior is conceptualized as consisting of elastic (:math:`p-y^e`), plastic (:math:`p-y^p`), and gap :math:`(p-y^g)` components in series. Radiation damping is modeled by a dashpot on the “far-field” elastic component :math:`(p-y^e)` of the displacement rate. The gap component consists of a nonlinear closure spring (:math:`p^c-y^g`) in parallel with a nonlinear drag spring :math:`(p^d-y^g)`. Note that :math:`y = y^e + y^p + y^g`, and that :math:`p = p^d + p^c`.
 
@@ -89,7 +99,7 @@ Viscous damping on the far-field (elastic) component of the p-y material is incl
 Code Developed by: `Ross Boulanger <https://faculty.engineering.ucdavis.edu/boulanger/>`_, UC Davis 
 
 
-.. [BoulangerEtAl1999] Boulanger, R. W., Curras, C. J., Kutter, B. L., Wilson, D. W., and Abghari, A. (1999). "Seismic soil-pile-structure interaction experiments and analyses." Journal of Geotechnical and Geoenvironmental Engineering, ASCE, 125(9): 750-759. Only minor changes have been made in its implementation for OpenSees.
+.. [#BoulangerEtAl1999] Boulanger, R. W., Curras, C. J., Kutter, B. L., Wilson, D. W., and Abghari, A. (1999). "Seismic soil-pile-structure interaction experiments and analyses." Journal of Geotechnical and Geoenvironmental Engineering, ASCE, 125(9): 750-759. Only minor changes have been made in its implementation for OpenSees.
 
 
 

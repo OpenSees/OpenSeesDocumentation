@@ -1,45 +1,61 @@
 .. _constantTimeSeries:
 
 Constant TimeSeries
-^^^^^^^^^^^^^^^^^^^
+*******************
 
-This command is used to construct a TimeSeries object in which the load factor applied remains constant and is independent of the time in the domain, i.e. :math:`\lambda = f(t) = C`.
+This command is used to construct a TimeSeries object in which the load factor is constant, independent of the time in the domain:
+
+.. math::
+
+   \lambda(t) = cFactor
 
 .. figure:: figures/ConstantTimeSeries.gif
-	:align: center
-	:figclass: align-center
+   :align: center
+   :figclass: align-center
 
-	Constant Time Series
+   Constant Time Series
 
-.. function:: timeSeries Constant $tag <-factor $cFactor>
+.. tabs::
 
-.. _fig-constantTimeSeries:
+   .. tab:: Tcl
 
-.. csv-table:: 
+      .. function:: timeSeries Constant $tag <-factor $cFactor>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.timeSeries('Constant', tag, '-factor', cFactor)
+
+.. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $tag, |integer|, unique tag among TimeSeries objects.
-   $cFactor, |float|, the load factor applied (optional: default=1.0)
+   $tag, |integer|, unique tag among TimeSeries objects
+   $cFactor, |float|, the load factor (optional: default = 1.0)
+
+.. note::
+
+   A Constant series is typically used for loads that are applied once and then held, such as gravity loads that remain on the structure during a subsequent lateral or dynamic analysis.
 
 .. admonition:: Example:
 
-   The following code demonstrates how user would create two constant time series, the first with tag **1** has a **1.0** factor, the second **2** has a constant load factr of **10.0**.
+   The following example creates two constant time series: tag **1** with a load factor of **1.0**, and tag **2** with a load factor of **10.0**.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: none
+      .. tab:: Tcl
 
-      timeSeries Constant 1
-      timeSeries Constant 2 -factor 10.0
+         .. code-block:: tcl
 
+            timeSeries Constant 1
+            timeSeries Constant 2 -factor 10.0
 
-   2. **Python Code**
+      .. tab:: Python
 
-   .. code-block:: python
+         .. code-block:: python
 
-      timSeries('Constant',  1)
-      timSeries('Constant',  2, '-factor', 10.0)
+            ops.timeSeries('Constant', 1)
+            ops.timeSeries('Constant', 2, '-factor', 10.0)
 
-
-Code Developed by: **fmk**
+Code Developed by: |fmk|

@@ -7,7 +7,17 @@ This command constructs a four-node shell element using the Bathe MITC4 formulat
 
 Use with ``-ndm 3 -ndf 6``. The section is typically a :ref:`PlateFiberSection`, :ref:`ElasticMembranePlateSection`, or layered shell section.
 
-.. function:: element ShellMITC4 $eleTag $iNode $jNode $kNode $lNode $secTag <-updateBasis> <-damp $dampTag>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element ShellMITC4 $eleTag $iNode $jNode $kNode $lNode $secTag <-updateBasis> <-damp $dampTag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('ShellMITC4', eleTag, iNode, jNode, kNode, lNode, secTag, <'-updateBasis'>, <'-damp', dampTag>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

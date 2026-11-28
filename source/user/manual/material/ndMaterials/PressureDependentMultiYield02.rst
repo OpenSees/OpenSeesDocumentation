@@ -11,9 +11,18 @@ Pressure Dependent Multi Yield 02
 
 The command to generate such a material
 
-.. admonition:: TCL command:
+.. tabs::
 
-   nDMaterial PressureDependMultiYield02 $tag $nd $rho $refShearModul $refBulkModul $frictionAng $peakShearStra $refPress $pressDependCoe $PTAng $contrac1 $contrac3 $dilat1 $dilat3 <$noYieldSurf=20 <$r1 $Gs1 …> $contrac2=5. $dilat2=3. $liquefac1=1. $liquefac2=0. $e=0.6 $cs1=0.9 $cs2=0.02 $cs3=0.7 $pa=101 <$c=0.1>>
+   .. tab:: Tcl
+
+      .. function:: nDMaterial PressureDependMultiYield02 $tag $nd $rho $refShearModul $refBulkModul $frictionAng $peakShearStra $refPress $pressDependCoe $PTAng $contrac1 $contrac3 $dilat1 $dilat3 <$noYieldSurf <$r1 $Gs1 ...> $contrac2 $dilat2 $liquefac1 $liquefac2 $e $cs1 $cs2 $cs3 $pa <$c>>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('PressureDependMultiYield02', tag, nd, rho, refShearModul, refBulkModul, frictionAng, peakShearStra, refPress, pressDependCoe, PTAng, contrac1, contrac3, dilat1, dilat3, <noYieldSurf, <r1, Gs1, ...>, contrac2, dilat2, liquefac1, liquefac2, e, cs1, cs2, cs3, pa, <c>>)
+
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -49,13 +58,16 @@ The command to generate such a material
    * For 3D problems, the stress output follows this order: :math:`\sigma_{xx}`, :math:`\sigma_{yy}`, :math:`\sigma_{zz}`, :math:`\sigma_{xy}`,:math:`\sigma_{yz}`, :math:`\sigma_{zx}`, :math:`\eta_r` and the strain output follows this order: :math:`\epsilon_{xx}`, :math:`\epsilon_{yy}`, :math:`\epsilon_{zz}`, :math:`\gamma_{xy}`, :math:`\gamma_{yz}`, :math:`\gamma_{zx}`
 
    *  The ``backbone"`` option records (secant) shear modulus reduction curves at one or more given confinements. The specific recorder command is as follows:
-   .. code::
+
+   .. code-block:: none
+
       recorder Element –ele $eleNum -file $fName -dT $deltaT material $GaussNum backbone $p1 <$p2 …>
 
    where p1, p2, … are the confinements at which modulus reduction curves are recorded. In the output file, corresponding to each given confinement there are two columns: shear strain γ and secant modulus Gs. The number of rows equals the number of yield surfaces.
    
    * Elastic or Elastoplastic response could be enforced by:
-   .. code::
+
+   .. code-block:: none
    
       Elastic:   updateMaterialStage -material $tag -stage 0
       Elastoplastic:	updateMaterialStage -material $tag -stage 1
@@ -81,14 +93,21 @@ The command to generate such a material
    dilat3, 0.0, 0.27, 0.15, 0.05, 0.0
    e, 0.85, 0.77, 0.7, 0.65, 0.55
 
-**Pressure Dependent Multi Yield 02 Examples**
+.. rubric:: Examples
 
-.. csv-table:: 
-   :header: "Description","Tcl"
-   :widths: 1, 1
+.. toctree::
+   :maxdepth: 1
 
-   "Single 2D 9-4 noded element, subjected to sinusoidal base shaking (PressureDepend02 material)", `Example 1 <https://opensees.berkeley.edu/wiki/index.php/PressureDependMultiYield02-Example_1>`_
-   "Single 3D brick element, subjected to sinusoidal base shaking (PressureDepend02 material)", `Example 2 <https://opensees.berkeley.edu/wiki/index.php/PressureDependMultiYield02-Example_2>`_
-   "Single 3D 20-8 noded element, subjected to sinusoidal base shaking (PressureDepend02 material)", `Example 3 <https://opensees.berkeley.edu/wiki/index.php/PressureDependMultiYield02-Example_3>`_
+   PressureDependentMultiYield02Example1
+   PressureDependentMultiYield02Example2
+   PressureDependentMultiYield02Example3
 
-Code Developed by: UC San Diego (**Dr. Zhaohui Yang**), Github Documentation collected by: `A. Najafi <https://najafice.github.io>`_
+.. csv-table::
+   :header: "Example", "Description"
+   :widths: 15, 60
+
+   :ref:`Example 1 <PressureDependentMultiYield02Example1>`, "single 2D 9-4 noded u-p element, subjected to sinusoidal base shaking"
+   :ref:`Example 2 <PressureDependentMultiYield02Example2>`, "single 3D 8-node brick u-p element, subjected to sinusoidal base shaking"
+   :ref:`Example 3 <PressureDependentMultiYield02Example3>`, "single 3D 20-8 noded brick u-p element, subjected to sinusoidal base shaking"
+
+Code Developed by: UC San Diego (**Dr. Zhaohui Yang**), Github Documentation collected by: `A. Najafi <https://najafice.github.io>`__

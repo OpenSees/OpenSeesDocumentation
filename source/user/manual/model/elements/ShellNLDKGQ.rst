@@ -5,7 +5,17 @@ ShellNLDKGQ Element
 
 This command constructs a four-node quadrilateral shell element with geometric nonlinearity based on the updated Lagrangian formulation. It extends the :ref:`ShellDKGQ` element for large-deformation analysis. Use with ``-ndm 3 -ndf 6``.
 
-.. function:: element ShellNLDKGQ $eleTag $iNode $jNode $kNode $lNode $secTag <-damp $dampTag>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element ShellNLDKGQ $eleTag $iNode $jNode $kNode $lNode $secTag <-damp $dampTag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('ShellNLDKGQ', eleTag, iNode, jNode, kNode, lNode, secTag, <'-damp', dampTag>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

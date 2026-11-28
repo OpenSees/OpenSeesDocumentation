@@ -3,6 +3,31 @@
 modalProperties Command
 ***********************
 
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: modalProperties <-print> <-return> <-file $reportFileName> <-unorm>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.modalProperties('-print', '-return', '-file', reportFileName, '-unorm')
+
+.. csv-table:: 
+   :header: "Argument", "Type", "Description"
+   :widths: 10, 10, 40
+   
+   -print, |string|, "Optional. If included, a report of the modal properties is printed to the console."
+   -return, |string|, "Optional. If included, a report of the modal properties will be returned as a dict object to Python."
+   -file, |string|, "Optional. If included, a report of the modal properties is printed to the file $reportFileName."
+   $reportFileName, |string|, "Optional, but mandatory if the -file option is included. Indicates the filename for the report. If the file does not exist, it will be created. If the file exists, it will be overwritten."
+   -unorm, |string|, "Optional. If included, the computation of the modal properties will be carried out using a displacement-normalized version of the eigenvectors."
+
+
+.. rubric:: Discussion
+
 |  This command is used to compute the modal properties of a model after an :ref:`eigen`.
 |  This command computes the following modal properties:
 
@@ -15,18 +40,6 @@ modalProperties Command
    *  :math:`MPMc` : The cumulative modal participation masses.
    *  :math:`MPM\left(\%\right)` : The modal participation masse ratios.
    *  :math:`MPMc\left(\%\right)` : The cumulative modal participation masse ratios.
-
-.. function:: modalProperties <-print> <-return> <-file $reportFileName> <-unorm>
-
-.. csv-table:: 
-   :header: "Argument", "Type", "Description"
-   :widths: 10, 10, 40
-   
-   -print, |string|, "Optional. If included, a report of the modal properties is printed to the console."
-   -return, |string|, "Optional. If included, a report of the modal properties will be returned as a dict object to Python."
-   -file, |string|, "Optional. If included, a report of the modal properties is printed to the file $reportFileName."
-   $reportFileName, |string|, "Optional, but mandatory if the -file option is included. Indicates the filename for the report. If the file does not exist, it will be created. If the file exists, it will be overwritten."
-   -unorm, |string|, "Optional. If included, the computation of the modal properties will be carried out using a displacement-normalized version of the eigenvectors."
 
 .. admonition:: Return value with ``-return``
 
@@ -224,8 +237,11 @@ Theory
 |  If the default solver is used in the :ref:`eigen` (-genBandArpack), and the option **-unorm** is not used, the eigenvectors are mass-normalized and :math:`gm` will be an identity matrix, i.e. a diagonal matrix whose diagonal entries are = 1, and whose size is :math:`n_m \times n_m` (where :math:`n_m` is the number of requested eigenvalues).
 |  
 |  The modal participation factor matrix :math:`MPF` is a :math:`n_m \times ndf` matrix (where ndf = 3 in 2D and 6 in 3D), where each row contains the modal participation factors for each DOF. The modal participation factor for a certain mode :math:`i` and DOF :math:`j` indicates how strongly the motion (or rotation) associated to that DOF is represented in the eigenvector :math:`i`
+
 .. math::
+
    MPF_{ij} = \frac{\Phi_{i}^T M T_j}{gm_{ii}}
+
 |  where :math:`T_j` defines the magnitude of the rigid body response to imposed rigid body motion (displacement or infinitesimal rotation) in the DOF :math:`j`. Each :math:`ndf \times 1` block :math:`T_{nj}` corresponds to the node :math:`n` and it is defined as (for the 3D/6DOFs case):
 
 .. math::

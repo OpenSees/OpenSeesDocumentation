@@ -1,7 +1,7 @@
 .. ElasticTubularJoint:
 
 ElasticTubularJoint Element
-^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct an ElasticTubularJoint element object, which models joint flexibility of tubular joints in two dimensional analysis of any structure having tubular joints.
 
@@ -9,13 +9,17 @@ This command is used to construct an ElasticTubularJoint element object, which m
 Command Lines
 """"""""""""""
 
-TCL:
+.. tabs::
 
-.. function:: element ElasticTubularJoint $eleTag $iNode $jNode $Brace_Diameter $Brace_Angle $E $Chord_Diameter $Chord_Thickness $Chord_Angle
+   .. tab:: Tcl
 
-Python:
+      .. function:: element ElasticTubularJoint $eleTag $iNode $jNode $Brace_Diameter $Brace_Angle $E $Chord_Diameter $Chord_Thickness $Chord_Angle
 
-.. function:: element('ElasticTubularJoint', eleTag, iNode, jNode, Brace_Diameter, Brace_Angle, E, Chord_Diameter, Chord_Thickness, Chord_Angle)
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('ElasticTubularJoint', eleTag, iNode, jNode, Brace_Diameter, Brace_Angle, E, Chord_Diameter, Chord_Thickness, Chord_Angle)
 
 where:
 

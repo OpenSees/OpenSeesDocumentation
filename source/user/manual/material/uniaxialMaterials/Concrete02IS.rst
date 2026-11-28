@@ -5,7 +5,17 @@ Concrete02IS Material (Concrete02 with Initial Stiffness Control)
 
 This command is used to construct a uniaxial concrete material with the same compressive envelope and tension/cyclic behavior as :ref:`Concrete02`, but with **user-defined initial stiffness** *E*\ :sub:`0`. In Concrete02 the initial stiffness is fixed at :math:`E_c = 2f'_c/\varepsilon_{c0}`; Concrete02IS allows any *E*\ :sub:`0` (e.g. :math:`57000\sqrt{f'_c}` or secant stiffness to peak).
 
-.. function:: uniaxialMaterial Concrete02IS $matTag $E0 $fpc $epsc0 $fpcu $epsU <$lambda $ft $Ets>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Concrete02IS $matTag $E0 $fpc $epsc0 $fpcu $epsU <$lambda $ft $Ets>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Concrete02IS', matTag, E0, fpc, epsc0, fpcu, epsU, <lambda, ft, Ets>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

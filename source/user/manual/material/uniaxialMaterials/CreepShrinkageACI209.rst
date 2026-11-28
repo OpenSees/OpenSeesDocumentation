@@ -5,7 +5,17 @@ CreepShrinkageACI209 -- Wrapper Creep Material
 
 This command is used to construct a uniaxial time-dependent material object that wraps around an existing base material to simulate creep and shrinkage under sustained loads. The creep and shrinkage evolution equations follow ACI 209R-92. The wrapper subtracts the computed creep and shrinkage strains from the total applied strain before passing the resulting mechanical strain to the base material, so any ``uniaxialMaterial`` can be made time-dependent with this wrapper.
 
-.. function:: uniaxialMaterial CreepShrinkageACI209 $matTag $baseMaterial $tD $epsshu $psish $Tcr $phiu $psicr1 $psicr2 $tcast
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial CreepShrinkageACI209 $matTag $baseMaterial $tD $epsshu $psish $Tcr $phiu $psicr1 $psicr2 $tcast
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('CreepShrinkageACI209', matTag, baseMaterial, tD, epsshu, psish, Tcr, phiu, psicr1, psicr2, tcast)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -79,7 +89,7 @@ where :math:`t_i` is the time of each previous stress increment and the factor :
 
 **References**
 
-This wrapper creep material was adapted from the TDConcrete material. A manual describing TDConcrete can be found at: `https://data.mendeley.com/datasets/z4gxnhchky/5 <https://data.mendeley.com/datasets/z4gxnhchky/5>`_
+This wrapper creep material was adapted from the TDConcrete material. A manual describing TDConcrete can be found at: `https://data.mendeley.com/datasets/z4gxnhchky/5 <https://data.mendeley.com/datasets/z4gxnhchky/5>`__
 
 1. American Concrete Institute (ACI). (2002). *ACI PRC-209-92: Prediction of Creep, Shrinkage, and Temperature Effects in Concrete Structures* (Reapproved 2008). ACI Committee 209. ISBN: 9780870311222.
 
@@ -87,4 +97,4 @@ This wrapper creep material was adapted from the TDConcrete material. A manual d
 
 3. Knaack, A. (2013). *Sustainable concrete structures using recycled concrete aggregate: Short-term and long-term behavior considering material variability* (Doctoral dissertation, University of Notre Dame), 680 pp.
 
-Code developed by: `Javad Esmaeelpour <jvd.esm@gmail.com>`_, `Mark D. Denavit <mdenavit@utk.edu>`_, and `Michael H. Scott <michael.scott@oregonstate.edu>`_. Based on TDConcrete by `Adam M. Knaack <aknaack@schaefer-inc.com>`_ and `Yahya C. Kurama <ykurama@nd.edu>`_.
+Code developed by: `Javad Esmaeelpour <jvd.esm@gmail.com>`__, `Mark D. Denavit <mdenavit@utk.edu>`__, and `Michael H. Scott <michael.scott@oregonstate.edu>`__. Based on TDConcrete by `Adam M. Knaack <aknaack@schaefer-inc.com>`__ and `Yahya C. Kurama <ykurama@nd.edu>`__.

@@ -5,7 +5,13 @@
 Copyright and License
 *********************
 
-The software is Copyright @ 1999-2020 The Regents of the University of California (The Regents). It is free for anybody to use, with the exception being that if you sell software that includes OpenSees source code you must obtain a license to do so from UC Berkeley, and like all software you use at your own risk. That license in all it's legal glory:
+OpenSees is Copyright © 1999-2026 The Regents of the University of California (The Regents). In summary:
+
+* **Free to use:** anyone may use and modify OpenSees for their own internal purposes, including personal exploration, education, academic research, and commercial engineering or research activities. Educational, research, and nonprofit organizations may also redistribute OpenSees for noncommercial purposes.
+* **Not free to sell:** you may **not** use the OpenSees source code, or applications built from it, in a product that you sell, whether as a downloadable application or as a web service that people pay to use. To do so you must first obtain a commercial license from the University of California Office of Technology Licensing (contact details below).
+* **No warranty:** OpenSees is provided "as is", and you use it at your own risk.
+
+This summary is for convenience only. The license itself, which governs, is:
 
 .. code-block:: none 
 
@@ -37,7 +43,7 @@ The software is Copyright @ 1999-2020 The Regents of the University of Californi
    AND ITS DOCUMENTATION, EVEN IF REGENTS HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.  
    REGENTS GRANTS NO EXPRESS OR IMPLIED LICENSE IN ANY PATENT RIGHTS OF REGENTS BUT HAS 
    IMPLEMENTED AN  INDIVIDUAL CONTRIBUTOR LICENSE AGREEMENT FOR THE OPENSEES PROJECT AT THE 
-   UNIVERISTY OF CALIFORNIA, BERKELEY TO BENEFIT THE END USER.
+   UNIVERSITY OF CALIFORNIA, BERKELEY TO BENEFIT THE END USER.
 
    REGENTS SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
    WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE SOFTWARE AND 

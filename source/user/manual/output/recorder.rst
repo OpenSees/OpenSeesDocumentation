@@ -1,14 +1,23 @@
-
 .. _recorder:
 
 recorder Command
 ****************
 
-This command is used to generate a recorder object which is to monitor what is happening during the analysis and generate output for the user. The output may go to the screen, files, databases, or to remote processes through the TCP/IP options.
+This command is used to construct a Recorder object, which monitors the model during the analysis and writes results for the user. Recorders write after every converged step (or at a time interval given by the user), to the screen, files, databases or, through the TCP/IP options, to another process.
 
-.. function:: recorder $recorderType $arg1 $arg2 ...
+.. tabs::
 
-The type of recorder created and the additional arguments required depends on the $recorderType provided in the command.
+   .. tab:: Tcl
+
+      .. function:: recorder $recorderType $arg1 $arg2 ...
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.recorder(recorderType, *args)
+
+The type of recorder created, and the additional arguments required, depend on **$recorderType**:
 
 .. toctree::
    :caption: 1. Recorders to record Node Information
@@ -42,10 +51,9 @@ The type of recorder created and the additional arguments required depends on th
 
 .. note::
 
-   The function returns a value:
-   
-   **>0** an integer tag that can be used as a handle to remove a recorder with the :ref:`remove` command.
-
-   **-1** recorder command failed if integer -1 returned.
+   #. OpenSees writes no results unless the user creates recorders (or uses the output commands) in the script.
+   #. The command returns an integer tag, **> 0**, if the recorder was created, and **-1** if it failed (the reason is printed). Store the tag in a variable to remove the recorder later with the :ref:`remove` command.
+   #. Output files may not be complete until the recorder is closed. Recorders are closed when they are removed, or by the **wipe** command or the end of the script.
+   #. Not all recorders are available in both interpreters, and some are only available if OpenSees was built with an optional library. See the page of each recorder.
 
 Code Developed by: |fmk|

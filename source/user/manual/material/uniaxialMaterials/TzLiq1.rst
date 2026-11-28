@@ -5,9 +5,20 @@ TzLiq1 Material
 
 The command constructs a uniaxial t-z material that incorporates liquefaction effects. This t-z material is used with a zeroLength element to connect a pile (beam-column element) to a 2 D plane-strain FE mesh. The t-z material obtains the average mean effective stress (which decreases with increasing excess pore pressure) from two specified soil elements. Currently, the implementation requires that the specified soil elements consist of FluidSolidPorousMaterials in FourNodeQuad elements.
 
-.. function:: uniaxialMaterial TzLiq1 $matTag $soilType $tult $Z50 <$c> $ele1 $ele2
+.. tabs::
 
-.. function:: uniaxialMaterial TzLiq1 $matTag $soilType $tult $Z50 <$c> -timeSeries $tag
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial TzLiq1 $matTag $soilType $tult $Z50 <$c> $ele1 $ele2
+
+      .. function:: uniaxialMaterial TzLiq1 $matTag $soilType $tult $Z50 <$c> -timeSeries $tag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('TzLiq1', matTag, soilType, tult, Z50, <c>, ele1, ele2)
+         ops.uniaxialMaterial('TzLiq1', matTag, soilType, tult, Z50, <c>, '-timeSeries', tag)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -23,7 +34,17 @@ The command constructs a uniaxial t-z material that incorporates liquefaction ef
 
 To model the effects of liquefaction with TzLiq1, it is necessary to use the material stage updating command:
 
-.. function:: updateMaterialStage  –material matNum  –stage sNum
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: updateMaterialStage -material $matNum -stage $sNum
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.updateMaterialStage('-material', matNum, '-stage', sNum)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -40,7 +61,7 @@ To model the effects of liquefaction with TzLiq1, it is necessary to use the mat
 
    The default value of sNum is 0 (i.e., sNum=0 if updateMaterialStage is not called). 
 
-   Note that the updateMaterialStage command is used with some soil material models, and that sNum=0 generally corresponds to the application of gravity loads (e.g., elastic behavior with no excess pore pressure development) and sNum=1 generally corresponds to undrained loading (e.g., plastic behavior with excess pore pressure development).
+   Note that the updateMaterialStage command is used with some soil material models, and that sNum=0 generally corresponds to the application of gravity loads (e.g., elastic behavior with no excess pore pressure development) and sNum=1 generally corresponds to undrained loading (e.g., plastic behavior with excess pore pressure development). The gravity analysis cannot use the **Linear** algorithm, as the soil materials do not work with it; use **Newton** or another algorithm.
 
    Also refer to the notes of :ref:`TzSimple1`
 
@@ -85,4 +106,3 @@ The following constructs a TzSimple material with tag **1**, soil type **2**, :m
 Code Developed by: `Ross Boulanger <https://faculty.engineering.ucdavis.edu/boulanger/>`_, UC Davis 
 
 
-.. [BoulangerEtAl1999] Boulanger, R. W., Curras, C. J., Kutter, B. L., Wilson, D. W., and Abghari, A. (1999). "Seismic soil-pile-structure interaction experiments and analyses." Journal of Geotechnical and Geoenvironmental Engineering, ASCE, 125(9): 750-759.

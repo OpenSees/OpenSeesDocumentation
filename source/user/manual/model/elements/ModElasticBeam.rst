@@ -9,9 +9,33 @@ The modeling technique is based on a number of analytical studies discussed in Z
 
 The arguments depend on the dimension of the problem, ``ndm``:
 
-For ``ndm=2`` (two-dimensional problem):
+.. tabs::
 
-.. function:: element ModElasticBeam2d $eleTag $iNode $jNode $A $E $Iz, $K11, $K33, $K44, $transfTag <-mass $massDens> <-cMass>
+   .. tab:: Tcl
+
+      For ``ndm=2``:
+
+      .. function:: element ModElasticBeam2d $eleTag $iNode $jNode $A $E $Iz $K11 $K33 $K44 $transfTag <-mass $massDens> <-cMass>
+
+      For ``ndm=3``:
+
+      .. function:: element ModElasticBeam3d $eleTag $iNode $jNode $A $E $G $J $Iy $Iz $K11y $K33y $K44y $K11z $K33z $K44z $transfTag <-mass $massDens> <-cMass>
+
+   .. tab:: Python
+
+      For ``ndm=2``:
+
+      .. code-block:: python
+
+         ops.element('ModElasticBeam2d', eleTag, iNode, jNode, A, E, Iz, K11, K33, K44, transfTag, <'-mass', massDens>, <'-cMass'>)
+
+      For ``ndm=3``:
+
+      .. code-block:: python
+
+         ops.element('ModElasticBeam3d', eleTag, iNode, jNode, A, E, G, J, Iy, Iz, K11y, K33y, K44y, K11z, K33z, K44z, transfTag, <'-mass', massDens>, <'-cMass'>)
+
+      In Python, **ModElasticBeam** may also be used, the 2D or 3D element being chosen from the dimension of the model.
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -25,35 +49,12 @@ For ``ndm=2`` (two-dimensional problem):
    "$J",                    "|float|",   "Torsional moment of inertia of cross section"
    "$Iy",                   "|float|",   "Second moment of area about the local y-axis"
    "$Iz",                   "|float|",   "Second moment of area about the local z-axis"
-   "$K11, K33, K44",        "|float|",   "Stiffness modifiers---see notes below"
-   "$secTag",               "|integer|", "Identifier for previously-defined section object"
+   "$K11 $K33 $K44",        "|float|",   "Stiffness modifiers (2D)---see notes below"
+   "$K11y $K33y $K44y",     "|float|",   "Stiffness modifiers for bending about the local y-axis (3D)"
+   "$K11z $K33z $K44z",     "|float|",   "Stiffness modifiers for bending about the local z-axis (3D)"
    "$transfTag",            "|integer|", "Identifier for previously-defined coordinate-transformation object"
    "<-mass $massDens>",     "|float|",   "Element mass per unit length (optional: default = 0.0)"
    "-cMass",                "|string|",  "To form consistent mass matrix (optional)"
-
-For ``ndm=3`` (three-dimensional problem):
-
-.. function:: element ModElasticBeam2d $eleTag $iNode $jNode $A $E $Iz, $K11y, $K33y, $K44y, $K11z, $K33z, $K44z, $transfTag <-mass $massDens> <-cMass>
-
-.. csv-table::
-   :header: "Argument", "Type", "Description"
-   :widths: 10, 10, 40
-
-   "$eleTag",               "|integer|", "Unique element object tag"
-   "$iNode $jNode",         "|integer|", "End node tags"
-   "$A",                    "|float|",   "Cross-sectional area of element"
-   "$E",                    "|float|",   "Young's Modulus"
-   "$G",                    "|float|",   "Shear Modulus"
-   "$J",                    "|float|",   "Torsional moment of inertia of cross section"
-   "$Iy",                   "|float|",   "Second moment of area about the local y-axis"
-   "$Iz",                   "|float|",   "Second moment of area about the local z-axis"
-   "$K11y, K33y, K44y",     "|float|",   "Stiffness modifiers for bending about the local y-axis---see notes below"
-   "$K11z, K33z, K44z",     "|float|",   "Stiffness modifiers for bending about the local z-axis---see notes below"
-   "$secTag",               "|integer|", "Identifier for previously-defined section object"
-   "$transfTag",            "|integer|", "Identifier for previously-defined coordinate-transformation object"
-   "<-mass $massDens>",     "|float|",   "Element mass per unit length (optional: default = 0.0)"
-   "-cMass",                "|string|",  "To form consistent mass matrix (optional)"
-
 
 **Element Formation:**
 
@@ -79,6 +80,6 @@ The rotational stiffness at the ends of the original beam element is :math:`K_e=
    
 **References:**
 
-.. [1] Zareian, F. and Medina, R. A. (2010). “A practical method for proper modeling of structural damping in inelastic plane structural systems,” Computers & Structures, Vol. 88, 1-2, pp. 45-53.
-.. [2] Zareian, F. and Krawinkler, H. (2009). "Simplified performance-based earthquake engineering" Technical Report 169, The John A. Blume Earthquake Engineering Research Center, Department of Civil Engineering, Stanford University, Stanford, CA.
-.. [3] `OpenSees Wiki page for ModElasticBeam2d <https://opensees.berkeley.edu/wiki/index.php/Elastic_Beam_Column_Element_with_Stiffness_Modifiers>`_
+#. Zareian, F. and Medina, R. A. (2010). “A practical method for proper modeling of structural damping in inelastic plane structural systems,” Computers & Structures, Vol. 88, 1-2, pp. 45-53.
+#. Zareian, F. and Krawinkler, H. (2009). "Simplified performance-based earthquake engineering" Technical Report 169, The John A. Blume Earthquake Engineering Research Center, Department of Civil Engineering, Stanford University, Stanford, CA.
+#. `OpenSees Wiki page for ModElasticBeam2d <https://opensees.berkeley.edu/wiki/index.php/Elastic_Beam_Column_Element_with_Stiffness_Modifiers>`__

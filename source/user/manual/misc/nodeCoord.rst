@@ -3,36 +3,49 @@
 nodeCoord Command
 *****************
 
-This command returns the current coordinate at a specified node.
+This command returns the coordinates of a node.
 
-.. function:: nodeCoord $nodeTag <$dim>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: nodeCoord $nodeTag <$dim>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         crd = ops.nodeCoord(nodeTag, dim)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $nodeTag, |integer|, tag identifying node whose velocities are sought
-   $dim, |integer|, optional: specific crd dimension at the node (1 through ndm)
+   $nodeTag, |integer|, tag of the node
+   $dim, |integer|, "coordinate direction (1 through **ndm**) (optional: default = all)"
 
 .. note::
 
-   If optional $ddim is not provided, an array containing all coordinate components is returned.
+   If **$dim** is given, the command returns a single value. Otherwise it returns a list of the coordinate for every direction at the node.
 
 .. admonition:: Example:
 
-   The following example is used to set the variable **crdNode** to the nodal coordinates for the node given by the variable **nodeTag**.
+   The following example sets the variable **crd** to the coordinate of the node with tag **nodeTag** in the **1** direction, and **crdAll** to all its coordinates.
 
-   1. **Tcl Code** (note use of **set** and **[ ]**)
+   .. tabs::
 
-   .. code-block:: tcl
+      .. tab:: Tcl
 
-	set crdNode [nodeCoord $nodeTag]
+         .. code-block:: tcl
 
-   2. **Python Code**
+            set crd [nodeCoord $nodeTag 1]
+            set crdAll [nodeCoord $nodeTag]
 
-   .. code-block:: python
+      .. tab:: Python
 
-	crdNode = nodeCoord(nodeTag)
+         .. code-block:: python
 
+            crd = ops.nodeCoord(nodeTag, 1)
+            crdAll = ops.nodeCoord(nodeTag)
 
-Code developed by: |fmk|
+Code Developed by: |fmk|

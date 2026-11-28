@@ -5,7 +5,17 @@ SurfaceLoad Element
 
 This command constructs a four-node surface load element that applies uniform pressure normal to a quadrilateral face. The element distributes energetically conjugate nodal forces to nodes shared with adjacent 3D brick or shell elements. Use with ``-ndm 3 -ndf 3`` or ``-ndf 6``.
 
-.. function:: element SurfaceLoad $eleTag $iNode $jNode $kNode $lNode $pressure
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element SurfaceLoad $eleTag $iNode $jNode $kNode $lNode $pressure
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('SurfaceLoad', eleTag, iNode, jNode, kNode, lNode, pressure)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

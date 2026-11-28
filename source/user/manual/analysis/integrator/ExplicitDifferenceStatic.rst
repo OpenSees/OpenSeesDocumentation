@@ -1,15 +1,19 @@
 .. _ExplicitDifferenceStatic:
 
-ExplicitDifferenceStatic
-------------------------
+ExplicitDifferenceStatic Integrator
+***********************************
 
-This command is used to construct an explicit central-difference (leap-frog)
-transient integrator that additionally applies Cundall/FLAC-style **local
-non-viscous damping** to the assembled nodal unbalance, making it usable as a
-dynamic-relaxation / pseudo-static solver as well as a plain explicit
-dynamics integrator.
+.. tabs::
 
-.. function:: integrator ExplicitDifferenceStatic <-alpha $alpha> <-simple> <-vEps $vEps>
+   .. tab:: Tcl
+
+      .. function:: integrator ExplicitDifferenceStatic <-alpha $alpha> <-simple> <-vEps $vEps>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.integrator('ExplicitDifferenceStatic', '-alpha', alpha, '-simple', '-vEps', vEps)
 
 .. csv-table::
    :header: "Argument", "Type", "Description", "Default"
@@ -19,7 +23,14 @@ dynamics integrator.
    "-simple", "flag", "Use the simple damping law :math:`F_d=-\alpha|F|\,\mathrm{sign}(v)` instead of the default combined law", "combined (off)"
    "-vEps $vEps", "|float|", "Velocity-sign dead-band :math:`\varepsilon_v \ge 0`, absolute, in model velocity units: while :math:`|v|\le\varepsilon_v` the previously held sign of :math:`v` is reused instead of recomputed", "1e-4"
 
-Available in both the Tcl and Python interpreters.
+
+.. rubric:: Discussion
+
+This command is used to construct an explicit central-difference (leap-frog)
+transient integrator that additionally applies Cundall/FLAC-style **local
+non-viscous damping** to the assembled nodal unbalance, making it usable as a
+dynamic-relaxation / pseudo-static solver as well as a plain explicit
+dynamics integrator.
 
 .. note::
    * Leap-frog scheme: velocities are stored at half time steps
@@ -59,7 +70,7 @@ Available in both the Tcl and Python interpreters.
      force from the applied nodal loads only, so it vanished identically in
      free vibration (no applied load); this has since been corrected to use
      the actual solved acceleration/unbalance as described above.
-   * See also ``integrator ExplicitBathe $p <$flag> <-lnvd $alpha>``, which
+   * See also ``integrator ExplicitBathe $p <$flag> <-lnvd $alpha>`` (:ref:`ExplicitBathe`), which
      adds the same "simple" local non-viscous damping law to Bathe's
      composite explicit scheme (no "combined" option).
 
@@ -166,23 +177,31 @@ damping should not contaminate the computed response.
 
 .. admonition:: Example
 
-   1. **Tcl Code**
+   The following examples create ExplicitDifferenceStatic integrators with different damping options.
 
-   .. code-block:: tcl
+   .. tabs::
 
-      integrator ExplicitDifferenceStatic -alpha 0.8
-      integrator ExplicitDifferenceStatic -alpha 0.3 -simple
-      integrator ExplicitDifferenceStatic -alpha 0.59 -vEps 1.0e-6
-      # default: -alpha 0.59, combined form, vEps 1e-4
-      integrator ExplicitDifferenceStatic
+      .. tab:: Tcl
 
-   2. **Python Code**
+         .. code-block:: tcl
 
-   .. code-block:: python
+            integrator ExplicitDifferenceStatic -alpha 0.8
+            integrator ExplicitDifferenceStatic -alpha 0.3 -simple
+            integrator ExplicitDifferenceStatic -alpha 0.59 -vEps 1.0e-6
+            # default: -alpha 0.59, combined form, vEps 1e-4
+            integrator ExplicitDifferenceStatic
 
-      ops.integrator('ExplicitDifferenceStatic', '-alpha', 0.8, '-simple')
+      .. tab:: Python
 
-   3. **SDOF free-vibration decay example**
+         .. code-block:: python
+
+            ops.integrator('ExplicitDifferenceStatic', '-alpha', 0.8)
+            ops.integrator('ExplicitDifferenceStatic', '-alpha', 0.3, '-simple')
+            ops.integrator('ExplicitDifferenceStatic', '-alpha', 0.59, '-vEps', 1.0e-6)
+            # default: -alpha 0.59, combined form, vEps 1e-4
+            ops.integrator('ExplicitDifferenceStatic')
+
+   **SDOF free-vibration decay example**
 
    A single-DOF spring-mass oscillator released from rest at :math:`u_0=1`
    with no applied load. Theory predicts the ratio of successive
@@ -195,7 +214,7 @@ damping should not contaminate the computed response.
 
    |  :download:`example_sdof_decay.tcl <../codeExample/example_sdof_decay.tcl>`   **(TCL)**.
 
-   4. **Pseudo-static relaxation example**
+   **Pseudo-static relaxation example**
 
    A 4-DOF chain of springs and lumped masses, each node carrying a constant
    load :math:`P`, relaxed with the default damping (:math:`\alpha=0.59`,

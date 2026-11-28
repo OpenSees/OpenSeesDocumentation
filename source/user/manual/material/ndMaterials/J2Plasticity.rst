@@ -5,7 +5,18 @@ J2 Plasticity Material
 
 This command is used to construct an multi dimensional material object that has a von Mises (J2) yield criterion and isotropic hardening.
 
-.. function:: nDMaterial J2Plasticity $matTag $K $G $sig0 $sigInf $delta $H
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: nDMaterial J2Plasticity $matTag $K $G $sig0 $sigInf $delta $H <$eta>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('J2Plasticity', matTag, K, G, sig0, sigInf, delta, H, <eta>)
+
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -17,7 +28,8 @@ This command is used to construct an multi dimensional material object that has 
    $sig0, |float|,	   initial yield stress
    $sigInf, |float|,	   final saturation yield stress
    $delta, |float|,	   exponential hardening parameter
-   $H, |float|,linear hardening parameter
+   $H, |float|, linear hardening parameter
+   $eta, |float|, "viscosity parameter; 0 for the rate-independent case (optional: default = 0.0)"
 
 .. note::
 

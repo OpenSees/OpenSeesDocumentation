@@ -5,7 +5,17 @@ BrickUP Element
 
 This command constructs an eight-node hexahedral brick element for coupled solid-fluid (u-p) analysis of saturated porous media. Each node has three solid displacement DOFs and one pore-pressure DOF. Use with ``-ndm 3 -ndf 4``.
 
-.. function:: element brickUP $eleTag $N1 $N2 $N3 $N4 $N5 $N6 $N7 $N8 $matTag $bulk $fmass $permX $permY $permZ <$bX $bY $bZ>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element brickUP $eleTag $N1 $N2 $N3 $N4 $N5 $N6 $N7 $N8 $matTag $bulk $fmass $permX $permY $permZ <$bX $bY $bZ>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('brickUP', eleTag, N1, N2, N3, N4, N5, N6, N7, N8, matTag, bulk, fmass, permX, permY, permZ, <bX, bY, bZ>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

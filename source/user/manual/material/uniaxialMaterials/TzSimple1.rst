@@ -5,7 +5,17 @@ TzSimple1 Material
 
 This command is used to construct a TzSimple1 uniaxial material object:
 
-.. function:: uniaxialMaterial TzSimple1 $matTag $tzType $tult $z50 <$c>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial TzSimple1 $matTag $tzType $tult $z50 <$c>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('TzSimple1', matTag, tzType, tult, z50, <c>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -29,7 +39,7 @@ This command is used to construct a TzSimple1 uniaxial material object:
 
 EQUATIONS and EXAMPLERESPONSES:
 
-The equations describing PySimple1 behavior are described in [BoulangerEtAl1990]_. Only minor changes have been made in its implementation for OpenSees.
+The equations describing PySimple1 behavior are described in [#BoulangerEtAl1999]_. Only minor changes have been made in its implementation for OpenSees.
 
 
 The nonlinear t-z behavior is conceptualized as consisting of elastic (:math:`t-z^e`) and plastic (:math:`t-z^p`) components in series. Radiation damping is modeled by a dashpot on the “far-field” elastic component (:math:`t-z^e`) of the displacement rate. Note that :math:`z = z^e + z^p`, and that :math:`t = t^e = t^p`.
@@ -82,7 +92,7 @@ Examples of the cyclic loading response of TzSimple1 are given in the following 
 Code Developed by: `Ross Boulanger <https://faculty.engineering.ucdavis.edu/boulanger/>`_, UC Davis 
 
 
-.. [BoulangerEtAl1999] Boulanger, R. W., Curras, C. J., Kutter, B. L., Wilson, D. W., and Abghari, A. (1999). "Seismic soil-pile-structure interaction experiments and analyses." Journal of Geotechnical and Geoenvironmental Engineering, ASCE, 125(9): 750-759. Only minor changes have been made in its implementation for OpenSees.
+.. [#BoulangerEtAl1999] Boulanger, R. W., Curras, C. J., Kutter, B. L., Wilson, D. W., and Abghari, A. (1999). "Seismic soil-pile-structure interaction experiments and analyses." Journal of Geotechnical and Geoenvironmental Engineering, ASCE, 125(9): 750-759. Only minor changes have been made in its implementation for OpenSees.
 
 
 

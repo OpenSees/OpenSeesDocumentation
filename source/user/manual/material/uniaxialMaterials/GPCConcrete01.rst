@@ -1,6 +1,6 @@
 .. _GPCConcrete01:
 
-GPCConcrete01 Material – Geopolymer Concrete
+GPCConcrete01 Material - Geopolymer Concrete
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct a uniaxial compressive stress-strain material object for geopolymer concrete (GPC), with optional confinement of rectangular sections. The envelope is a cubic polynomial with a double root at the ultimate strain, so the stress returns smoothly to zero at that strain. The material has no tensile strength.
@@ -9,11 +9,31 @@ If only the unconfined parameters are given, the unconfined GPC model is used. I
 
 **Unconfined**
 
-.. function:: uniaxialMaterial GPCConcrete01 $matTag $fck $ecu
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial GPCConcrete01 $matTag $fck $ecu
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('GPCConcrete01', matTag, fck, ecu)
 
 **Confined (rectangular section)**
 
-.. function:: uniaxialMaterial GPCConcrete01 $matTag $fck $ecu $fyh $diaLat $bk $hk $s <$Mfck>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial GPCConcrete01 $matTag $fck $ecu $fyh $diaLat $bk $hk $s <$Mfck>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('GPCConcrete01', matTag, fck, ecu, fyh, diaLat, bk, hk, s, <Mfck>)
 
 .. list-table::
    :widths: 10 10 40
@@ -108,8 +128,8 @@ Because of the factor $Mfck = 0.7, the computed fcc can be lower than $fck for l
 
 **References**
 
-- Kocaer O, Aldemir A. Compressive stress–strain model for the estimation of the flexural capacity of reinforced geopolymer concrete members. *Structural Concrete*. 2023;24(4):5102–5121. https://doi.org/10.1002/suco.202200914
-- Kocaer O, Aldemir A. Confined compressive stress–strain model for rectangular geopolymer reinforced concrete members. *Structural Concrete*. 2024. https://doi.org/10.1002/suco.202300973
-- Kent DC, Park R. Flexural members with confined concrete. *Journal of the Structural Division, ASCE*. 1971;97:1969–1990.
+- Kocaer O, Aldemir A. Compressive stress-strain model for the estimation of the flexural capacity of reinforced geopolymer concrete members. *Structural Concrete*. 2023;24(4):5102-5121. https://doi.org/10.1002/suco.202200914
+- Kocaer O, Aldemir A. Confined compressive stress-strain model for rectangular geopolymer reinforced concrete members. *Structural Concrete*. 2024. https://doi.org/10.1002/suco.202300973
+- Kent DC, Park R. Flexural members with confined concrete. *Journal of the Structural Division, ASCE*. 1971;97:1969-1990.
 
 Code Developed by: Alper Aldemir, Hacettepe University, Department of Civil Engineering, Structures Division 

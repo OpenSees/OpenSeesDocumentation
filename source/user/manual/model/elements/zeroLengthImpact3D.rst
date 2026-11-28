@@ -5,7 +5,17 @@ zeroLengthImpact3D Element
 
 This command constructs a node-to-node zero-length contact element in 3D to simulate impact/pounding and friction. It extends zeroLengthContact3D with ImpactMaterial-style behavior (Hertz impact model). The element is fast-converging and can be used for surface-to-surface contact by connecting nodes on the constrained surface to nodes on the retained surface.
 
-.. function:: element zeroLengthImpact3D $eleTag $cNode $rNode $direction $initGap $frictionRatio $Kt $Kn $Kn2 $Delta_y $cohesion
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element zeroLengthImpact3D $eleTag $cNode $rNode $direction $initGap $frictionRatio $Kt $Kn $Kn2 $Delta_y $cohesion
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('zeroLengthImpact3D', eleTag, cNode, rNode, direction, initGap, frictionRatio, Kt, Kn, Kn2, Delta_y, cohesion)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -30,7 +40,7 @@ This command constructs a node-to-node zero-length contact element in 3D to simu
 
 .. seealso::
 
-   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/ZeroLengthImpact3D>`_, `ZeroLengthContact <https://opensees.berkeley.edu/wiki/index.php/ZeroLengthContact_Element>`_, `ImpactMaterial <https://opensees.berkeley.edu/wiki/index.php/Impact_Material>`_
+   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/ZeroLengthImpact3D>`__, `ZeroLengthContact <https://opensees.berkeley.edu/wiki/index.php/ZeroLengthContact_Element>`__, `ImpactMaterial <https://opensees.berkeley.edu/wiki/index.php/Impact_Material>`__
 
 .. admonition:: Example
 

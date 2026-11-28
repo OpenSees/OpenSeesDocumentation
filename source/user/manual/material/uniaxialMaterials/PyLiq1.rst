@@ -5,9 +5,20 @@ PyLiq1 Material
 
 This command constructs a uniaxial p-y material that incorporates liquefaction effects. This p-y material is used with a zeroLength element to connect a pile (beam-column element) to a 2 D plane-strain FE mesh or displacement boundary condition. The p-y material obtains the average mean effective stress (which decreases with increasing excess pore pressure) either from two specified soil elements, or from a time series. Currently, the implementation requires that the specified soil elements consist of FluidSolidPorousMaterials in FourNodeQuad elements, or PressureDependMultiYield or PressureDependMultiYield02 materials in FourNodeQuadUP or NineFourQuadUP elements. There are two possible forms:
 
-.. function:: uniaxialMaterial PyLiq1 $matTag $soilType $pult $Y50 $Cd <$c> $pRes $ele1 $ele2
+.. tabs::
 
-.. function:: uniaxialMaterial PyLiq1 $matTag $soilType $pult $Y50 $Cd <$c> $pRes -timeSeries $tag
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial PyLiq1 $matTag $soilType $pult $Y50 $Cd <$c> $pRes $ele1 $ele2
+
+      .. function:: uniaxialMaterial PyLiq1 $matTag $soilType $pult $Y50 $Cd <$c> $pRes -timeSeries $tag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('PyLiq1', matTag, soilType, pult, Y50, Cd, <c>, pRes, ele1, ele2)
+         ops.uniaxialMaterial('PyLiq1', matTag, soilType, pult, Y50, Cd, <c>, pRes, '-timeSeries', tag)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -25,7 +36,17 @@ This command constructs a uniaxial p-y material that incorporates liquefaction e
 
 To model the effects of liquefaction with PyLiq1, it is necessary to use the material stage updating command:
 
-.. function:: updateMaterialStage  –material matNum  –stage sNum
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: updateMaterialStage -material $matNum -stage $sNum
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.updateMaterialStage('-material', matNum, '-stage', sNum)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -33,6 +54,18 @@ To model the effects of liquefaction with PyLiq1, it is necessary to use the mat
 
    $matNum, |integer|, material number (for PyLiq1)
    $sNum, |integer|,  desired stage (valid values are 0 & 1).
+
+.. figure:: figures/PyLiq1/PyLiq1NoSpreading.png
+   :align: center
+   :width: 60%
+
+   PyLiq1 behavior during liquefaction, without lateral spreading
+
+.. figure:: figures/PyLiq1/PyLiq1WithSpreading.png
+   :align: center
+   :width: 60%
+
+   PyLiq1 behavior during liquefaction, with lateral spreading
 
 .. note::
 
@@ -42,7 +75,7 @@ To model the effects of liquefaction with PyLiq1, it is necessary to use the mat
 
    The default value of sNum is 0 (i.e., sNum=0 if updateMaterialStage is not called). 
 
-   Note that the updateMaterialStage command is used with some soil material models, and that sNum=0 generally corresponds to the application of gravity loads (e.g., elastic behavior with no excess pore pressure development) and sNum=1 generally corresponds to undrained loading (e.g., plastic behavior with excess pore pressure development).
+   Note that the updateMaterialStage command is used with some soil material models, and that sNum=0 generally corresponds to the application of gravity loads (e.g., elastic behavior with no excess pore pressure development) and sNum=1 generally corresponds to undrained loading (e.g., plastic behavior with excess pore pressure development). The gravity analysis cannot use the **Linear** algorithm, as the soil materials do not work with it; use **Newton** or another algorithm.
 
    Also refer to the notes of :ref:`PySimple1`
 
@@ -87,7 +120,7 @@ Two simple examples of PyLiq1 behavior are presented in the above figures. In th
    In the second case, the pile has a finite elastic stiffness such that it’s peak elastic deflection in this example is equal in magnitude to about 10 times the y50 value for the p-y element. The resulting behavior is shown in the lower right-hand plot of the Figure. Again, the peak “p” occurs just as triggering of liquefaction occurs in the soil element, being about 0.18pult in this case. Subsequent peaks in “p” drop by about 20% to about 0.14pult. The inclusion of pile flexibility reduced, by a factor of about 3, the peak values of “p” that developed in the p-y element as the soil progressively spread past the pile. During each cycle of loading, the soil element cyclically ratchets in the direction of the static load bias and alternates between being extremely soft (ru = 100%) and then stiffening when it goes through phase transformation (:math:`r_u` drops). As the soil stiffens, the p-y element gains strength, transferring load onto the pile and causing the pile to elastically deform in the direction of loading. Then when the soil is unloaded and ru becomes 100% again, the p-y element loses strength, unloading the pile and allowing the pile to elastically return closer to its undeformed position. In each cycle of loading and progressive spreading of the soil, the magnitude of “p” that develops against the pile depends on the pile’s flexibility relative to the displacement range over which the soil goes through phase transformation.
 
 
-The following constructs a PyLiq material with tag **1**, soil type **2** (sand), :math:`p_{ult}` of **4577.81** and a :math:`Y_{50}` of **0.0066**. Cd is set to **0.3** to define drag resistance of :math:`0.3 p_{ult}` within a fully mobilized gap. The viscous damping term :math:`c` is also set to be 0. The minimum (or residual) peak resistance that material retains when soil liquefy is set to :math:`pRes`=0.1. The mean effective stress is supplied by the timeseries tag 1. 
+The following constructs a PyLiq material with tag **1**, soil type **2** (sand), :math:`p_{ult}` of **4577.81** and a :math:`Y_{50}` of **0.0066**. Cd is set to **0.3** to define drag resistance of :math:`0.3 p_{ult}` within a fully mobilized gap. The viscous damping term :math:`c` is also set to be 0. The minimum (or residual) peak resistance that material retains when soil liquefy is set to :math:`p_{Res}` = 0.1. The mean effective stress is supplied by the timeseries tag 1. 
 
 
    1. **Tcl Code**
@@ -106,4 +139,3 @@ The following constructs a PyLiq material with tag **1**, soil type **2** (sand)
 Code Developed by: `Ross Boulanger <https://faculty.engineering.ucdavis.edu/boulanger/>`_, UC Davis 
 
 
-.. [BoulangerEtAl1999] Boulanger, R. W., Curras, C. J., Kutter, B. L., Wilson, D. W., and Abghari, A. (1999). "Seismic soil-pile-structure interaction experiments and analyses." Journal of Geotechnical and Geoenvironmental Engineering, ASCE, 125(9): 750-759.

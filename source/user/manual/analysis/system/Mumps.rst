@@ -1,30 +1,48 @@
-Mumps Solver
-------------
+.. _systemMumps:
 
-This command is used to construct a sparse system of equations which uses the `Mumps <http://mumps-solver.org/>`_  solver. The following command is used to construct such a system:
+Mumps System
+************
 
-.. function:: system Mumps
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: system Mumps
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.system('Mumps')
+
+
+.. rubric:: Discussion
+
+This command is used to construct a sparse linear system of equations which is solved using the `MUMPS <http://mumps-solver.org/>`_ parallel sparse direct solver [1]_ [2]_.
 
 .. warning:: 
 
-   It is presently limited to the parallel **OpenSeesSP** and **OpenSeesMP** applications.
+   This system is only available in the parallel applications, **OpenSeesSP** and **OpenSeesMP**, and their Python equivalents.
 
-.. admonition:: Example 
+.. admonition:: Example:
 
-   The following example shows how to construct a sparse system solved using the Mumps solver.
+   The following example creates a **Mumps** system.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: tcl
+      .. tab:: Tcl
 
-      system Mumps
+         .. code-block:: tcl
 
-   2. **Python Code**
+            system Mumps
 
-   .. code-block:: python
+      .. tab:: Python
 
-      system('Mumps')
+         .. code-block:: python
 
-Code developed by: |fmk|
+            ops.system('Mumps')
 
+Code Developed by: |fmk|
 
+.. [1] P. R. Amestoy, I. S. Duff, J. Koster and J.-Y. L'Excellent, "A fully asynchronous multifrontal solver using distributed dynamic scheduling", SIAM Journal on Matrix Analysis and Applications, 23(1), 15-41, 2001.
+.. [2] P. R. Amestoy, A. Buttari, J.-Y. L'Excellent and T. Mary, "Performance and scalability of the block low-rank multifrontal factorization on multicore architectures", ACM Transactions on Mathematical Software, 45(1), 2:1-2:26, 2019.

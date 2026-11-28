@@ -5,11 +5,20 @@ Bounding Cam Clay
 
 Code Developed by: |chris| and |pedro| U.Washington
 
-This command is used to construct a multi-dimensional bounding surface Cam Clay material object after Borja et al. ([Borja2001]_).
+This command is used to construct a multi-dimensional bounding surface Cam Clay material object after Borja et al. ([#Borja2001]_).
 
-.. function::
+.. tabs::
 
-   nDMaterial BoundingCamClay $matTag $massDensity $C $bulkMod $OCR $mu_o $alpha $lambda $h $m
+   .. tab:: Tcl
+
+      .. function:: nDMaterial BoundingCamClay $matTag $massDensity $C $bulkMod $OCR $mu_o $alpha $lambda $h $m
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('BoundingCamClay', matTag, massDensity, C, bulkMod, OCR, mu_o, alpha, lambda, h, m)
+
 
 
 
@@ -68,6 +77,6 @@ This nDMaterial object provides the bounding surface plasticity model of Borja e
       set m      1.5
       nDMaterial BoundingCamClay 1  $rho $c $bulk $OCR $mu_o $alpha $lambda $h $m
 
-.. [Borja2001] Borja, R.I., Lin, C.-H., and Montans, F.J. (2001) 'Cam-Clay plasticity, Part IV: Implicit integration of anisotropic bounding surface model with nonlinear hyperelasticity and ellipsoidal loading function,' Computer Methods in Applied Mechanics and Engineering, 190(26), 3293-3323, doi: 10.1016/S0045-7825(00)00301-7.
+.. [#Borja2001] Borja, R.I., Lin, C.-H., and Montans, F.J. (2001) 'Cam-Clay plasticity, Part IV: Implicit integration of anisotropic bounding surface model with nonlinear hyperelasticity and ellipsoidal loading function,' Computer Methods in Applied Mechanics and Engineering, 190(26), 3293-3323, doi: 10.1016/S0045-7825(00)00301-7.
 
-.. [Schofied-Wroth1968] Schofield, A. and Wroth, P. (1968) Critical State Soil Mechanics, McGraw Hill, New York.
+* Schofield, A. and Wroth, P. (1968) Critical State Soil Mechanics, McGraw Hill, New York.

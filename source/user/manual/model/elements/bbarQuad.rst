@@ -6,7 +6,17 @@ Bbar Plane Strain Quad Element
 
 This command is used to construct a four-node quadrilateral element object, which uses a bilinear isoparametric formulation along with a mixed volume/pressure B-bar assumption. This element is for plane strain problems only.
 
-.. function:: element bbarQuad $eleTag $iNode $jNode $kNode $lNode $thick $matTag
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element bbarQuad $eleTag $iNode $jNode $kNode $lNode $thick $matTag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('bbarQuad', eleTag, iNode, jNode, kNode, lNode, thick, matTag)
 
 
 $eleTag, |integer|,	unique element object tag

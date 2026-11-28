@@ -1,13 +1,21 @@
-.. _stdBrick::
+.. _stdBrick:
 
 stdBrick Element
 ^^^^^^^^^^^^^^^^
 
 This command is used to construct an eight-node brick element object, which uses the standard isoparametric formulation.
 
-.. admonition:: Command
+.. tabs::
 
-   **element stdBrick $eleTag $node1 $node2 $node3 $node4 $node5 $node6 $node7 $node8 $matTag <$b1 $b2 $b3>**
+   .. tab:: Tcl
+
+      .. function:: element stdBrick $eleTag $node1 $node2 $node3 $node4 $node5 $node6 $node7 $node8 $matTag <$b1 $b2 $b3> <-damp $dampTag> <-lumped>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('stdBrick', eleTag, node1, node2, node3, node4, node5, node6, node7, node8, matTag, <b1, b2, b3>, <'-damp', dampTag>, <'-lumped'>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -17,6 +25,8 @@ This command is used to construct an eight-node brick element object, which uses
    $node1 .. $node8, 8 |integer|, nodes of brick (ordered as shown in fig below)
    $matTag, |integer|, tag of nDMaterial
    $b1 $b2 $b3, |listFloat|, optional: body forces in global x y z directions
+   $dampTag, |integer|, "optional: tag of a previously defined damping object"
+   -lumped, |string|, "optional: use a lumped mass matrix (default = consistent mass matrix)"
 
 
 .. figure:: brick.png

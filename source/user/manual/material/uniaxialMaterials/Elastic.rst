@@ -5,7 +5,17 @@ Elastic Material
 
 This command constructs a linear elastic uniaxial material.
 
-.. function:: uniaxialMaterial Elastic $matTag $E <$eta> <$Eneg>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Elastic $matTag $E <$eta> <$Eneg>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Elastic', matTag, E, <eta>, <Eneg>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -15,6 +25,18 @@ This command constructs a linear elastic uniaxial material.
    $E, |float|, tangent stiffness
    $eta, |float|, optional damping tangent (default 0.0)
    $Eneg, |float|, optional stiffness in compression when different from tension (default = $E)
+
+.. figure:: figures/Elastic/Elastic.gif
+   :align: center
+   :width: 60%
+
+   Elastic material
+
+.. figure:: figures/Elastic/ElasticPosNeg.png
+   :align: center
+   :width: 60%
+
+   Elastic material with a different tangent in compression ($Eneg)
 
 .. admonition:: Example
 

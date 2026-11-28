@@ -1,41 +1,52 @@
-.. _eleRespone:
+.. _eleResponse:
 
 eleResponse Command
 *******************
 
-This command is used to obtain state information from the element. The quantities that can be obtained from the element are the same as that which can be obtained using the :ref:`elementRecorder`.
+This command returns the current value of a response of an element. The responses that can be obtained are the same as those that can be recorded with the :ref:`elementRecorder`.
 
-.. function:: eleResponse $eleTag $arg1 $arg2 ....
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: eleResponse $eleTag $arg1 $arg2 ...
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         values = ops.eleResponse(eleTag, *args)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $eleTag, |integer|, integer tag identifying element
-   $args,  |list|, list of the arguments
+   $eleTag, |integer|, tag of the element
+   $arg1 $arg2 ..., |list|, "the response requested, passed to the element (the same arguments as for the :ref:`elementRecorder`)"
 
 .. note::
-   
-   #. The values obtained are for the current state of the element. 
-   #. The arguments are specific to the type of element being used and are the same as those that are used in :ref:`elementRecorder`.
-   
+
+   #. The values returned are for the current state of the element, as a list.
+   #. The arguments depend on the type of element, and, for elements with sections or materials, on the section and material. See the page of the element for the responses it provides.
+
 .. admonition:: Example:
 
-   Then following code can be used to obtain the current state related to the **forces** and the **material stress** in element **1**, a Truss element.
+   The following example obtains the forces in truss element **1**, and the stress in its material.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: none
+      .. tab:: Tcl
 
-      set eleForces [eleResponse 1 forces]
-      set eleMatStress [eleResponse 1 material stress]
+         .. code-block:: tcl
 
-   1. **Python Code**
+            set eleForces [eleResponse 1 forces]
+            set eleMatStress [eleResponse 1 material stress]
 
-   .. code-block:: python
+      .. tab:: Python
 
-      eleForces = eleResponse(1,'forces')
-      eleMatStress = eleResponse(1, 'material','stress')
+         .. code-block:: python
 
-Code developed by: |fmk|
+            eleForces = ops.eleResponse(1, 'forces')
+            eleMatStress = ops.eleResponse(1, 'material', 'stress')
 
+Code Developed by: |fmk|

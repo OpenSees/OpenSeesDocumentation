@@ -5,7 +5,18 @@ Elastic Orthotropic Material
 
 This command is used to construct an ElasticOrthotropic material object.
 
-.. function:: nDMaterial ElasticOrthotropic $matTag $Ex $Ey $Ez $vxy $vyz $vzx $Gxy $Gyz $Gzx <$rho>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: nDMaterial ElasticOrthotropic $matTag $Ex $Ey $Ez $vxy $vyz $vzx $Gxy $Gyz $Gzx <$rho>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('ElasticOrthotropic', matTag, Ex, Ey, Ez, vxy, vyz, vzx, Gxy, Gyz, Gzx, <rho>)
+
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"

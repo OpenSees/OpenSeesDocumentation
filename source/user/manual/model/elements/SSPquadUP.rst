@@ -5,7 +5,17 @@ SSPquadUP Element
 
 This command constructs a stabilized single-point quadrilateral element with u-p formulation for plane-strain analysis of fluid-saturated porous media. Use with ``-ndm 2 -ndf 3``.
 
-.. function:: element SSPquadUP $eleTag $iNode $jNode $kNode $lNode $matTag $t $fBulk $fDen $k1 $k2 $e $alpha <$b1 $b2> <$Pup $Plow $Pleft $Pright>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element SSPquadUP $eleTag $iNode $jNode $kNode $lNode $matTag $t $fBulk $fDen $k1 $k2 $e $alpha <$b1 $b2> <$Pup $Plow $Pleft $Pright>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('SSPquadUP', eleTag, iNode, jNode, kNode, lNode, matTag, t, fBulk, fDen, k1, k2, e, alpha, <b1, b2>, <Pup, Plow, Pleft, Pright>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

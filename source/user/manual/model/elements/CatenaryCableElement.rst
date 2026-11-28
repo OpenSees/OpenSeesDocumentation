@@ -5,7 +5,17 @@ CatenaryCableElement
 
 This command constructs a two-node catenary cable element for static and dynamic analysis including thermal effects. The registered command name is ``CatenaryCable``. Use with ``-ndm 3 -ndf 3`` or ``-ndf 6``.
 
-.. function:: element CatenaryCable $eleTag $iNode $jNode $weight $E $A $L0 $alpha $temperature_change $rho $errorTol $Nsubsteps $massType
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element CatenaryCable $eleTag $iNode $jNode $weight $E $A $L0 $alpha $temperature_change $rho $errorTol $Nsubsteps $massType
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('CatenaryCable', eleTag, iNode, jNode, weight, E, A, L0, alpha, temperature_change, rho, errorTol, Nsubsteps, massType)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

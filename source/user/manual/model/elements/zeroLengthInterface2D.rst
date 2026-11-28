@@ -1,11 +1,21 @@
 .. _zeroLengthInterface2D:
 
 zeroLengthInterface2D Element
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct a node-to-segment (NTS) interface element for 2D analysis. It can handle any number of DOFs (e.g. beam-solid, solid-solid, beam-beam contact), unlike zeroLengthContactNTS2D which is for 2 DOF nodes. The relation follows the Mohr-Coulomb law: :math:`T = N \times \tan(\phi)`.
 
-.. function:: element zeroLengthInterface2D $eleTag -sNdNum $sNdNum -mNdNum $mNdNum -dof $sdof $mdof -Nodes $nodeTags $kn $kt $phi
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element zeroLengthInterface2D $eleTag -sNdNum $sNdNum -mNdNum $mNdNum -dof $sdof $mdof -Nodes $nodeTags $kn $kt $phi
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('zeroLengthInterface2D', eleTag, '-sNdNum', sNdNum, '-mNdNum', mNdNum, '-dof', sdof, mdof, '-Nodes', *nodeTags, kn, kt, phi)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -28,7 +38,7 @@ This command is used to construct a node-to-segment (NTS) interface element for 
 
 .. seealso::
 
-   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/ZeroLengthInterface2D>`_
+   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/ZeroLengthInterface2D>`__
 
 .. admonition:: Example
 
@@ -48,4 +58,4 @@ This command is used to construct a node-to-segment (NTS) interface element for 
 
 **References:** Wriggers, P., *Computational Contact Mechanics*, John Wiley & Sons, 2002.
 
-Code developed by: `Roozbeh G. Mikola <http://www.roozbehgm.com/>`_, UC Berkeley and `N. Sitar <http://www.ce.berkeley.edu/~sitar/>`_, UC Berkeley
+Code developed by: `Roozbeh G. Mikola <http://www.roozbehgm.com/>`__, UC Berkeley and `N. Sitar <http://www.ce.berkeley.edu/~sitar/>`__, UC Berkeley

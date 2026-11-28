@@ -27,9 +27,17 @@ This element shall be used in Domain defined with **-ndm 3 -ndf 6**.
 Input Parameters
 ################
 
-.. admonition:: Command
+.. tabs::
 
-   element SFI_MVLEM_3D eleTag iNode jNode kNode lNode m  -thick {Thicknesses} -width {Widths} -mat {Material_tags} <-CoR c> <-ThickMod tMod> <-Poisson Nu>  <-Density Dens>
+   .. tab:: Tcl
+
+      .. function:: element SFI_MVLEM_3D $eleTag $iNode $jNode $kNode $lNode $m -thick $thicknesses -width $widths -mat $matTags <-CoR $c> <-ThickMod $tMod> <-Poisson $Nu> <-Density $Dens>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('SFI_MVLEM_3D', eleTag, iNode, jNode, kNode, lNode, m, '-thick', *thicknesses, '-width', *widths, '-mat', *matTags, <'-CoR', c>, <'-ThickMod', tMod>, <'-Poisson', Nu>, <'-Density', Dens>)
 
 .. csv-table:: 
    :header: "Parameter", "Type", "Description"
@@ -40,7 +48,7 @@ Input Parameters
    m, integer, number of element fibers
    {Thicknesses}, *m* float, array of *m* fiber thicknesses
    {Widths}, *m* float, array of *m* macro-fiber widths
-   {Material_tags}, *m* float, array of *m* macro-fiber nDMaterial (`FSAM <https://opensees.berkeley.edu/wiki/index.php/FSAM_-_2D_RC_Panel_Constitutive_Behavior>`_) tags
+   {Material_tags}, *m* float, array of *m* macro-fiber nDMaterial (`FSAM <https://opensees.berkeley.edu/wiki/index.php/FSAM_-_2D_RC_Panel_Constitutive_Behavior>`__) tags
    c, float, location of center of rotation from the base (optional; default = 0.4 (recommended))
    tMod, float, thickness multiplier (optional; default = 0.63 equivalent to 0.25Ig for out-of-plane bending)
    Nu, float, Poisson ratio for out-of-plane bending (optional; default = 0.25)
@@ -58,12 +66,12 @@ The following recorders are available with the SFI-MVLEM-3D element.
    globalForce, Element global forces
    Curvature, Element curvature
    ShearDef, Element deformation
-   RCPanel $fibTag $Response, Returns RC panel (macro-fiber) $Response for a $fibTag-th panel (1 ≤ fibTag ≤ m). For available $Response-s refer to nDMaterial (`FSAM <https://opensees.berkeley.edu/wiki/index.php/FSAM_-_2D_RC_Panel_Constitutive_Behavior>`_)
+   RCPanel $fibTag $Response, Returns RC panel (macro-fiber) $Response for a $fibTag-th panel (1 ≤ fibTag ≤ m). For available $Response-s refer to nDMaterial (`FSAM <https://opensees.berkeley.edu/wiki/index.php/FSAM_-_2D_RC_Panel_Constitutive_Behavior>`__)
 
 OpenSeesPy Documentation
 ########################
 
-OpenSeesPy user documetation for the SFI_MVLEM_3D element can be accessed from `HERE <https://openseespydoc.readthedocs.io/en/latest/src/SFI_MVLEM_3D.html>`_.
+OpenSeesPy user documetation for the SFI_MVLEM_3D element can be accessed from `HERE <https://openseespydoc.readthedocs.io/en/latest/src/SFI_MVLEM_3D.html>`__.
 
 Example
 #######
@@ -95,6 +103,6 @@ Side-by-side comparison of the analytically-obtained vertical strains (Figure 4a
 References
 ##########
 
-K. Kolozvari, K. Kalbasi, K. Orakcal & J. W. Wallace (2021), "Three-dimensional shear-flexure interaction model for analysis of non-planar reinforced concrete walls", Journal of Building Engineering, Vol. 44, 102946. (`link <https://www.sciencedirect.com/science/article/pii/S2352710221008044>`_).
+K. Kolozvari, K. Kalbasi, K. Orakcal & J. W. Wallace (2021), "Three-dimensional shear-flexure interaction model for analysis of non-planar reinforced concrete walls", Journal of Building Engineering, Vol. 44, 102946. (`link <https://www.sciencedirect.com/science/article/pii/S2352710221008044>`__).
 
-K. Kolozvari, K. Kalbasi, K. Orakcal, L. M. Massone & J. W. Wallace (2019), "Shear–flexure-interaction models for planar and flanged reinforced concrete walls", Bulletin of Eathquake Engineering, Vol. 17, pages 6391–6417. (`link <https://link.springer.com/article/10.1007/s10518-019-00658-5>`_).
+K. Kolozvari, K. Kalbasi, K. Orakcal, L. M. Massone & J. W. Wallace (2019), "Shear–flexure-interaction models for planar and flanged reinforced concrete walls", Bulletin of Eathquake Engineering, Vol. 17, pages 6391–6417. (`link <https://link.springer.com/article/10.1007/s10518-019-00658-5>`__).

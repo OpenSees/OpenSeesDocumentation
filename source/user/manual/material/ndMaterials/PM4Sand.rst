@@ -5,9 +5,20 @@ PM4Sand Material
 
 Code Developed by: **Long Chen** and |pedro| at U.Washington.
 
-This command is used to construct a 2-dimensional PM4Sand material ([Boulanger-Ziotopoulou2017]_).
+This command is used to construct a 2-dimensional PM4Sand material ([#Boulanger-Ziotopoulou2017]_).
 
-   nDmaterial PM4Sand $matTag $Dr $G0 $hpo $Den <$patm $h0 $emax $emin $nb $nd $Ado $zmax $cz $ce $phic $nu $cgd $cdr $ckaf $Q $R $m $Fsed_min $p_sedo>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: nDMaterial PM4Sand $matTag $Dr $G0 $hpo $Den <$patm $h0 $emax $emin $nb $nd $Ado $zmax $cz $ce $phic $nu $cgd $cdr $ckaf $Q $R $m $Fsed_min $p_sedo>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('PM4Sand', matTag, Dr, G0, hpo, Den, <patm, h0, emax, emin, nb, nd, Ado, zmax, cz, ce, phic, nu, cgd, cdr, ckaf, Q, R, m, Fsed_min, p_sedo>)
+
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -70,25 +81,25 @@ This command is used to construct a 2-dimensional PM4Sand material ([Boulanger-Z
 
       The user should check that the results are not sensitive to time step size.
 
-.. [Boulanger-Ziotopoulou2017] R.W.Boulanger, K.Ziotopoulou. "PM4Sand(Version 3.1): A Sand Plasticity Model for Earthquake Engineering Applications". Report No. UCD/CGM-17/01 2017
+.. [#Boulanger-Ziotopoulou2017] R.W.Boulanger, K.Ziotopoulou. "PM4Sand(Version 3.1): A Sand Plasticity Model for Earthquake Engineering Applications". Report No. UCD/CGM-17/01 2017
 
 .. admonition:: Example 1	
 
    2D undrained monotonic direct simple shear test using one element
 
    .. literalinclude:: PM4SandExample1.tcl
-      :language: tcl
+      :language: none
 
 .. admonition:: Example 2
 
    2D undrained cyclic direct simple shear test using one element (Displacement Controlled)
 
    .. literalinclude:: PM4SandExample2.tcl
-      :language: tcl
+      :language: none
 
 .. admonition:: Example 3
 
    2D undrained cyclic direct simple shear test using one element (Force Controlled)
 
    .. literalinclude:: PM4SandExample3.tcl
-      :language: tcl
+      :language: none

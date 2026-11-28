@@ -5,7 +5,17 @@ SimpleContact3D Element
 
 This command constructs a three-dimensional contact element between a primary quadrilateral surface (four nodes) and a secondary node using a Lagrange multiplier node. Use with ``-ndm 3``.
 
-.. function:: element SimpleContact3D $eleTag $iNode $jNode $kNode $lNode $secondaryNode $lambdaNode $matTag $tolGap $tolForce
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element SimpleContact3D $eleTag $iNode $jNode $kNode $lNode $secondaryNode $lambdaNode $matTag $tolGap $tolForce
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('SimpleContact3D', eleTag, iNode, jNode, kNode, lNode, secondaryNode, lambdaNode, matTag, tolGap, tolForce)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

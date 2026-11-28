@@ -18,15 +18,45 @@ The command to create a DowelType joint model has three variations, correspondin
 
 **(1) Use exponential envelope**
 
-.. function:: uniaxialMaterial DowelType $matTag $Fi $Kp $Ru $c $beta $gamma $eta $Dy $alpha_p $alpha_u $alpha_r -exponential $K0 $R1 $F0 $Dc $Kd <$Du> <$K0N $R1N $F0N $DcN $KdN <$DuN>>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial DowelType $matTag $Fi $Kp $Ru $c $beta $gamma $eta $Dy $alpha_p $alpha_u $alpha_r -exponential $K0 $R1 $F0 $Dc $Kd <$Du> <$K0N $R1N $F0N $DcN $KdN <$DuN>>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('DowelType', matTag, Fi, Kp, Ru, c, beta, gamma, eta, Dy, alpha_p, alpha_u, alpha_r, '-exponential', K0, R1, F0, Dc, Kd, <Du>, <K0N, R1N, F0N, DcN, KdN, <DuN>>)
 
 **(2) Use Bezier envelope**
 
-.. function:: uniaxialMaterial DowelType $matTag $Fi $Kp $Ru $c $beta $gamma $eta $Dy $alpha_p $alpha_u $alpha_r -bezier $Db1 $Fb1 $Db2 $Fb2 $Dc $Fc $Kd <$Du> <$Db1N $Fb1N $Db2N $Fb2N $DcN $FcN $KdN <$DuN>>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial DowelType $matTag $Fi $Kp $Ru $c $beta $gamma $eta $Dy $alpha_p $alpha_u $alpha_r -bezier $Db1 $Fb1 $Db2 $Fb2 $Dc $Fc $Kd <$Du> <$Db1N $Fb1N $Db2N $Fb2N $DcN $FcN $KdN <$DuN>>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('DowelType', matTag, Fi, Kp, Ru, c, beta, gamma, eta, Dy, alpha_p, alpha_u, alpha_r, '-bezier', Db1, Fb1, Db2, Fb2, Dc, Fc, Kd, <Du>, <Db1N, Fb1N, Db2N, Fb2N, DcN, FcN, KdN, <DuN>>)
 
 **(3) Use piecewise envelope**
 
-.. function:: uniaxialMaterial DowelType $matTag $Fi $Kp $Ru $c $beta $gamma $eta $Dy $alpha_p $alpha_u $alpha_r -piecewise $D1 $F1 $D2 $F2 $D3 $F3 <$D4 $F4 ...>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial DowelType $matTag $Fi $Kp $Ru $c $beta $gamma $eta $Dy $alpha_p $alpha_u $alpha_r -piecewise $D1 $F1 $D2 $F2 $D3 $F3 <$D4 $F4 ...>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('DowelType', matTag, Fi, Kp, Ru, c, beta, gamma, eta, Dy, alpha_p, alpha_u, alpha_r, '-piecewise', D1, F1, D2, F2, D3, F3, <D4, F4, ...>)
 
 
 **Universal parameters**
@@ -286,4 +316,4 @@ The results of Example 4 is shown in the following figure:
 
 Code Developed by: `Hanlin Dong <http://www.hanlindong.com/en/>`_ (self@hanlindong.com) and Xijun Wang, Tongji University, China.
 
-.. [DongEtAl2021] Dong, H., He, M., Wang, X.*, Christopoulos, C., Li, Z., Shu, Z. (2021). "Development of a uniaxial hysteretic model for dowel-type timber joints in OpenSees.", Construction and Building Materials, 288: 123112. `DOI: https://doi.org/10.1016/j.conbuildmat.2021.123112 <https://doi.org/10.1016/j.conbuildmat.2021.123112>`_
+* Dong, H., He, M., Wang, X.*, Christopoulos, C., Li, Z., Shu, Z. (2021). "Development of a uniaxial hysteretic model for dowel-type timber joints in OpenSees.", Construction and Building Materials, 288: 123112. `DOI: https://doi.org/10.1016/j.conbuildmat.2021.123112 <https://doi.org/10.1016/j.conbuildmat.2021.123112>`_

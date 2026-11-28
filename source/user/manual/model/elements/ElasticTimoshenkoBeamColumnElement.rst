@@ -5,15 +5,37 @@ Elastic Timoshenko Beam Column Element
 
 This command constructs an elastic Timoshenko beam-column element that includes shear deformation. The command name in OpenSees is ``ElasticTimoshenkoBeam`` (aliases ``ElasticTimoshenkoBeam2d`` / ``ElasticTimoshenkoBeam3d``). Section properties may be supplied directly or through a previously defined section object.
 
-For a two-dimensional problem (``ndm=2``, ``ndf=3``):
+.. tabs::
 
-.. function:: element ElasticTimoshenkoBeam $eleTag $iNode $jNode $E $G $A $Iz $Avy $transfTag <-mass $massDens> <-cMass> <-geomNonlinear>
+   .. tab:: Tcl
 
-.. function:: element ElasticTimoshenkoBeam $eleTag $iNode $jNode $secTag $transfTag <-mass $massDens> <-cMass> <-geomNonlinear>
+      For a two-dimensional problem (``ndm=2``, ``ndf=3``):
 
-For a three-dimensional problem (``ndm=3``, ``ndf=6``):
+      .. function:: element ElasticTimoshenkoBeam $eleTag $iNode $jNode $E $G $A $Iz $Avy $transfTag <-mass $massDens> <-cMass> <-geomNonlinear>
 
-.. function:: element ElasticTimoshenkoBeam $eleTag $iNode $jNode $E $G $A $J $Iz $Iy $Avy $Avz $transfTag <-mass $massDens> <-cMass> <-geomNonlinear>
+      .. function:: element ElasticTimoshenkoBeam $eleTag $iNode $jNode $secTag $transfTag <-mass $massDens> <-cMass> <-geomNonlinear>
+
+      For a three-dimensional problem (``ndm=3``, ``ndf=6``):
+
+      .. function:: element ElasticTimoshenkoBeam $eleTag $iNode $jNode $E $G $A $J $Iz $Iy $Avy $Avz $transfTag <-mass $massDens> <-cMass> <-geomNonlinear>
+
+   .. tab:: Python
+
+      For a two-dimensional problem (``ndm=2``, ``ndf=3``):
+
+      .. code-block:: python
+
+         ops.element('ElasticTimoshenkoBeam', eleTag, iNode, jNode, E, G, A, Iz, Avy, transfTag, <'-mass', massDens>, <'-cMass'>, <'-geomNonlinear'>)
+
+      .. code-block:: python
+
+         ops.element('ElasticTimoshenkoBeam', eleTag, iNode, jNode, secTag, transfTag, <'-mass', massDens>, <'-cMass'>, <'-geomNonlinear'>)
+
+      For a three-dimensional problem (``ndm=3``, ``ndf=6``):
+
+      .. code-block:: python
+
+         ops.element('ElasticTimoshenkoBeam', eleTag, iNode, jNode, E, G, A, J, Iz, Iy, Avy, Avz, transfTag, <'-mass', massDens>, <'-cMass'>, <'-geomNonlinear'>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

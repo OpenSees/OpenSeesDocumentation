@@ -1,18 +1,28 @@
 .. _gradientInelasticBeamColumn:
 
 Gradient Inelastic (GI) Beam-Column Element
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 This command is used to construct a **gradientInelasticBeamColumn** element object, which is based on a **force/flexibility-based (FB) gradient inelastic (GI) element formulation** with an iterative solution algorithm. The GI element formulation is based on the GI beam theory, which eliminates the strain localization and response objectivity problems by utilizing a set of gradient-based nonlocality relations that ensure the continuity of section strains (e.g., curvature) over the element length, upon the occurrence of softening at any section. The GI element does not necessitate any certain form of constitutive relations and permits users to use the same constitutive relations used in conventional FB element formulations. Moreover, the number of integration points in the GI element is not fixed and it could produce section strain (e.g., curvature) distributions with high resolutions.
 
 From the user’s perspective, the gradientInelasticBeamColumn element has similar input to other force-based fiber elements’ and the only additional parameter that this element requires is a characteristic length, *lc*, which controls the spread of plasticity/damage in the vicinity of a softening location. In the simulation of RC beams/columns, this parameter can be taken equal to the plastic hinge length. If *lc* equals zero, the GI beam element formulation turns into a conventional FB element formulation (i.e., as if the classical beam theory is used).
 
-For more information about the GI element formulation, please refer to this `post <https://www.linkedin.com/feed/update/urn:li:activity:6712087651564044288/>`_ and the references at the end of this page.
-
-**TCL ELEMENT COMMAND**
+For more information about the GI element formulation, please refer to this `post <https://www.linkedin.com/feed/update/urn:li:activity:6712087651564044288/>`__ and the references at the end of this page.
 
 For both 2D and 3D problems:
 
-.. function:: element  gradientInelasticBeamColumn $eleTag $iNode $jNode $numIntgrPts $endSecTag1 $intSecTag $endSecTag2 $lambda1 $lambda2 $lc $transfTag <-integration integrType> <-iter $maxIter $minTol $maxTol>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element gradientInelasticBeamColumn $eleTag $iNode $jNode $numIntgrPts $endSecTag1 $intSecTag $endSecTag2 $lambda1 $lambda2 $lc $transfTag <-integration $integrType> <-iter $maxIter $minTol $maxTol> <-corControl <$maxEpsInc $maxPhiInc>> <-constH>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('gradientInelasticBeamColumn', eleTag, iNode, jNode, transfTag, integrTag, lc, <'-iter', maxIter, minTol, maxTol>, <'-corControl', <maxEpsInc, maxPhiInc>>, <'-constH'>)
+
+**Tcl arguments**
 
 The required arguments are:
 
@@ -43,6 +53,10 @@ The optional arguments are:
    "", $maxIter,	|integer|, maximum number of iterations (default: 50)
     "", $minTol, |float|,	minimum tolerance (default: 1E-10)
     "", $maxTol, |float|,	maximum tolerance (default: 1E-8)
+   -corControl, "", "",	"limit the corrections of the section deformations in each iteration (optional)"
+   "", $maxEpsInc,	|float|, "maximum correction of the axial strain (and shear strain); if $maxEpsInc and $maxPhiInc are not given, the limits are set automatically from the past corrections"
+   "", $maxPhiInc,	|float|, maximum correction of the curvature
+   -constH, "", "",	"keep the gradient matrix H constant at its initial value, instead of updating it in each iteration (optional)"
 
 
 .. figure:: GI_Fig1.png
@@ -52,11 +66,7 @@ The optional arguments are:
 
 	Fig. 1: Assignment of pre-defined sections to integration points at different parts of element
 
-**PYTHON ELEMENT COMMAND**
-
-For both 2D and 3D problems:
-
-.. function:: element  ('gradientInelasticBeamColumn', $eleTag, $iNode, $jNode, $transfTag, $integrTag, $lc, '-iter', $maxIter, $minTol, $maxTol)
+**Python arguments**
 
 The required arguments are:
 
@@ -142,7 +152,7 @@ Observations/recommendations:
 
 *When citing the GI element, please use the first two articles*
 
-Code developed by: `Mohammad Salehi <https://resilient-structures.com/>`_ |msalehi2004| (Rice University) and `Petros Sideris <http://www.petros-sideris.com/>`_ |psideris| (Texas A&M University)
+Code developed by: `Mohammad Salehi <https://resilient-structures.com/>`__ (Rice University) and `Petros Sideris <http://www.petros-sideris.com/>`__ (Texas A&M University)
 
 
 

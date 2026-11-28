@@ -5,7 +5,17 @@ Series Material (Composite)
 
 This command is used to construct a Series uniaxial material. It is a Composite-pattern aggregation of UniaxialMaterial objects in series: the same stress is carried by each component, and the combined strain and flexibility are determined by iterative state determination (same approach as in force-based beam elements).
 
-.. function:: uniaxialMaterial Series $matTag $tag1 $tag2 ... $tagN <-iter $maxIter $tol>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Series $matTag $tag1 $tag2 ... $tagN <-iter $maxIter $tol>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Series', matTag, tag1, tag2, ..., tagN, <'-iter', maxIter, tol>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -15,6 +25,22 @@ This command is used to construct a Series uniaxial material. It is a Composite-
    $tag1 ..., |integer|,  tags of previously-defined UniaxialMaterial objects
    $maxIter,  |integer|, (optional) maximum iterations for state determination; default 1
    $tol,      |float|,    (optional) convergence tolerance; default 1e-10
+
+.. figure:: figures/Series/SeriesMaterial.gif
+   :align: center
+   :width: 60%
+
+   Series material: the materials have the same stress, and their strains and flexibilities add
+
+.. figure:: figures/Series/SeriesMaterialExample.gif
+   :align: center
+   :width: 60%
+
+   Example: two elastic-perfectly plastic materials in series
+
+.. note::
+
+   #. The strain rate is not passed to the component materials, so rate-dependent response, e.g. viscous damping, of the components is ignored.
 
 .. admonition:: Example
 
@@ -35,3 +61,5 @@ This command is used to construct a Series uniaxial material. It is a Composite-
       ops.uniaxialMaterial('Series', 3, 1, 2)
 
 Code developed by: |mhs|
+
+Images Developed by: |silvia|

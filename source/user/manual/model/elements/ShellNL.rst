@@ -5,7 +5,17 @@ ShellNL Element
 
 This command constructs a nine-node Lagrangian shell element with membrane and drilling degrees of freedom. The command names in OpenSees are ``ShellNL``, ``shellNL``, ``ShellMITC9``, or ``shellMITC9``. Use with ``-ndm 3 -ndf 6``.
 
-.. function:: element ShellMITC9 $eleTag $n1 $n2 $n3 $n4 $n5 $n6 $n7 $n8 $n9 $secTag
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element ShellMITC9 $eleTag $n1 $n2 $n3 $n4 $n5 $n6 $n7 $n8 $n9 $secTag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('ShellMITC9', eleTag, n1, n2, n3, n4, n5, n6, n7, n8, n9, secTag)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

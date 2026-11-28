@@ -6,7 +6,17 @@ SSPquad Element
 This command is used to construct a SSPquad element object. The SSPquad element is a four-node quadrilateral element using physically stabilized single-point integration (SSP --> Stabilized Single Point). The stabilization incorporates an assumed strain field in which the volumetric dilation and the shear strain associated with the the hourglass modes are zero, resulting in an element which is free from volumetric and shear locking. The elimination of shear locking results in greater coarse mesh accuracy in bending dominated problems, and the elimination of volumetric locking improves accuracy in nearly-incompressible problems. Analysis times are generally faster than corresponding full integration elements. The formulation for this element is identical to the solid phase portion of the SSPquadUP element as described by [McGannEtAl2012]_.
 
 
-.. function:: element SSPquad $eleTag $iNode $jNode $kNode $lNode $matTag $type $thick <$b1 $b2>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element SSPquad $eleTag $iNode $jNode $kNode $lNode $matTag $type $thick <$b1 $b2>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('SSPquad', eleTag, iNode, jNode, kNode, lNode, matTag, type, thick, <b1, b2>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"

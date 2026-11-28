@@ -1,3 +1,9 @@
+:orphan:
+
+.. warning::
+
+   **DISABLED:** because of known issues and unreliable results, this material has been temporarily removed from the compiled versions of OpenSees (Tcl and Python). The command prints a message and fails. The source code remains available. This page is kept for reference, and is not linked from the :ref:`uniaxialMaterial` page.
+
 .. _APDFMD :
 
 APDFMD Material
@@ -27,8 +33,8 @@ A typical parallel double-stage friction-metallic damper is composed of a fricti
 	:figclass: align-center
 
 .. note::
-Example:
-   To verify the reliability of the APDFMD uniaxialMaterial, three sets of test and simulation results are selected for verification. Material parameters are shown in the following table (Units can be arbitrarily converted, but must be unified):
+
+   **Example:** To verify the reliability of the APDFMD uniaxialMaterial, three sets of test and simulation results are selected for verification. Material parameters are shown in the following table (Units can be arbitrarily converted, but must be unified):
 
 .. figure:: figures/APDFMD/APDFMD2.png
 	:align: center

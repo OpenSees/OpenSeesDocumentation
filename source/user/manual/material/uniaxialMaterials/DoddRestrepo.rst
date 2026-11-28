@@ -1,11 +1,21 @@
 .. _DoddRestrepo:
 
 DoddRestrepo Material
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct a Dodd-Restrepo steel material 
 
-.. function:: uniaxialMaterial Dodd_Restrepo $tag $Fy $Fsu $ESH $ESU $Youngs $ESHI $FSHI <$OmegaFac> 
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Dodd_Restrepo $tag $Fy $Fsu $ESH $ESU $Youngs $ESHI $FSHI <$OmegaFac>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Dodd_Restrepo', tag, Fy, Fsu, ESH, ESU, Youngs, ESHI, FSHI, <OmegaFac>)
 
 .. list-table:: 
    :widths: 10 10 40
@@ -14,7 +24,7 @@ This command is used to construct a Dodd-Restrepo steel material
    * - Argument
      - Type
      - Description
-   * - $mattTag
+   * - $matTag
      - |integer|
      - Integer tag identifying material
    * - $Fy
@@ -38,7 +48,7 @@ This command is used to construct a Dodd-Restrepo steel material
    * - $FSHI
      - |float|
      - Tensile stress at point on strain hardening curve corresponding to ESHI 
-  * - $OmegaFac
+   * - $OmegaFac
      - |float|
      - Roundedness factor for Bauschinger curve in cycle reversals from the strain hardening curve. Range: [0.75, 1.15]. Largest value tends to near a bilinear Bauschinger curve. Default = 1.0. 
 

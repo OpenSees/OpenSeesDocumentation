@@ -6,7 +6,17 @@ InertiaTruss
 This command is used to construct an InertiaTruss element object. 
 
 
-.. function:: element InertiaTruss $eleTag $iNode $jNode $mr
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element InertiaTruss $eleTag $iNode $jNode $mr
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('InertiaTruss', eleTag, iNode, jNode, mr)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -18,7 +28,7 @@ This command is used to construct an InertiaTruss element object.
 
 .. note::
 
-The valid queries to an InertiaTruss element when creating an ElementRecorder object are 'force' and ‘relAccel’, which output the axial force or relative acceleration between two end-nodes in local coordinates (along the element)
+   The valid queries to an InertiaTruss element when creating an ElementRecorder object are 'force' and ‘relAccel’, which output the axial force or relative acceleration between two end-nodes in local coordinates (along the element)
 
 This element has been examined for modal analysis and linear/nonlinear time history analysis
 

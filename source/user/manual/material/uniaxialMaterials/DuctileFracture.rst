@@ -5,9 +5,19 @@ DuctileFracture Material
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct a uniaxial material object for simulating reinforcement steel fracture under monotonic/cyclic loads.
-The material is based on a newly developed Reinforcement Ductile Fracture Model (RDFM) ([Zhong2021]_, [ZhongDeierlein2022a]_).
+The material is based on a newly developed Reinforcement Ductile Fracture Model (RDFM) ([#Zhong2021]_, [#ZhongDeierlein2022a]_).
 
-.. function:: uniaxialMaterial DuctileFracture $matTag $baseTag -c_momo $c_mono -c_cycl $c_cycl -c_symm $c_symm <-E_s $E_s> <-esu $esu> <-k1 $k1> <-k2 $k2> <-db $db> <-b1 $b1> <-b2 $b2> <-FImax $FImax>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial DuctileFracture $matTag $baseTag -c_momo $c_mono -c_cycl $c_cycl -c_symm $c_symm <-E_s $E_s> <-esu $esu> <-k1 $k1> <-k2 $k2> <-db $db> <-b1 $b1> <-b2 $b2> <-FImax $FImax>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('DuctileFracture', matTag, baseTag, '-c_momo', c_mono, '-c_cycl', c_cycl, '-c_symm', c_symm, <'-E_s', E_s>, <'-esu', esu>, <'-k1', k1>, <'-k2', k2>, <'-db', db>, <'-b1', b1>, <'-b2', b2>, <'-FImax', FImax>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -30,7 +40,7 @@ The material is based on a newly developed Reinforcement Ductile Fracture Model 
 .. note::
 
    The RDFM extends the previous studies on simulating ductile fractures of structural steel materials 
-   (e.g., [KavindeDeierlein2007]_, [SmithEtAl2017]_) to quantify the damage of reinforcing steel material by a 
+   (e.g., [#KavindeDeierlein2007]_, [#SmithEtAl2017]_) to quantify the damage of reinforcing steel material by a 
    Fracture Index (:math:`FI`):
 
    .. math::
@@ -63,7 +73,7 @@ The material is based on a newly developed Reinforcement Ductile Fracture Model 
    The two NAM modeling coefficients :math:`k_1` ($k1) and :math:`k_2` ($k2) are calibrated to reinforcing steel bar fracture test data,
    and the two BAM modeling coefficients :math:`b1` ($b_1) and :math:`b2` ($b2) are calibrated to cyclic bar fatigue test data with observed 
    buckling effects. Based on the calibration, along with :math:`C`, :math:`\lambda_0`, and :math:`\beta_0`, the modeling coefficients in the *DuctileFracture* 
-   are suggested to be estimated by ([Zhong2021]_, [ZhongDeierlein2022b]_):
+   are suggested to be estimated by ([#Zhong2021]_, [#ZhongDeierlein2022b]_):
 
    .. math::
 
@@ -108,10 +118,10 @@ The material is based on a newly developed Reinforcement Ductile Fracture Model 
       uniaxialMaterial Steel02 1 64.7 30944.0 0.012 18 0.925 0.15
       uniaxialMaterial DuctileFracture 2 1 -c_mono 1.255 -c_cycl 1.383 -c_symm 1.05 -E_s 30944.0 -esu 0.10 -k1 11.30 -k2 4.49 -db 0.63 -b1 0.04 -b2 0.02;
 
-.. [Zhong2021] Zhong, K. (2020). "`Influence of Reinforcing Steel Fracture on Seismic Performance of Concrete Structures: Fracture Simulation, Earthquake Duration Effects, and Design Strategies <https://searchworks.stanford.edu/view/13751299>`_". PhD Dissertation, Stanford University. 
-.. [ZhongDeierlein2022a] Zhong, K., Deierlein. G. G. (2022). "Reinforcement Fracture Simulation. I: Damage Model for Bare Bar Fatigue and Fracture".
-.. [ZhongDeierlein2022b] Zhong, K., Deierlein. G. G. (2022). "Reinforcement Fracture Simulation. II: Predictive Equations and Application for Reinforcement in Concrete Structures".
-.. [KavindeDeierlein2007] Kanvinde A M, Deierlein G G. (2007). "`Cyclic void growth model to assess ductile fracture initiation in structural steels due to ultra low cycle fatigue <https://doi.org/10.1061/(ASCE)0733-9399(2007)133:6(701)>`_"[J]. Journal of engineering mechanics, 133(6): 701-712.
-.. [SmithEtAl2017] Smith C, Kanvinde A, Deierlein G. (2017). "`A local criterion for ductile fracture under low-triaxiality axisymmetric stress states <https://doi.org/10.1016/j.engfracmech.2016.10.011>`_"[J]. Engineering Fracture Mechanics, 169: 321-335.
+.. [#Zhong2021] Zhong, K. (2020). "`Influence of Reinforcing Steel Fracture on Seismic Performance of Concrete Structures: Fracture Simulation, Earthquake Duration Effects, and Design Strategies <https://searchworks.stanford.edu/view/13751299>`_". PhD Dissertation, Stanford University. 
+.. [#ZhongDeierlein2022a] Zhong, K., Deierlein. G. G. (2022). "Reinforcement Fracture Simulation. I: Damage Model for Bare Bar Fatigue and Fracture".
+.. [#ZhongDeierlein2022b] Zhong, K., Deierlein. G. G. (2022). "Reinforcement Fracture Simulation. II: Predictive Equations and Application for Reinforcement in Concrete Structures".
+.. [#KavindeDeierlein2007] Kanvinde A M, Deierlein G G. (2007). "`Cyclic void growth model to assess ductile fracture initiation in structural steels due to ultra low cycle fatigue <https://doi.org/10.1061/(ASCE)0733-9399(2007)133:6(701)>`_"[J]. Journal of engineering mechanics, 133(6): 701-712.
+.. [#SmithEtAl2017] Smith C, Kanvinde A, Deierlein G. (2017). "`A local criterion for ductile fracture under low-triaxiality axisymmetric stress states <https://doi.org/10.1016/j.engfracmech.2016.10.011>`_"[J]. Engineering Fracture Mechanics, 169: 321-335.
 
 Code Developed by: Kuanshi Zhong (kuanshi@stanford.edu), Gregory Deierlein

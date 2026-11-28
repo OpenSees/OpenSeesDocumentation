@@ -1,4 +1,4 @@
-.. _PML::
+.. _PML:
 
 PML Element
 ^^^^^^^^^^^^^^^^
@@ -12,16 +12,31 @@ W. Zhang, E. Esmaeilzadeh Seylabi, E. Taciroglu,(2019), An ABAQUS toolbox for so
 .. A. Trono, (2023) Interaccion dinamica suelo-estructura considerando ondas sismicas inclinadas y superficiales, PhD Dissertation, 2023, Universidad Nacional de Cordoba, Cordoba, Argentina..
 
 
-.. admonition:: Command
+.. tabs::
 
+   .. tab:: Tcl
 
+      PML2D (``-ndm 2 -ndf 5``):
 
-    1. PML2D
+      .. function:: element PML $eleTag $node1 $node2 $node3 $node4 $E $nu $rho $EleType $Thickness $m $R $RD_half_width_x $Depth $alpha $beta
 
-        element PML $eleTag $node1 $node2 $node3 $node4 $E $nu $rho $EleType $Thickness $m $R $RD_half_width_x $Depth $alpha $beta
+      PML3D (``-ndm 3 -ndf 9``):
 
-    2. PML3D
-        element PML $eleTag $node1 $node2 $node3 $node4 $node5 $node6 $node7 $node8 $matTag $PMLThickness meshType meshParams... [-Cp $Cp] [-m $m] [-R $R] [-alphabeta $alpha $beta] [-Newmark $gamma $beta $eta $keisi]
+      .. function:: element PML $eleTag $node1 $node2 $node3 $node4 $node5 $node6 $node7 $node8 $matTag $PMLThickness $meshType $meshParams ... <-Cp $Cp> <-m $m> <-R $R> <-alphabeta $alpha $beta> <-Newmark $gamma $beta $eta $keisi>
+
+   .. tab:: Python
+
+      PML2D (``-ndm 2 -ndf 5``):
+
+      .. code-block:: python
+
+         ops.element('PML', eleTag, node1, node2, node3, node4, E, nu, rho, EleType, Thickness, m, R, RD_half_width_x, Depth, alpha, beta)
+
+      PML3D (``-ndm 3 -ndf 9``):
+
+      .. code-block:: python
+
+         ops.element('PML', eleTag, node1, node2, node3, node4, node5, node6, node7, node8, matTag, PMLThickness, meshType, *meshParams, <'-Cp', Cp>, <'-m', m>, <'-R', R>, <'-alphabeta', alpha, beta>, <'-Newmark', gamma, beta, eta, keisi>)
 
 1. **PML2D**
 
@@ -61,8 +76,8 @@ W. Zhang, E. Esmaeilzadeh Seylabi, E. Taciroglu,(2019), An ABAQUS toolbox for so
     "-Cp", "|float|", "PML parameter defining wave speed (default calculated from material properties)"
     "-m", "|float|", "PML parameter (default m=2)"
     "-R", "|float|", "PML parameter (default R=1e-8)"
-    "-alphabeta", "|float float|", "User-defined alpha and beta parameters"
-    "-Newmark", "|float float float float|", "Newmark integration parameters (gamma, beta, eta, keisi)"
+    "-alphabeta", "2 |float|", "User-defined alpha and beta parameters"
+    "-Newmark", "4 |float|", "Newmark integration parameters (gamma, beta, eta, keisi)"
 
 **Mesh Type Parameters**
 

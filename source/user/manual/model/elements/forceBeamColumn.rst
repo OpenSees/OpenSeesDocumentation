@@ -9,44 +9,48 @@ stic hinge integration, see :ref:`beamIntegration` options. The element if formu
 
 .. note::
 
-   Force based elements use known equilibrium along the element length to determine section forces. As a consequence, in a finite element setting the element must iterate given nodal displacements at each trial step to determine the section deformations at the integration points to cause such. For a discussion of differences between this **force** based beam column element and the **displacement** based element see `this post on portwooddigital <https://portwooddigital.com/2020/02/23/a-tale-of-two-element-formulations/>`_
+   Force based elements use known equilibrium along the element length to determine section forces. As a consequence, in a finite element setting the element must iterate given nodal displacements at each trial step to determine the section deformations at the integration points to cause such. For a discussion of differences between this **force** based beam column element and the **displacement** based element see `this post on portwooddigital <https://portwooddigital.com/2020/02/23/a-tale-of-two-element-formulations/>`__
 
 .. tabs::
 
-  .. tab:: Tcl
+   .. tab:: Tcl
 
-     .. function:: element forceBeamColumn $eleTag $iNode $jNode $transfTag $integrationTag <-iter $maxIter $tol>  <-mass $mass> 
+      .. function:: element forceBeamColumn $eleTag $iNode $jNode $transfTag $integrationTag <-iter $maxIter $tol> <-subdivide $numSub $subFac> <-mass $mass> <-damp $dampTag>
 
-     .. csv-table::
-	:header: "Argument", "Type", "Description"
-	:widths: 10, 10, 40
+   .. tab:: Python
 
-		 "$eleTag",       "|integer|", "Unique element object tag"
-		 "$iNode", "|integer|", "tag of the iNode"
-		 "$jNode", "|integer|", "tag of the jNode"		 
-		 "$transfTag",    "|integer|",   "tag of the geometric transformation object"
-		 "$integrationTag", "|integer|",   "tag of the beam integration object"
-		 "$maxIter",        "|integer|",   "max number of iterations, default = 10"
-		 "$tol",            "|float|",   "tolerance, default = 1.0e-12"
-		 "$mass",           "|float|", "Element mass per unit length, default = 0.0"
-		    
-  .. tab:: OpenSeesPy
+      .. code-block:: python
 
-     .. function:: element('forceBeamColumn',eleTag,*eleNodes,transfTag,integrationTag,'-iter',maxIter=10,tol=1e-12,'-mass',mass=0.0)
+         ops.element('forceBeamColumn', eleTag, iNode, jNode, transfTag, integrationTag, <'-iter', maxIter, tol>, <'-subdivide', numSub, subFac>, <'-mass', mass>, <'-damp', dampTag>)
 
-     ========================   =============================================================
-     ``eleTag`` |int|           tag of the element
-     ``eleNodes`` |listi|       a list of two element nodes
-     ``transfTag`` |int|        tag of transformation
-     ``integrationTag`` |int|   tag of :func:`beamIntegration`
-     ``maxIter`` |int|          maximum number of iterations to undertake to satisfy element compatibility (optional)
-     ``tol`` |float|            tolerance for satisfaction of element compatibility (optional)
-     ``mass`` |float|           element mass density (per unit length), from which a lumped-mass matrix is formed (optional)
-     ========================   =============================================================
+.. csv-table::
+   :header: "Argument", "Type", "Description"
+   :widths: 10, 10, 40
+
+   $eleTag, |integer|, unique element object tag
+   $iNode $jNode, |integer|, end nodes
+   $transfTag, |integer|, tag of a previously defined :ref:`geomTransf`
+   $integrationTag, |integer|, "tag of a previously defined :ref:`beamIntegration`, which gives the integration points and their sections"
+   $maxIter, |integer|, "maximum number of iterations to satisfy element compatibility (optional: default = 10)"
+   $tol, |float|, "tolerance for satisfaction of element compatibility (optional: default = 1.0e-12)"
+   $numSub, |integer|, "maximum number of times the deformation increment is subdivided when the element iterations fail (optional: default = 4)"
+   $subFac, |float|, "factor by which the deformation increment is divided at each subdivision (optional: default = 10.0)"
+   $mass, |float|, "element mass per unit length; a lumped mass matrix is formed (optional: default = 0.0)"
+   $dampTag, |integer|, "tag of a previously defined damping object (optional)"
 
 .. note::
 
-   The valid queries to an elastic beam-column element when creating an ElementRecorder object are:
+   In Tcl, the older form of the command, without a :ref:`beamIntegration`, is still accepted, with the same section at all :math:`N` integration points, or with ``-sections $secTag1 ... $secTagN`` in place of ``$secTag``, and the integration type given with ``-integration`` (Lobatto, Legendre, Radau, NewtonCotes, Trapezoidal or CompositeSimpson; default = Lobatto):
+
+   .. code-block:: tcl
+
+      element forceBeamColumn $eleTag $iNode $jNode $numIntgrPts $secTag $transfTag <-integration $type> <-iter $maxIter $tol> <-mass $mass>
+
+   New models should use the beamIntegration form, which is the only one available in Python.
+
+.. note::
+
+   The valid queries to a forceBeamColumn element when creating an ElementRecorder object are:
    
    #. force or globalForce
       
@@ -73,15 +77,15 @@ stic hinge integration, see :ref:`beamIntegration` options. The element if formu
 References
 ----------
 
-.. [1] Neuenhofer, Ansgar, FC Filippou. Geometrically Nonlinear Flexibility-Based Frame Finite Element. ASCE Journal of Structural Engineering, Vol. 124, No. 6, June, 1998. ISSN 0733-9445/98/0006-0704-0711. Paper 16537. pp. 704-711.
+#. Neuenhofer, Ansgar, FC Filippou. Geometrically Nonlinear Flexibility-Based Frame Finite Element. ASCE Journal of Structural Engineering, Vol. 124, No. 6, June, 1998. ISSN 0733-9445/98/0006-0704-0711. Paper 16537. pp. 704-711.
        
-.. [2] Neuenhofer, Ansgar, FC Filippou. Evaluation of Nonlinear Frame Finite-Element Models. ASCE Journal of Structural Engineering, Vol. 123, No. 7, July, 1997. ISSN 0733-9445/97/0007-0958-0966. Paper No. 14157. pp. 958-966.
+#. Neuenhofer, Ansgar, FC Filippou. Evaluation of Nonlinear Frame Finite-Element Models. ASCE Journal of Structural Engineering, Vol. 123, No. 7, July, 1997. ISSN 0733-9445/97/0007-0958-0966. Paper No. 14157. pp. 958-966.
       
-.. [3] Neuenhofer, Ansgar, FC Filippou. ERRATA -- Geometrically Nonlinear Flexibility-Based Frame Finite Element. ASCE Journal of Structural Engineering, Vol. 124, No. 6, June, 1998. ISSN 0733-9445/98/0006-0704-0711. Paper 16537. pp. 704-711.
+#. Neuenhofer, Ansgar, FC Filippou. ERRATA -- Geometrically Nonlinear Flexibility-Based Frame Finite Element. ASCE Journal of Structural Engineering, Vol. 124, No. 6, June, 1998. ISSN 0733-9445/98/0006-0704-0711. Paper 16537. pp. 704-711.
 
-.. [4] Taucer, Fabio F, E Spacone, FC Filippou. A Fiber Beam-Column Element for Seismic Response Analysis of Reinforced Concrete Structures. Report No. UCB/EERC-91/17. Earthquake Engineering Research Center, College of Engineering, University of California, Berkeley. December 1991.
+#. Taucer, Fabio F, E Spacone, FC Filippou. A Fiber Beam-Column Element for Seismic Response Analysis of Reinforced Concrete Structures. Report No. UCB/EERC-91/17. Earthquake Engineering Research Center, College of Engineering, University of California, Berkeley. December 1991.
 
-.. [5] Spacone, Enrico, V Ciampi, FC Filippou. A Beam Element for Seismic Damage Analysis. Report No. UCB/EERC-92/07. Earthquake Engineering Research Center, College of Engineering, University of California, Berkeley. August 1992.
+#. Spacone, Enrico, V Ciampi, FC Filippou. A Beam Element for Seismic Damage Analysis. Report No. UCB/EERC-92/07. Earthquake Engineering Research Center, College of Engineering, University of California, Berkeley. August 1992.
 
 
 

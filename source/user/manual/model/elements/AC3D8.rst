@@ -5,7 +5,17 @@ AC3D8 Element
 
 This command constructs an eight-node hexahedral acoustic fluid element for dam-reservoir and fluid-domain modeling. Each node carries one pressure DOF. The element requires an ``AcousticMedium`` ND material. Use with ``-ndm 3 -ndf 1`` for the fluid mesh.
 
-.. function:: element AC3D8 $eleTag $N1 $N2 $N3 $N4 $N5 $N6 $N7 $N8 $matTag
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element AC3D8 $eleTag $N1 $N2 $N3 $N4 $N5 $N6 $N7 $N8 $matTag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('AC3D8', eleTag, N1, N2, N3, N4, N5, N6, N7, N8, matTag)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

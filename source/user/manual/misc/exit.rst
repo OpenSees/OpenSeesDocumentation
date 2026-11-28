@@ -3,27 +3,26 @@
 exit Command
 ************
 
-This command is used to exit the program in a controlled way.
+This command is used to exit the program in a controlled way. It removes all the objects in the model, which ensures that files are closed and, in parallel versions of OpenSees, that the processes are shut down correctly.
 
-.. function:: exit
+.. tabs::
 
-This command is used to terminate the application, invoking the necessary destructors on all the objects. This is needed for example to ensure files get closed and that the parallel interpreters shutdown correctly.
+   .. tab:: Tcl
+
+      .. describe:: exit
+
+   .. tab:: Python
+
+      Not available in the Python interpreter.
+
+.. note::
+
+   This command is only available in the Tcl interpreter. In Python, call ``ops.wipe()`` before the script ends, so that the recorders are closed and their files are complete.
 
 .. admonition:: Example:
 
-   The following demonstrates the use of the exit command!
-
-   1. **Tcl Code**
-
-   .. code-block:: none
+   .. code-block:: tcl
 
       exit
-
-   2. **Python Code**
-
-   .. code-block:: python
-
-      exit()
-
 
 Code Developed by: |fmk|

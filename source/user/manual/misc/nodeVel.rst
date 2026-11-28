@@ -1,38 +1,51 @@
 .. _nodeVel:
 
 nodeVel Command
-****************
+***************
 
-This command returns the current velocity at a specified node.
+This command returns the current velocity of a node.
 
-.. function:: nodeVel $nodeTag <$dof>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: nodeVel $nodeTag <$dof>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         vel = ops.nodeVel(nodeTag, dof)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $nodeTag, |integer|, tag identifying node whose velocities are sought
-   $dof, |integer|, optional: specific dof at the node (1 through ndf)
+   $nodeTag, |integer|, tag of the node
+   $dof, |integer|, "degree-of-freedom at the node (1 through **ndf**) (optional: default = all)"
 
 .. note::
 
-   If optional $dof is not provided, an array containing all velocity components for every dof at the node is returned.
+   If **$dof** is given, the command returns a single value. Otherwise it returns a list of the velocity for every degree-of-freedom at the node.
 
 .. admonition:: Example:
 
-   The following example is used to set the variable **vel1** to the nodal velocity at node given by the variable **nodeTag** in the **1** degree-of-freedom direction.
+   The following example sets the variable **vel** to the velocity of the node with tag **nodeTag** in the **1** degree-of-freedom, and **velAll** to all its velocities.
 
-   1. **Tcl Code** (note use of **set** and **[ ]**)
+   .. tabs::
 
-   .. code-block:: tcl
+      .. tab:: Tcl
 
-	set vel1 [nodeVel $nodeTag 1]
+         .. code-block:: tcl
 
-   2. **Python Code**
+            set vel [nodeVel $nodeTag 1]
+            set velAll [nodeVel $nodeTag]
 
-   .. code-block:: python
+      .. tab:: Python
 
-	vel1 = nodeVel(nodeTag,1)
+         .. code-block:: python
 
+            vel = ops.nodeVel(nodeTag, 1)
+            velAll = ops.nodeVel(nodeTag)
 
-Code developed by: |fmk|
+Code Developed by: |fmk|

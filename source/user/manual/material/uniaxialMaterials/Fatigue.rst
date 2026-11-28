@@ -5,7 +5,17 @@ Fatigue Material Wrapper
 
 This command is used to construct a Fatigue uniaxial material wrapper. The wrapper uses a modified rainflow cycle-counting algorithm to accumulate damage in the wrapped material using Miner's rule, based on Coffin-Manson log-log relationships for low-cycle fatigue. It does not change the stress-strain (or force-deformation) response of the wrapped material until fatigue life is exhausted; then the wrapper returns zero stress and zero tangent.
 
-.. function:: uniaxialMaterial Fatigue $matTag $otherTag <-E0 $e0> <-m $m> <-min $epsmin> <-max $epsmax>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Fatigue $matTag $otherTag <-E0 $e0> <-m $m> <-min $epsmin> <-max $epsmax>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Fatigue', matTag, otherTag, <'-E0', e0>, <'-m', m>, <'-min', epsmin>, <'-max', epsmax>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -57,6 +67,12 @@ To record fatigue damage, use the element recorder with the ``damage`` response.
 
    # Truss: use "material" with no tag
    ops.recorder('Element', '-file', 'Damage4.out', '-time', '-ele', 1, 'material', 'damage')
+
+.. figure:: figures/Fatigue/DamageExample.jpg
+   :align: center
+   :width: 60%
+
+   Accumulated damage (top) under a random strain history (bottom)
 
 .. note::
 

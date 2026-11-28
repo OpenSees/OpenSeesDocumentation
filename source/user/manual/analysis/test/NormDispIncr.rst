@@ -1,46 +1,61 @@
 .. _NormDispIncr:
 
-Norm Displacement Increment
-----------------------------
+NormDispIncr Test
+*****************
 
-This command is used to construct a convergence test which uses the norm of the solution, :math:`x` vector, of the matrix equation, :math:`Ax=b` to determine if convergence has been reached. What the right-hand-side of the matrix equation is depends on integrator and constraint handler chosen. Usually, though not always, it is equal to the change in nodal displacements in the system due to the current unbalance. The command to create a NormUnbalance test is the following:
+.. tabs::
 
-.. function:: test NormDispIncr $tol $iter <$pFlag> <$nType>
+   .. tab:: Tcl
+
+      .. function:: test NormDispIncr $tol $iter <$pFlag> <$nType> <$maxTol>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.test('NormDispIncr', tol, iter, pFlag, nType, maxTol)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $tol, |float|, the tolerance criteria used to check for convergence
-   $iter, |integer|, the max number of iterations to check before returning failure condition
-   $pFlag, |integer|, " | print flag (optional: default is 0) valid options:
-    | 0 print nothing
-    | 1 print information on norms each time test() is invoked
-    | 2 print information on norms and number of iterations at end of successful test
-    | 4 at each step it will print the norms and also the <math>\Delta U</math> and <math>R(U)</math> vectors.
-    | 5 if it fails to converge at end of $numIter it will print an error message BUT RETURN A SUCCESSFUL test."
-    $nType, |integer|, "type of norm (optional: default is 2 (0 = max-norm 1 = 1-norm 2 = 2-norm ...))"
+   $tol, |float|, tolerance used to check for convergence
+   $iter, |integer|, maximum number of iterations before the step fails
+   $pFlag, |integer|, "| print flag (optional: default = 0):
+   | **0** print nothing
+   | **1** print the norms at each iteration
+   | **2** print the norms and number of iterations at the end of a successful step
+   | **4** print the norms, and the :math:`\Delta \mathbf{U}` and :math:`\mathbf{R}(\mathbf{U})` vectors, at each iteration
+   | **5** if the step fails to converge in **$iter** iterations, print a warning BUT RETURN SUCCESS
+   | **6** as 2 and 5 together"
+   $nType, |integer|, "type of norm: **0** max-norm, **1** 1-norm, **2** 2-norm, ... (optional: default = 2)"
+   $maxTol, |float|, "the test fails at once if the norm exceeds this value, e.g. because the solution is diverging (optional: default = 1.7e307, i.e. no limit)"
 
+
+.. rubric:: Discussion
+
+This command is used to construct a convergence test that uses the norm of the solution of the matrix equation, i.e. the :math:`\mathbf{x}` vector in :math:`\mathbf{A} \mathbf{x} = \mathbf{b}`, to decide whether convergence has been reached: the step has converged when :math:`\left\| \mathbf{x} \right\| \le tol`. What the right-hand side :math:`\mathbf{b}` and the solution :math:`\mathbf{x}` are depends on the integrator and constraint handler. Usually, though not always, :math:`\mathbf{b}` is the unbalanced force and :math:`\mathbf{x}` the displacement increment.
 
 .. note::
 
-   When using a :ref:`penalty` constraint handler, large forces (those necessary to enforce the constraint) are included in the :math:`x` vector. Even for very small changes in the displacement, if user has selected overly large penalty factor, large forces can appear in the :math:`x` vector.
+   #. When using the :ref:`constraintsPenalty` constraint handler, the large forces needed to enforce the constraints are included in the :math:`\mathbf{x}` vector. If the penalty factors are very large, these can be large even for very small changes in displacement.
 
 .. admonition:: Example:
 
-   The following examples demonstrate the command to create a NormDispIncr test which allows 10 iterations till failure with a 2-norm in the :math:`x` vector, i.e. :math:`\sqrt(x^T x)` of **1.0e-2**.
+   The following example creates a NormDispIncr test with a tolerance of **1.0e-8** on the 2-norm of the displacement increment, and a maximum of **10** iterations.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: tcl
+      .. tab:: Tcl
 
-      test NormDispIncr 1.0e-2  10 2
+         .. code-block:: tcl
 
-   2. **Python Code**
+            test NormDispIncr 1.0e-8 10
 
-   .. code-block:: python
+      .. tab:: Python
 
-      test('NormDispIncr', 1.0e-2, 10, 2)
+         .. code-block:: python
 
+            ops.test('NormDispIncr', 1.0e-8, 10)
 
-Code Developed by: **fmk**
+Code Developed by: |fmk|

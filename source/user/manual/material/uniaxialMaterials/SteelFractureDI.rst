@@ -2,12 +2,22 @@
 .. _steelfracturedi:
 
 SteelFractureDI Material
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct a uniaxial Giuffre-Menegotto-Pinto steel material object similar to Steel02 but equipped with a real-time stress-based fracture criterion and a post-fracture constitutive law to simulate the behavior of steel flates after fracture.
 
 
-.. function:: uniaxialMaterial SteelFractureDI $matTag $Fy $FyC $E $b $R0 $cR1 $cR2 $a1 $a2 $a3 $a4 $sigcr $beta $sigmin $FI_lim
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial SteelFractureDI $matTag $Fy $FyC $E $b $R0 $cR1 $cR2 $a1 $a2 $a3 $a4 $sigcr $beta $sigmin $FI_lim
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('SteelFractureDI', matTag, Fy, FyC, E, b, R0, cR1, cR2, a1, a2, a3, a4, sigcr, beta, sigmin, FI_lim)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -40,7 +50,7 @@ This command is used to construct a uniaxial Giuffre-Menegotto-Pinto steel mater
    
    Recommended values for steel behavior: $R0=between 10 and 20, $cR1=0.925, $cR2=0.15, $a1=0.08, $a2=1.00, $a3=0.08, $a4=1.00
    
-   Recommended values for fracture criterion (calibrated only to welded flanges in beam-to-column connections): $sigcr=compute based on material toughness (CVN), weld defect size (a0), and plate size (see [GalvisEtAl12022]_ for equations), $beta=0.8 for pre-Northridge bottom flange or $beta=0.5 otherwise, $sigmin=0.4Fy_basemetal, and $FI_lim=1.0. The aleatory uncertainty in fracture prediction can be included by sampling the value of $FI_lim from a lognormal or Weibull distribution with median=1.0 and COV=0.25 for pre-Northridge connections and COV=0.35 for post-Northridge connections.
+   Recommended values for fracture criterion (calibrated only to welded flanges in beam-to-column connections): $sigcr=compute based on material toughness (CVN), weld defect size (a0), and plate size (see [#GalvisEtAl12022]_ for equations), $beta=0.8 for pre-Northridge bottom flange or $beta=0.5 otherwise, $sigmin=0.4Fy_basemetal, and $FI_lim=1.0. The aleatory uncertainty in fracture prediction can be included by sampling the value of $FI_lim from a lognormal or Weibull distribution with median=1.0 and COV=0.25 for pre-Northridge connections and COV=0.35 for post-Northridge connections.
 
 POST-FRACTURE CONSTITUTIVE LAW
 
@@ -52,7 +62,7 @@ SteelFractureDI model uses the post-fracture constitutive law schematically desc
 
 FRACTURE CRITERION
 
-SteelFractureDI is equipped with a stress-based fracture criterion that explicitly captures the fatigue damage that is accumulated with repeated cycles and that ultimately causes fracture. This is done using a real-time fracture index (FI) that compares the effective cummulative stress demand and the cummulative stress capacity. The capacity is a fixed value calles $sigcr that can be calculated based on experimental data ([GalvisEtAl12022]_ presents equations for modeling welded flanges in steel beam-to-column connections). The demand correspond to the difference of the tensile and compressive excursions. The fracture criterion only considers large excursions, exceding $sigmin, to accumulate damage. Figure 2a shows an example stress history and a red bad to denote the portion of the excursions that are not considered in the FI calculation. Figure 2b shows the evolution of the FI for the stress history shown in Figure 2a. The FI function shows a monotonic increasing trend representing the damage caused by tensile excursions that is not healed by the subsequent compressive excursion. The higher-frequency spikes correspond to the recoverable damage when the stress reverses.
+SteelFractureDI is equipped with a stress-based fracture criterion that explicitly captures the fatigue damage that is accumulated with repeated cycles and that ultimately causes fracture. This is done using a real-time fracture index (FI) that compares the effective cummulative stress demand and the cummulative stress capacity. The capacity is a fixed value calles $sigcr that can be calculated based on experimental data ([#GalvisEtAl12022]_ presents equations for modeling welded flanges in steel beam-to-column connections). The demand correspond to the difference of the tensile and compressive excursions. The fracture criterion only considers large excursions, exceding $sigmin, to accumulate damage. Figure 2a shows an example stress history and a red bad to denote the portion of the excursions that are not considered in the FI calculation. Figure 2b shows the evolution of the FI for the stress history shown in Figure 2a. The FI function shows a monotonic increasing trend representing the damage caused by tensile excursions that is not healed by the subsequent compressive excursion. The higher-frequency spikes correspond to the recoverable damage when the stress reverses.
 
 .. figure:: figures/SteelFractureDI/steelFractureDI_FI_evol.gif
 	:align: center
@@ -74,6 +84,6 @@ SteelFractureDI is equipped with a stress-based fracture criterion that explicit
 
       uniaxialMaterial('SteelFractureDI', 1, 60.0, 60.0, 30000.0, 0.02, 20.0, .925, .15, 0.08, 1.00, 0.08, 1.00, 120, 0.8, 20, 1.0)
 
-.. [GalvisEtAl12022] Galvis, F. A., Deierlein, G. G., Yen, W. Y., Molina Hutt, C. (2022). "Fracture-Mechanics Based Material Model for Fiber Simulation of Flange Fractures in Steel Moment Frame Connections". Journal of Structural Engineering, ASCE [in review].
+.. [#GalvisEtAl12022] Galvis, F. A., Deierlein, G. G., Yen, W. Y., Molina Hutt, C. (2022). "Fracture-Mechanics Based Material Model for Fiber Simulation of Flange Fractures in Steel Moment Frame Connections". Journal of Structural Engineering, ASCE [in review].
 
-Code Developed by: |Francisco A. Galvis|
+Code Developed by: Francisco A. Galvis

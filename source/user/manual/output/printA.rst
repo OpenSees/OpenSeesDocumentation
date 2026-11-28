@@ -1,63 +1,86 @@
-
 .. _printA:
 
-``printA``
-**********
+printA Command
+**************
 
-.. function:: printA <-file $fileName> <-m $m> <-c $c> <-k $k>
+This command is used to print the matrix :math:`\mathbf{A}` of the system of equations, :math:`\mathbf{A} \mathbf{x} = \mathbf{b}`, formed by the integrator, to the screen or a file, or to return it to the script. With a static integrator the matrix is the tangent stiffness matrix. With a transient integrator it is a combination of the mass, damping and stiffness matrices.
 
-   
-.. list-table:: 
-   :widths: 10 10 40
+.. tabs::
 
-   * - ``$fileName``
-     - *string*
-     - file name to write tangent to.
-   * - ``$m``
-     - |float|
-     - factor with which to scale the inertial part of the tangent (OpenSeesRT only).
-   * - ``$c``
-     - |float|
-     - factor with which to scale the damped part of the tangent (OpenSeesRT only).
-   * - ``$k``
-     - |float|
-     - factor with which to scale the static part of the tangent (OpenSeesRT only).
+   .. tab:: Tcl
 
-Print the contents of the matrix that the integrator
-creates to the screen or a file if the ``-file`` option is used. 
-If using a
-static integrator, the resulting matrix is the stiffness matrix. If a
-transient integrator, it will be some combination of mass and stiffness
-matrices.
+      .. function:: printA <-file $fileName> <-ret> <-sparse $baseIndex> <-binary> <-precision $nSD>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.printA('-file', fileName, '-ret', '-sparse', baseIndex, '-binary', '-precision', nSD)
+
+.. csv-table::
+   :header: "Argument", "Type", "Description"
+   :widths: 10, 10, 40
+
+   $fileName, |string|, name of the file to which the matrix is written (optional: default = the screen)
+   -ret, |string|, "return the matrix to the script, as a list of values row by row, instead of printing it (optional)"
+   $baseIndex, |integer|, "write the matrix in sparse (COO) format, i.e. as (row, column, value) triplets, numbering rows and columns from **baseIndex**, e.g. 0 or 1 (optional)"
+   -binary, |string|, "write the sparse matrix to the file in binary; requires **-file** and **-sparse**, and cannot be used with **-ret** (optional)"
+   $nSD, |integer|, number of significant digits written (optional: default = 6)
 
 .. note::
 
-   The full version of this command as documented above is supported from Python and Tcl
-   through OpenSeesRT.
-   In OpenSeesPy and older Tcl versions this command only works with the FullGeneral linear system,
-   and the ``GimmeMCK`` integrator must be used to specify ``m`` ``c`` and ``k`` factors.
+   #. The command must be used after the analysis has been defined and at least one step has been analyzed, or after **analysis** and an **analyze** command, so that the matrix has been formed.
+   #. The full matrix can only be printed or returned if the **FullGeneral** linear system is used (see the **system** command). With other systems, use **-sparse**, which works with the systems that support sparse output.
+   #. **-sparse**, **-binary** and **-precision** were added after version 3.8.0. Earlier versions ignore them.
+   #. To print a particular combination of the mass, damping and stiffness matrices, e.g. only the mass matrix, use the **GimmeMCK** integrator, which forms :math:`\mathbf{A} = m \mathbf{M} + c \mathbf{C} + k \mathbf{K}` for the factors given.
 
-Examples
-========
+.. admonition:: Example:
 
-The following examples will return a matrix :math:`\mathbf{A}` that is given by a linear combination of 
-the mass :math:`\mathbf{M}` and stiffness :math:`\mathbf{K}`:
+   The following example prints the matrix to the screen, and then returns it to the variable **A**.
 
-.. math::
+   .. tabs::
 
-   \mathbf{A} = \frac{1}{2}\mathbf{M} + \frac{1}{10}\mathbf{K}
+      .. tab:: Tcl
 
+         .. code-block:: tcl
 
-In Tcl:
+            system FullGeneral
+            ...
+            analyze 1
+            printA
+            set A [printA -ret]
 
-.. code-block:: tcl
+      .. tab:: Python
 
-    printA -m 0.5 -k 0.1
+         .. code-block:: python
 
-and in Python with OpenSeesRT:
+            ops.system('FullGeneral')
+            ...
+            ops.analyze(1)
+            ops.printA()
+            A = ops.printA('-ret')
 
-.. code-block:: python
+OpenSeesRT
+==========
 
-    A = model.getTangent(m=0.5, k=0.1)
+In OpenSeesRT, used from Tcl and Python through the `xara <https://xara.so>`__ package, **printA** also accepts factors that scale the inertial (mass), damping and static (stiffness) parts of the matrix:
 
+.. function:: printA <-file $fileName> <-m $m> <-c $c> <-k $k>
 
+For example, the following returns the matrix :math:`\mathbf{A} = \frac{1}{2}\mathbf{M} + \frac{1}{10}\mathbf{K}`:
+
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. code-block:: tcl
+
+         printA -m 0.5 -k 0.1
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         A = model.getTangent(m=0.5, k=0.1)
+
+These factors are not supported by OpenSees or OpenSeesPy, which ignore them (or, in versions after 3.8.0, report them as unknown).

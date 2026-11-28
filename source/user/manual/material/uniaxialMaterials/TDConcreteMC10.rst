@@ -3,7 +3,17 @@ TDConcreteMC10
 
 This command is used to construct a uniaxial time-dependent concrete material object with linear behavior in compression, nonlinear behavior in tension (REF: Tamai et al., 1988) and creep and shrinkage according to fib Model Code 2010.
 
-.. function:: uniaxialMaterial TDConcreteMC10 $matTag $fc $fct $Ec $Ecm $beta $tD $epsba $epsbb $epsda $epsdb $phiba $phibb $phida $phidb $tcast $cem
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial TDConcreteMC10 $matTag $fc $fct $Ec $Ecm $beta $tD $epsba $epsbb $epsda $epsdb $phiba $phibb $phida $phidb $tcast $cem
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('TDConcreteMC10', matTag, fc, fct, Ec, Ecm, beta, tD, epsba, epsbb, epsda, epsdb, phiba, phibb, phida, phidb, tcast, cem)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"

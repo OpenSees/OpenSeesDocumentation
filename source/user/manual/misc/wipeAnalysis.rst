@@ -3,33 +3,44 @@
 wipeAnalysis Command
 ********************
 
-The wipeAnalysis command is used to remove all the analysis objects. 
+This command is used to remove all the analysis objects, e.g. the integrator, algorithm and system of equations, while keeping the model and its current state. It is needed, for example, to switch from a static analysis to a transient analysis, e.g. from a gravity analysis to the analysis of the following earthquake response.
 
-.. function:: wipeAnalsyis
+.. tabs::
 
-This command is needed for example when the user wishes to switch from a static analysis to a transient analysis, e.g. when switching from the initial gravity load analysis to an analysis of the subsequent response due to earthquake loading.
+   .. tab:: Tcl
+
+      .. describe:: wipeAnalysis
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.wipeAnalysis()
 
 .. warning::
-   * The time in the domain is not reset as in the :ref:`wipe`.
-   * The state of the model does not change, i.e. the loads remain active and will change with subsequent analyze commands unless a :ref:`loadConst` is issued.
-   * There is NO space between the wipe and Analysis. Putting a space results in domain and recorder objects also being remove, e.g. a :ref:`wipe`.
+
+   #. The time in the domain is not reset, as it is by :ref:`wipe`.
+   #. The loads are not changed. They remain active, and vary with their time series in the following analysis, unless :ref:`loadConst` is used.
+   #. In Tcl there is **no** space between **wipe** and **Analysis**. ``wipe Analysis``, with a space, is the :ref:`wipe` command, which removes the whole model.
 
 .. admonition:: Example:
 
-   The following demonstrates the use of the wipe command.
+   The following example, after a gravity analysis, holds the gravity loads constant, resets the time, and removes the analysis objects so that a transient analysis can be defined.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: none
+      .. tab:: Tcl
 
-      wipeAnalysis
+         .. code-block:: tcl
 
-   2. **Python Code**
+            loadConst -time 0.0
+            wipeAnalysis
 
-   .. code-block:: python
+      .. tab:: Python
 
-      wipeAnalysis()
+         .. code-block:: python
 
+            ops.loadConst('-time', 0.0)
+            ops.wipeAnalysis()
 
 Code Developed by: |fmk|
-

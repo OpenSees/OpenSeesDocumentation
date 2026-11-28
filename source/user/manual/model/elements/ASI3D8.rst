@@ -5,7 +5,17 @@ ASI3D8 Element
 
 This command constructs an eight-node quadrilateral fluid-structure interface element for coupled dam-reservoir analysis. The element connects four solid nodes (three displacement DOFs each) and four fluid nodes (one pressure DOF each). Use with compatible solid and fluid node DOF layouts in a 3D model.
 
-.. function:: element ASI3D8 $eleTag $N1 $N2 $N3 $N4 $N5 $N6 $N7 $N8
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element ASI3D8 $eleTag $N1 $N2 $N3 $N4 $N5 $N6 $N7 $N8
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('ASI3D8', eleTag, N1, N2, N3, N4, N5, N6, N7, N8)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

@@ -1,11 +1,21 @@
 .. _ViscoelasticGap :
 
 Viscoelastic Gap Material
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct the uniaxial Jankowski Impact Material 
 
-.. function:: uniaxialMaterial ViscoelasticGap  $matTag $K $c $gap
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial ViscoelasticGap $matTag $K $c $gap
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('ViscoelasticGap', matTag, K, c, gap)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -18,8 +28,8 @@ This command is used to construct the uniaxial Jankowski Impact Material
 
 .. note::
 
-This material is implemented as a compression-only gap material, so $gap should be input as a negative value. Due to the viscous component of this material, a small tensile force is present at the end of an impact event.
-.. Description::
+   This material is implemented as a compression-only gap material, so $gap should be input as a negative value. Due to the viscous component of this material, a small tensile force is present at the end of an impact event.
+
 This material model follows the constitutive law
 
   .. math:: f_c(t) = k(\delta(t)-g) + c \dot{\delta} (t)

@@ -3,7 +3,7 @@
 SANISAND-MS Material
 ^^^^^^^^^^^^^^^^^^^^
 
-**Code Developed by**: `Haoyuan Liu <https://www.linkedin.com/in/haoyuan-liu-059500171/?originalSubdomain=nl>`_ (Norwegian Geotechnical Institute (NGI), formerly TUDelft), `José A. Abell <http://www.joseabell.com>`_ (UANDES, Chile), `Andrea Diambra <https://research-information.bris.ac.uk/en/persons/andrea-diambra>`_ (University of Bristol), and `Federico Pisanò <https://www.tudelft.nl/citg/over-faculteit/afdelingen/geoscience-engineering/sections/geo-engineering/staff/academic-staff/dr-f-federico-pisano>`_ (TU Delft).
+**Code Developed by**: `Haoyuan Liu <https://www.linkedin.com/in/haoyuan-liu-059500171/?originalSubdomain=nl>`__ (Norwegian Geotechnical Institute (NGI), formerly TUDelft), `José A. Abell <http://www.joseabell.com>`__ (UANDES, Chile), `Andrea Diambra <https://research-information.bris.ac.uk/en/persons/andrea-diambra>`__ (University of Bristol), and `Federico Pisanò <https://www.tudelft.nl/citg/over-faculteit/afdelingen/geoscience-engineering/sections/geo-engineering/staff/academic-staff/dr-f-federico-pisano>`__ (TU Delft).
 
 This command is used to construct a multi-dimensional SANISAND-MS (``SAniSandMS``) material, which is an extension of the Manzari-Dafalias (SAniSand) model with cyclic ratcheting control using the memory-surface (MS) concept. This allows capturing the ratcheting effects in sands that occur in high-cyclic loading in the presence of a static stress field or in the case of assymetric loading. 
 
@@ -12,11 +12,18 @@ This command is used to construct a multi-dimensional SANISAND-MS (``SAniSandMS`
    :width: 400px
    :figclass: align-center
 
-.. admonition:: TCL command:
+.. tabs::
 
-   nDMaterial SAniSandMS  $matTag $G0 $nu $e_init $Mc $c $lambda_c $e0 $ksi $P_atm $m $h0 $ch $nb $A0 $nd $zeta $mu0 $beta $Den $fabric_flag $flow_flag $intScheme $TanType $JacoType $TolF $TolR
+   .. tab:: Tcl
 
-   Please report bugs as an issue on the main OpenSees repositoy and tag ``@jaabell`` 
+      .. function:: nDMaterial SAniSandMS $matTag $G0 $nu $e_init $Mc $c $lambda_c $e0 $ksi $P_atm $m $h0 $ch $nb $A0 $nd $zeta $mu0 $beta $Den $fabric_flag $flow_flag $intScheme $TanType $JacoType $TolF $TolR
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('SAniSandMS', matTag, G0, nu, e_init, Mc, c, lambda_c, e0, ksi, P_atm, m, h0, ch, nb, A0, nd, zeta, mu0, beta, Den, fabric_flag, flow_flag, intScheme, TanType, JacoType, TolF, TolR)
+
 
 Where,
 
@@ -72,7 +79,7 @@ The above equations differ from those in the main reference by Liu et al. (2019)
 
 .. admonition:: Citation information
 
-   If you use SANISAND-MS in your published research work, please cite the main reference ([SANISAND-MS]_) and also inform ``jaabell`` (*at* miuandes *dot* cl), to update the list of published articles and works that use the code.
+   If you use SANISAND-MS in your published research work, please cite the main reference ([#SANISAND-MS]_) and also inform ``jaabell`` (*at* miuandes *dot* cl), to update the list of published articles and works that use the code.
 
 
 .. admonition:: Naming convention
@@ -90,7 +97,7 @@ The above equations differ from those in the main reference by Liu et al. (2019)
    Valid Element recorder queries are:
    
    *  ``stress`` returns stress tensor 
-   *  ``strain``returns strain tensor 
+   *  ``strain`` returns strain tensor 
    *  ``alpha``  for :math:`\mathbf{\alpha}`, the back-stress ratio tensor for the yield surface
    *  ``alphaM``  for :math:`\mathbf{\alpha^M}`, the back-stress ratio tensor for the memory surface
    *  ``alpha_in`` for :math:`\mathbf{\alpha_{in}}`
@@ -115,7 +122,7 @@ The above equations differ from those in the main reference by Liu et al. (2019)
    This example, provides an asymetric drained triaxial test of the constitutive model to show the effect of ratcheting. First the sample is compressed isotropically to 200KPa, then a cyclic deviator stress is applied. 
 
    .. literalinclude:: SAniSandMS.tcl
-      :language: tcl
+      :language: none
 
 
    The script produces an output that can be visualized as follows. 
@@ -137,14 +144,14 @@ The above equations differ from those in the main reference by Liu et al. (2019)
 
 **Main references**
 
-.. [SANISAND-MS] Liu, H. Y., Abell, J. A., Diambra, A., & Pisanò, F. (2019). `Modelling the cyclic ratcheting of sands through <https://www.researchgate.net/publication/328211282_Modelling_the_cyclic_ratcheting_of_sands_through_memory-enhanced_bounding_surface_plasticity>`_. Géotechnique, 69(9), 783-800.
+.. [#SANISAND-MS] Liu, H. Y., Abell, J. A., Diambra, A., & Pisanò, F. (2019). `Modelling the cyclic ratcheting of sands through <https://www.researchgate.net/publication/328211282_Modelling_the_cyclic_ratcheting_of_sands_through_memory-enhanced_bounding_surface_plasticity>`__. Géotechnique, 69(9), 783-800.
 
-.. [PhDThesis] Liu, H.Y.  (2020). `Constitutive modelling of cyclic sand behaviour for offshore foundations <https://repository.tudelft.nl/islandora/object/uuid%3A6e3ae33c-e95d-474f-8d6b-d8c0f8aa4788?collection=research>`_ (Doctoral dissertation, Delft University of Technology).
+* Liu, H.Y.  (2020). `Constitutive modelling of cyclic sand behaviour for offshore foundations <https://repository.tudelft.nl/islandora/object/uuid%3A6e3ae33c-e95d-474f-8d6b-d8c0f8aa4788?collection=research>`__ (Doctoral dissertation, Delft University of Technology).
 
 **List of works using SANISAND-MS**
 
-.. [1] Liu, H. Y., & Pisano, F. (2019). `Prediction of oedometer terminal densities through a memory-enhanced cyclic model for sand <https://www.icevirtuallibrary.com/doi/pdf/10.1680/jgele.18.00187>`_. Géotechnique Letters, 9(2), 81-88.
+* Liu, H. Y., & Pisano, F. (2019). `Prediction of oedometer terminal densities through a memory-enhanced cyclic model for sand <https://www.icevirtuallibrary.com/doi/pdf/10.1680/jgele.18.00187>`__. Géotechnique Letters, 9(2), 81-88.
  
-.. [2] Liu, H. Y., Kementzetzidis, E., Abell, J. A., & Pisanò, F. (2021). `From cyclic sand ratcheting to tilt accumulation of offshore monopiles: 3D FE modelling using SANISAND-MS <https://www.icevirtuallibrary.com/doi/pdf/10.1680/jgeot.20.P.029>`_. Géotechnique, 1-16.
+* Liu, H. Y., Kementzetzidis, E., Abell, J. A., & Pisanò, F. (2021). `From cyclic sand ratcheting to tilt accumulation of offshore monopiles: 3D FE modelling using SANISAND-MS <https://www.icevirtuallibrary.com/doi/pdf/10.1680/jgeot.20.P.029>`__. Géotechnique, 1-16.
 
-.. [3] Liu, H.Y., & Kaynia, A. M. (2021). `Characteristics of cyclic undrained model SANISAND-MSu and their effects on response of monopiles for offshore wind structures <https://www.icevirtuallibrary.com/doi/pdf/10.1680/jgeot.21.00068>`_. Géotechnique, 1-39.
+* Liu, H.Y., & Kaynia, A. M. (2021). `Characteristics of cyclic undrained model SANISAND-MSu and their effects on response of monopiles for offshore wind structures <https://www.icevirtuallibrary.com/doi/pdf/10.1680/jgeot.21.00068>`__. Géotechnique, 1-39.

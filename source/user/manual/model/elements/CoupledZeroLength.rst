@@ -5,7 +5,17 @@ CoupledZeroLength Element
 
 This command is used to construct a CoupledZeroLength element object. The element is defined by two nodes at the same location and couples two degrees of freedom (dirn1 and dirn2) through a single UniaxialMaterial. Unlike a ZeroLength element, which provides a rectangular force interaction surface in a 2D plane, this element provides a circular force interaction surface in the plane of the two directions.
 
-.. function:: element coupledZeroLength $eleTag $iNode $jNode $dirn1 $dirn2 $matTag <-doRayleigh $rFlag>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element CoupledZeroLength $eleTag $iNode $jNode $dirn1 $dirn2 $matTag <-doRayleigh $rFlag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('CoupledZeroLength', eleTag, iNode, jNode, dirn1, dirn2, matTag, <'-doRayleigh', rFlag>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -41,7 +51,7 @@ When :math:`\epsilon = 0`, the forces are computed using :math:`\Sigma` and the 
 
 .. seealso::
 
-   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/CoupledZeroLength_Element>`_
+   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/CoupledZeroLength_Element>`__
 
 .. admonition:: Example
 
@@ -51,7 +61,7 @@ When :math:`\epsilon = 0`, the forces are computed using :math:`\Sigma` and the 
 
    .. code-block:: tcl
 
-      element coupledZeroLength 1 2 4 5 6 7
+      element CoupledZeroLength 1 2 4 5 6 7
 
    2. **Python Code**
 

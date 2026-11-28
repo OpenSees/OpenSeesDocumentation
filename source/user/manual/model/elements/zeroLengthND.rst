@@ -5,7 +5,17 @@ ZeroLengthND Element
 This command is used to construct a zeroLengthND element object, which is defined by two nodes at the same location. The nodes are connected by a single NDMaterial object to represent the force-deformation relationship for the element.
 
 
-.. function:: element zeroLengthND $eleTag $iNode $jNode $matTag <$uniTag> <-orient $x1 $x2 $x3 $yp1 $yp2 $yp3>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element zeroLengthND $eleTag $iNode $jNode $matTag <$uniTag> <-orient $x1 $x2 $x3 $yp1 $yp2 $yp3>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('zeroLengthND', eleTag, iNode, jNode, matTag, <uniTag>, <'-orient', x1, x2, x3, yp1, yp2, yp3>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -27,7 +37,8 @@ This command is used to construct a zeroLengthND element object, which is define
    If the NDMaterial object is of order three, the response is along each of the element local exes.
 
    If the optional orientation vectors are not specified, the local element axes coincide with the global axes. Otherwise the local z-axis is defined by the cross product between the vectors x and yp vectors specified on the command line.
-The valid queries to a zero-length element when creating an ElementRecorder object are 'force', 'deformation', and 'material matArg1 matArg2 ...'
+
+   The valid queries to a zero-length element when creating an ElementRecorder object are 'force', 'deformation', and 'material matArg1 matArg2 ...'
 
 .. admonition:: Example 
 

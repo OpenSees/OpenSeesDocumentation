@@ -7,7 +7,18 @@ Code Developed by: |peter| and |pedro| at U.Washington.
 
 This command is used to construct an multi dimensional material object that has a Drucker-Prager yield criterion.
 
-.. function:: nDMaterial DruckerPrager $matTag $k $G $sigmaY $rho $rhoBar $Kinf $Ko $delta1 $delta2 $H $theta $density <$atmPressure>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: nDMaterial DruckerPrager $matTag $k $G $sigmaY $rho $rhoBar $Kinf $Ko $delta1 $delta2 $H $theta <$density> <$atmPressure>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('DruckerPrager', matTag, k, G, sigmaY, rho, rhoBar, Kinf, Ko, delta1, delta2, H, theta, <density>, <atmPressure>)
+
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -25,8 +36,8 @@ This command is used to construct an multi dimensional material object that has 
    $delta2, |float|, tension softening parameter: $delta2 ≥ 0
    $H, |float|, linear strain hardening parameter: $H ≥ 0
    $theta, |float|, controls relative proportions of isotropic and kinematic hardening: 0 ≤ $theta ≤ 1
-   $density, |float|, mass density of the material
-   <$atmPressure>, |float|, optional atmospheric pressure for update of elastic bulk and shear moduli (default = 101 kPa)
+   $density, |float|, "mass density of the material (optional: default = 0.0)"
+   $atmPressure, |float|, optional atmospheric pressure for update of elastic bulk and shear moduli (default = 101 kPa)
 
 .. note::
 
@@ -95,9 +106,9 @@ Further, general, information on theory for the Drucker-Prager yield criterion c
    The valid queries to the Drucker-Prager material when creating an ElementRecorder are 'strain' and 'stress' (as with all nDmaterial) as well as 'state'. The query 'state' records a vector of state variables during a particular analysis. The columns of this vector are as follows. (Note: If the option '-time' is included in the creation of the recorder, the first column will be the time variable for each recorded point and the columns below are shifted accordingly.)
 
    Column 1 - First invariant of the stress tensor, :math:`I_1 = \mathrm{tr}(\mathbf{\sigma})`.
-   Column 2 - The following tensor norm, :math:`\left\| \mathbf{s} + \mathbf{q}^{kin} \right\| `, where .. math::\mathbf{s}` is the deviatoric stress tensor and :math:`\mathbf{q}^{kin}` is the back-stress tensor.
-   Column 3 - First invariant of the plastic strain tensor, :math:`\mathrm{tr}(\mathbf{\varepsilon}^p) `.
-   Column 4 - Norm of the deviatoric plastic strain tensor, :math:`\left\| \mathbf{e}^p \right\| `.
+   Column 2 - The following tensor norm, :math:`\lVert \mathbf{s} + \mathbf{q}^{kin} \rVert`, where :math:`\mathbf{s}` is the deviatoric stress tensor and :math:`\mathbf{q}^{kin}` is the back-stress tensor.
+   Column 3 - First invariant of the plastic strain tensor, :math:`\mathrm{tr}(\mathbf{\varepsilon}^p)`.
+   Column 4 - Norm of the deviatoric plastic strain tensor, :math:`\lVert \mathbf{e}^p \rVert`.
 
    The Drucker-Prager strength parameters :math:`\rho ` and :math:`\sigma_Y ` can be related to the Mohr-Coulomb friction angle, :math:`\phi `, and cohesive intercept, :math:`c`, by evaluating the yield surfaces in a deviatoric plane as described by Chen and Saleeb (1994). By relating the two yield surfaces in triaxial compression, the following expressions are determined
 
@@ -109,9 +120,9 @@ Further, general, information on theory for the Drucker-Prager yield criterion c
    
 	\sigma_Y = \frac{6 c \cos \phi}{\sqrt{2} (3 - \sin \phi)}
 
-.. [Drucker-Prager1952] Drucker, D. C. and Prager, W., "Soil mechanics and plastic analysis for limit design." Quarterly of Applied Mathematics, vol. 10, no. 2, pp. 157–165, 1952.
+* Drucker, D. C. and Prager, W., "Soil mechanics and plastic analysis for limit design." Quarterly of Applied Mathematics, vol. 10, no. 2, pp. 157–165, 1952.
 
-.. [Chen-Saleeb1994] Chen, W. F. and Saleeb, A. F., Constitutive Equations for Engineering Materials Volume I: Elasticity and Modeling. Elsevier Science B.V., Amsterdam, 1994.
+* Chen, W. F. and Saleeb, A. F., Constitutive Equations for Engineering Materials Volume I: Elasticity and Modeling. Elsevier Science B.V., Amsterdam, 1994.
 
 .. admonition:: Example
 
@@ -125,5 +136,5 @@ Further, general, information on theory for the Drucker-Prager yield criterion c
 	Drucker Prager Example
 
    .. literalinclude:: DruckerPragerExample.tcl
-      :language: tcl
+      :language: none
 

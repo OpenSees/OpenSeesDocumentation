@@ -1,64 +1,85 @@
 .. _multisupportExcitation:
 
-Multisupport Excitation
-^^^^^^^^^^^^^^^^^^^^^^^
+MultipleSupport Pattern
+***********************
 
-The Multi-Support pattern allows similar or different prescribed ground motions to be input at various supports in the structure. In OpenSees, the prescribed motion is applied using single-point constraints, the single-point constraints taking their constraint value from user created ground motions.
+This command is used to construct a MultipleSupport load pattern, which allows the same or different ground motions to be imposed at different supports of the model. The motion is imposed using single-point constraints, which take their values from ground motions created by the user. It is used, for example, for long bridges, where the ground motion differs between supports.
 
-The command to generate a multi-support excitation contains in squirrelly brackets the commands to generate all the ground motions and the single-point constraints in the pattern. The command is as follows:
+.. tabs::
 
+   .. tab:: Tcl
 
-.. function: pattern MultipleSupport $patternTag {ground motion & imposed motion commands}
+      .. function:: pattern MultipleSupport $patternTag {groundMotion and imposedMotion commands}
 
-.. csv-table:: 
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.pattern('MultipleSupport', patternTag)
+         # groundMotion and imposedMotion commands that follow are added to this pattern
+
+.. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
    $patternTag, |integer|, unique tag among load patterns
-   groundMotion & imposed motion commands` , **commands**, command to generate a ground motion & constrain nodes
 
-
-As will be demonstrated in the example, the actual support conditions that are applied depend on a series of additional commands :ref:`groundMotion` and :ref:`imposedMotion`. The :ref:`groundMotion` create ground motion objects, which are applied to a particular node with the :ref:`imposedMotion` command.
+The pattern contains two kinds of objects, created by commands given inside it:
 
 .. toctree::
    :maxdepth: 1
 
    groundmotion/groundMotion
    groundmotion/imposedMotion
-   
+
+* :ref:`groundMotion` creates a GroundMotion object, defined by acceleration, velocity and/or displacement time series.
+* :ref:`imposedMotion` creates an ImposedMotionSP constraint, which imposes the displacement of a ground motion on one degree-of-freedom at a node.
+
 .. warning::
 
-   The results for the responses at the nodes are the **ABSOLUTE** values, and not relative values as in the case of a UniformExcitation.
+   The responses obtained at the nodes for this type of excitation are **ABSOLUTE** values, not values relative to the ground as for a :ref:`uniformExcitation` pattern. This is because the motion is applied by imposing the total displacement at the supports.
 
-   When using MultiSupport pattern, the ground motions are applied by specifying for each constrained node a ground motion. This is done using the :ref:`imposedMotion` command. The ground motions at each of the supports is specified using a :ref:`groundMotion`. When enforcing the constraint at the node, the imposedMotion constraint will obtain the **displacement** from the ground motion. If the groundMotion was built by user specifying the acceleration, the **trapezoidal** rule is used for integration to obtain the **displacements**.
+.. note::
+
+   #. When the constraint is enforced, the imposed value is the **displacement** of the ground motion. If the ground motion is given only by an acceleration (or velocity) record, the displacement is obtained by numerical integration, which for an earthquake record can give a displacement history that drifts. For earthquake records it is therefore best to give the displacement record directly.
+   #. The degrees-of-freedom that have an **imposedMotion** must not also be fixed with :ref:`fix`.
+   #. In Tcl the type can also be given as **MultiSupport** or **MultipleSupportExcitation**. In Python only **MultipleSupport** is accepted.
+   #. The constraint handler chosen with the :ref:`constraints` command must support non-homogeneous single-point constraints, e.g. **Transformation**, **Penalty** or **Lagrange**.
 
 .. admonition:: Example:
 
-   The following example shows how to construct a **Multi-Support Excitation** pattern with a tag of **1* that will constrain the nodes **1**, **4**, and **7** to move in the **1** dof direction with the ground Motion supplied by the **groundMotion** with tag **101**, whose displacement is given by **timeSeries** with a tag of 3.
+   The following example creates a **MultipleSupport** pattern with tag **1** that imposes the displacement of ground motion **101** on nodes **1**, **4** and **7**, in the **1** direction. The displacement of the ground motion is given by the **Path** time series with tag **3**.
 
    1. **Tcl Code**
 
-   .. code:: tcl
+   .. code-block:: tcl
 
-      timeSeries Path 3 -filePath elCentroDisp.dat -dt 0.02
-      pattern MultipleSupport  1  {
-   	   groundMotion 101 Series -disp 3
-
-   	   imposedSupportMotion 1 1 101
-   	   imposedSupportMotion 4 1 101
-   	   imposedSupportMotion 7 1 101
+      timeSeries Path 3 -dt 0.02 -filePath elCentroDisp.dat
+      pattern MultipleSupport 1 {
+          groundMotion 101 Plain -disp 3
+          imposedMotion 1 1 101
+          imposedMotion 4 1 101
+          imposedMotion 7 1 101
       }
 
    2. **Python Code**
 
-   .. code:: python
+   .. code-block:: python
 
-      timeSeries('Path', 3, '-dt', 0.02, '-filePath', 'elCentroDisp.dat')
-      pattern('MultiSupport', 1)	 
-      groundMotion(101, 'Series', '-disp', 3)
-      imposedSupportMotion(1,1,101)
-      imposedSupportMotion(4,1,101)
-      imposedSupportMotion(7,1,101)
+      ops.timeSeries('Path', 3, '-dt', 0.02, '-filePath', 'elCentroDisp.dat')
+      ops.pattern('MultipleSupport', 1)
+      ops.groundMotion(101, 'Plain', '-disp', 3)
+      ops.imposedMotion(1, 1, 101)
+      ops.imposedMotion(4, 1, 101)
+      ops.imposedMotion(7, 1, 101)
 
+The figure shows the classes involved. A MultipleSupport pattern contains the GroundMotion objects and the ImposedMotionSP constraints created by the :ref:`groundMotion` and :ref:`imposedMotion` commands. Each ImposedMotionSP is a type of SP_Constraint that uses one GroundMotion, and each GroundMotion uses up to three :ref:`timeSeries` objects and an integrator to obtain the displacement.
+
+.. figure:: figures/MultipleSupportClasses.svg
+   :align: center
+   :width: 90%
+   :figclass: align-center
+
+   Class diagram of a MultipleSupport load pattern
 
 Code Developed by: |fmk|

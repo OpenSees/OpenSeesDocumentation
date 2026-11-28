@@ -18,7 +18,17 @@ This command is used to construct zeroLengthContactASDimplex element object. The
 
 	Nodes and contact direction
 
-.. function:: element ZeroLengthContactASDimplex $eleTag $n1 $n2 $Kn $Kt $mu <-orient $nx $ny $nz> <-intType $type>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element zeroLengthContactASDimplex $eleTag $n1 $n2 $Kn $Kt $mu <-orient $nx $ny $nz> <-intType $type>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('zeroLengthContactASDimplex', eleTag, n1, n2, Kn, Kt, mu, <'-orient', nx, ny, nz>, <'-intType', type>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -103,4 +113,4 @@ This command is used to construct zeroLengthContactASDimplex element object. The
 
 Code Developed by: **Onur Deniz Akan** at IUSS, Italy & **Massimo Petracca** at ASDEA Software, Italy.
 
-.. [OliverEtAl] | Oliver, Javier, Alfredo Edmundo Huespe, and J. C. Cante. "An implicit/explicit integration scheme to increase computability of non-linear material and contact/friction problems." Computer Methods in Applied Mechanics and Engineering 197.21-24 (2008): 1865-1889. (`Link to article <https://upcommons.upc.edu/bitstream/handle/2117/185752/2019_J_ENG_MECH_Titscher_IMPL-EX.pdf?sequence=1>`_)
+.. [OliverEtAl] | Oliver, Javier, Alfredo Edmundo Huespe, and J. C. Cante. "An implicit/explicit integration scheme to increase computability of non-linear material and contact/friction problems." Computer Methods in Applied Mechanics and Engineering 197.21-24 (2008): 1865-1889. (`Link to article <https://upcommons.upc.edu/bitstream/handle/2117/185752/2019_J_ENG_MECH_Titscher_IMPL-EX.pdf?sequence=1>`__)

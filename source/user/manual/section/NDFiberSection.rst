@@ -1,48 +1,66 @@
 .. _NDFiberSection:
 
-NDFiberSection
-^^^^^^^^^^^^^^
+NDFiber Section
+***************
 
-This command constructs a fiber section in which each fiber uses an nD material in a **beam-fiber** stress state. Unlike a standard ``Fiber`` section (Bernoulli theory with uniaxial materials), an ``NDFiber`` section captures **axial-shear** interaction in 2D and **axial-shear-torsion** interaction in 3D. Section geometry is defined with ``patch``, ``layer``, and ``fiber`` subcommands inside a braced block, the same way as for a ``Fiber`` section.
+.. tabs::
 
-.. function:: section NDFiber $secTag { $subcommands }
+   .. tab:: Tcl
+
+      .. function:: section NDFiber $secTag <-alpha $alpha> <-noCentroid> { fiber ... patch ... layer ... }
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.section('NDFiber', secTag, <'-alpha', alpha>, <'-noCentroid'>)
+         ops.fiber(...)
+         ops.patch(...)
+         ops.layer(...)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
    $secTag, |integer|, unique section tag
-   $subcommands, |list|, braced block of ``patch`` ``layer`` and ``fiber`` commands referencing nD materials
+   -alpha $alpha, |float|, "shear shape factor (optional: default = 1.0; also -shape). In Tcl, from versions after 3.8.0"
+   -noCentroid, |string|, "do not compute the centroid: the fibers are located with respect to the origin of the y-z coordinates (optional)"
+   $fiberCommands, |list|, "fiber, patch and layer commands, with nD materials (Tcl: in braces after the section command)"
+
+
+.. rubric:: Discussion
+
+This command is used to construct a fiber section in which each fiber uses an nD material, in a beam-fiber stress state. Unlike the :ref:`Fiber <FiberSection>` section, with uniaxial materials and Euler-Bernoulli theory, the NDFiber section captures **axial-shear** interaction in 2D, and **axial-shear-torsion** interaction in 3D. The fibers are defined with the :ref:`fiber <fiberCommand>`, :ref:`patch <patchCommand>` and :ref:`layer <layerCommand>` commands, as for a Fiber section.
 
 .. note::
 
-   1. **Direct beam-fiber materials.** ``J2BeamFiber`` and ``ElasticIsotropicBeamFiber`` are nD materials formulated directly for the beam-fiber stress condition and are the usual choice for steel or other J2 beam fibers.
+   #. **Beam-fiber materials:** **J2BeamFiber** and **ElasticIsotropicBeamFiber** are nD materials formulated directly for the beam-fiber stress state, and are the usual choice for steel or other J2 fibers.
+   #. **General nD materials:** a three-dimensional nD material can also be used. OpenSees then uses its **BeamFiber2d** (2D) or **BeamFiber** (3D) form, obtained by wrapping it with **BeamFiberMaterial2d** or **BeamFiberMaterial**, which condenses it to the beam-fiber stress state. This can be expensive for complicated constitutive models.
+   #. Use **section NDFiberWarping** instead when warping is required in 2D models.
+   #. In 3D, the torsional response comes from the shear stresses of the nD materials, and no **-GJ** or **-torsion** is needed. In Tcl versions up to 3.8.0, a 3D NDFiber section fails without one of them; give e.g. ``-GJ 1.0``, which is not used.
+   #. Further discussion and verification examples are in `Fibers of Higher Dimensions <https://openseesdigital.com/2020/11/18/fibers-of-higher-dimensions/>`_ on OpenSees Digital.
 
-   2. **Wrapping general nD materials.** A three-dimensional nD material can also be placed in an ``NDFiber`` section. OpenSees obtains a ``BeamFiber2d`` (2D) or ``BeamFiber`` (3D) copy by wrapping the material with ``BeamFiberMaterial2d`` or ``BeamFiberMaterial``, which performs static condensation to the beam-fiber stress state. This approach can be expensive for complicated constitutive models.
+.. admonition:: Example:
 
-   3. Use ``section NDFiberWarping`` instead of ``section NDFiber`` when warping behavior is required in 2D models.
+   The following example defines a 3D NDFiber section for a hollow steel tube, with a J2BeamFiber material and a circular patch.
 
-   4. Further discussion and verification examples are available in `Fibers of Higher Dimensions <https://openseesdigital.com/2020/11/18/fibers-of-higher-dimensions/>`_ on OpenSees Digital.
+   .. tabs::
 
-.. admonition:: Example
+      .. tab:: Tcl
 
-   The following example defines a 3D ``NDFiber`` section for a hollow steel tube using ``J2BeamFiber`` and a circular ``patch``.
+         .. code-block:: tcl
 
-   1. **Tcl Code**
+            nDMaterial J2BeamFiber 1 29000.0 0.3 60.0 0.0 145.73
+            section NDFiber 1 {
+                patch circ 1 8 4 0.0 0.0 2.25 2.50 0.0 360.0
+            }
 
-   .. code-block:: tcl
+      .. tab:: Python
 
-      nDMaterial J2BeamFiber 1 29000.0 0.3 60.0 0.0 145.73
-      section NDFiber 1 {
-          patch circ 1 8 4 0.0 0.0 2.25 2.50 0.0 360.0
-      }
+         .. code-block:: python
 
-   2. **Python Code**
-
-   .. code-block:: python
-
-      nDMaterial('J2BeamFiber', 1, 29000.0, 0.3, 60.0, 0.0, 145.73)
-      section('NDFiber', 1)
-      patch('circ', 1, 8, 4, 0.0, 0.0, 2.25, 2.50, 0.0, 360.0)
+            ops.nDMaterial('J2BeamFiber', 1, 29000.0, 0.3, 60.0, 0.0, 145.73)
+            ops.section('NDFiber', 1)
+            ops.patch('circ', 1, 8, 4, 0.0, 0.0, 2.25, 2.50, 0.0, 360.0)
 
 Code Developed by: |mhs|

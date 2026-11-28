@@ -5,7 +5,17 @@ SSPbrickUP Element
 
 This command constructs a stabilized single-point brick element with u-p formulation for analysis of fluid-saturated porous media. Use with ``-ndm 3 -ndf 4``.
 
-.. function:: element SSPbrickUP $eleTag $N1 $N2 $N3 $N4 $N5 $N6 $N7 $N8 $matTag $fBulk $fDen $k1 $k2 $k3 $e $alpha <$b1 $b2 $b3> <-lumped>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element SSPbrickUP $eleTag $N1 $N2 $N3 $N4 $N5 $N6 $N7 $N8 $matTag $fBulk $fDen $k1 $k2 $k3 $e $alpha <$b1 $b2 $b3> <-lumped>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('SSPbrickUP', eleTag, N1, N2, N3, N4, N5, N6, N7, N8, matTag, fBulk, fDen, k1, k2, k3, e, alpha, <b1, b2, b3>, <'-lumped'>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

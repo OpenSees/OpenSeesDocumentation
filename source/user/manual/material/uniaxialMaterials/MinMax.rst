@@ -5,7 +5,17 @@ MinMax Material Wrapper
 
 This command is used to construct a MinMax uniaxial material wrapper. The wrapper forwards strain to the wrapped material and returns its stress and tangent until the material strain goes above a maximum or below a minimum. Once that condition is met in ``commitState()``, the wrapper stops updating the wrapped material (the material is treated as failed).
 
-.. function:: uniaxialMaterial MinMax $matTag $otherTag <-min $minStrain> <-max $maxStrain>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial MinMax $matTag $otherTag <-min $minStrain> <-max $maxStrain>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('MinMax', matTag, otherTag, <'-min', minStrain>, <'-max', maxStrain>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

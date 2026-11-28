@@ -5,7 +5,17 @@ ElastomericX Element
 
 This command constructs a three-dimensional elastomeric bearing element that formulates all six directional material models internally from geometric and rubber properties. It extends the :ref:`ElastomericBearingBoucWen` formulation without requiring user-supplied uniaxial materials. Use with ``-ndm 3 -ndf 6``.
 
-.. function:: element ElastomericX $eleTag $Nd1 $Nd2 $Fy $alpha $Gr $Kbulk $D1 $D2 $ts $tr $n <$x1 $x2 $x3 $y1 $y2 $y3> <$kc> <$PhiM> <$ac> <$sDratio> <$m> <$cd> <$tc> <$tag1> <$tag2> <$tag3> <$tag4>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element ElastomericX $eleTag $Nd1 $Nd2 $Fy $alpha $Gr $Kbulk $D1 $D2 $ts $tr $n <$x1 $x2 $x3 $y1 $y2 $y3> <$kc> <$PhiM> <$ac> <$sDratio> <$m> <$cd> <$tc> <$tag1> <$tag2> <$tag3> <$tag4>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('ElastomericX', eleTag, Nd1, Nd2, Fy, alpha, Gr, Kbulk, D1, D2, ts, tr, n, <x1, x2, x3, y1, y2, y3>, <kc>, <PhiM>, <ac>, <sDratio>, <m>, <cd>, <tc>, <tag1>, <tag2>, <tag3>, <tag4>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

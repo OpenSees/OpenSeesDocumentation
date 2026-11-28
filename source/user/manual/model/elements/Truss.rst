@@ -5,13 +5,23 @@ Truss Element
 
 This command is used to construct a truss element object. There are two ways to construct a truss element: by specifying an area and a UniaxialMaterial, or by specifying a Section.
 
-.. function:: element truss $eleTag $iNode $jNode $A $matTag <-rho $rho> <-cMass> <-doRayleigh $rFlag>
+.. tabs::
 
-   Construct a truss element with cross-sectional area and a UniaxialMaterial.
+   .. tab:: Tcl
 
-.. function:: element trussSection $eleTag $iNode $jNode $secTag <-rho $rho> <-cMass> <-doRayleigh $rFlag>
+      .. function:: element truss $eleTag $iNode $jNode $A $matTag <-rho $rho> <-cMass> <-doRayleigh $rFlag>
 
-   Construct a truss element with a Section identifier.
+      .. function:: element trussSection $eleTag $iNode $jNode $secTag <-rho $rho> <-cMass> <-doRayleigh $rFlag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('truss', eleTag, iNode, jNode, A, matTag, <'-rho', rho>, <'-cMass'>, <'-doRayleigh', rFlag>)
+
+      .. code-block:: python
+
+         ops.element('trussSection', eleTag, iNode, jNode, secTag, <'-rho', rho>, <'-cMass'>, <'-doRayleigh', rFlag>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -22,7 +32,7 @@ This command is used to construct a truss element object. There are two ways to 
    $A,        |float|,    cross-sectional area of element
    $matTag,   |integer|,  tag associated with previously-defined UniaxialMaterial
    $secTag,   |integer|,  tag associated with previously-defined Section
-   $rho,      |float|,    mass per unit length (optional, default = 0.0)
+   $rho,      |float|, "mass per unit length (optional, default = 0.0)"
    -cMass,    |string|,   use consistent mass matrix (optional; default is lumped)
    $rFlag,    |integer|,  "| Rayleigh damping flag (optional, default = 0)
    | 0 = NO RAYLEIGH DAMPING (default)
@@ -37,7 +47,7 @@ This command is used to construct a truss element object. There are two ways to 
 
 .. seealso::
 
-   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/Truss_Element>`_
+   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/Truss_Element>`__
 
 .. admonition:: Example
 

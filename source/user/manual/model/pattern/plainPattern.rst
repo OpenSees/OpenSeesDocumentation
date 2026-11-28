@@ -5,7 +5,18 @@ Plain Pattern
 
 This command allows the user to construct a LoadPattern object. Each plain load pattern is associated with a TimeSeries object and can contain multiple NodalLoads, ElementalLoads and SP_Constraint objects.
 
-.. function:: pattern Plain $patternTag $tsTag <-fact $cFactor> {load commands}
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: pattern Plain $patternTag $tsTag <-fact $cFactor> {load commands}
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.pattern('Plain', patternTag, tsTag, '-fact', cFactor)
+         # load commands that follow are added to this pattern
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -56,5 +67,14 @@ This command allows the user to construct a LoadPattern object. Each plain load 
       load(3, 0.0, -50.0)
       load(4, 50.0, -100.0)
 
+
+The figure shows the classes involved. A Plain pattern contains the nodal loads, element loads and single-point constraints created by the :ref:`load`, :ref:`eleLoad` and :ref:`sp <Spload>` commands, and uses a :ref:`timeSeries` to obtain the load factor. (In the code, a Plain pattern is an object of the LoadPattern class itself; it is called PlainPattern here to distinguish it from the other pattern types.)
+
+.. figure:: figures/PlainPatternClasses.svg
+   :align: center
+   :width: 90%
+   :figclass: align-center
+
+   Class diagram of a Plain load pattern
 
 Code Developed by: |fmk|

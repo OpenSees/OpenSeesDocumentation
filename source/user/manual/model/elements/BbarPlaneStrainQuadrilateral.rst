@@ -5,7 +5,17 @@ Bbar Plane Strain Quadrilateral Element
 
 This command constructs a four-node quadrilateral element using a bilinear isoparametric formulation with a mixed constant pressure/volume (B-bar) assumption. The command names in OpenSees are ``bbarQuad`` or ``mixedQuad``. The element is for plane strain problems only. Use with ``-ndm 2 -ndf 2``.
 
-.. function:: element bbarQuad $eleTag $iNode $jNode $kNode $lNode $thick $matTag
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element bbarQuad $eleTag $iNode $jNode $kNode $lNode $thick $matTag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('bbarQuad', eleTag, iNode, jNode, kNode, lNode, thick, matTag)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

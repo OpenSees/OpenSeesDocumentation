@@ -1,35 +1,49 @@
-Alternative Min Degree Numberer
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. _numbererAMD:
 
-This command is used to construct an AMD degree-of-freedom numbering object to provide the mapping between the degrees-of-freedom at the nodes and the equation numbers. An AMD numberer uses the approximate minimum degree scheme to order the matrix equations. The command to construct an AMD numberer is a follows:
+Approximate Minimum Degree Numberer
+***********************************
 
-.. function:: numberer AMD
+.. tabs::
 
-.. admonition:: Example 
+   .. tab:: Tcl
 
-   The following example shows how to construct an alternative min-degree numberer.
+      .. function:: numberer AMD
 
-   1. **Tcl Code**
+   .. tab:: Python
 
-   .. code-block:: tcl
+      .. code-block:: python
 
-      numberer AMD
-
-
-   2. **Python Code**
-
-   .. code-block:: python
-
-      numberer('AMD')
+         ops.numberer('AMD')
 
 
-Code developed by: |fmk|
+.. rubric:: Discussion
 
+This command is used to construct an Approximate Minimum Degree (AMD) degree-of-freedom numberer [1]_ [2]_ [3]_. It reorders the nodes, using the graph of the nodes connected by elements, with the approximate minimum degree algorithm, which aims to reduce the fill-in when the matrix is factored, and numbers the degrees-of-freedom of each node one after the other in that order.
 
-.. [REFERENCES]      
+.. note::
 
-   Algorithm 837: AMD, An approximate minimum degree ordering algorithm, P. Amestoy, T. A. Davis, and I. S. Duff, ACM Transactions on Mathematical Software, vol 30, no. 3, Sept. 2004, pp. 381-388.
+   #. Minimum degree orderings reduce fill-in rather than bandwidth, so for the banded and profile systems, e.g. **BandGeneral** and **ProfileSPD**, :ref:`numbererRCM` is usually the better choice.
 
-   An approximate minimum degree ordering algorithm, P. Amestoy, T. A. Davis, and I. S. Duff, SIAM Journal on Matrix Analysis and Applications, vol 17, no. 4, pp. 886-905, Dec. 1996.
-      
-   Direct Methods for Sparse Linear Systems, T. A. Davis, SIAM, Philadelphia, Sept. 2006. Part of the SIAM Book Series on the Fundamentals of Algorithms.
+.. admonition:: Example:
+
+   The following example creates an approximate minimum degree numberer.
+
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            numberer AMD
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.numberer('AMD')
+
+Code Developed by: |fmk|
+
+.. [1] P. Amestoy, T. A. Davis and I. S. Duff, "Algorithm 837: AMD, an approximate minimum degree ordering algorithm", ACM Transactions on Mathematical Software, 30(3), 381-388, 2004.
+.. [2] P. Amestoy, T. A. Davis and I. S. Duff, "An approximate minimum degree ordering algorithm", SIAM Journal on Matrix Analysis and Applications, 17(4), 886-905, 1996.
+.. [3] T. A. Davis, Direct Methods for Sparse Linear Systems, SIAM, Philadelphia, 2006.

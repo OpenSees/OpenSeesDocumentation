@@ -1,13 +1,21 @@
-.. _quad::
+.. _quad:
 
 Quadrilateral Element
 ^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct a FourNodeQuad element object which uses a bilinear isoparametric formulation.
 
-.. admonition:: Command
+.. tabs::
 
-   element quad $eleTag $iNode $jNode $kNode $lNode $thick $type $matTag <$pressure $rho $b1 $b2>
+   .. tab:: Tcl
+
+      .. function:: element quad $eleTag $iNode $jNode $kNode $lNode $thick $type $matTag <$pressure $rho $b1 $b2>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('quad', eleTag, iNode, jNode, kNode, lNode, thick, type, matTag, <pressure, rho, b1, b2>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -39,19 +47,19 @@ This command is used to construct a FourNodeQuad element object which uses a bil
 
 .. admonition:: Example 
 
-   The following example constructs a quad element for use in a plane stress problem with tag **1** between nodes **1, 2, 3, 4** with an nDMaterial of tag **1**.
+   The following example constructs a quad element for use in a plane stress problem with tag **1** between nodes **1, 2, 3, 4** with thickness **1.0** and an nDMaterial of tag **1**.
 
    1. **Tcl Code**
 
    .. code-block:: tcl
 
-      element quad 1 1 2 3 4 "PlaneStress" 1 
+      element quad 1 1 2 3 4 1.0 "PlaneStress" 1
 
    2. **Python Code**
 
    .. code-block:: python
 
-      element('quad',1,1,2,3,4, 'PlaneStress', 1, b1, b2, b3)
+      ops.element('quad', 1, 1, 2, 3, 4, 1.0, 'PlaneStress', 1)
 
 
 

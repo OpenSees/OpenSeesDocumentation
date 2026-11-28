@@ -8,7 +8,7 @@ This command is used to construct a uniaxial multilinear hysteretic material obj
 - The positive and negative backbone of this material do not need to have the same number of segments. 
 - This material also has the option to degrade the envelope using the degEnv parameters -- these parameters must be used in combination with the damage parameters
 - This material also has additional DCR-type recorder output (this is still a work in progress).
-- Written by Silvia Mazzoni, 2022
+- Written by Silvia Mazzoni (Silvia's Brainery), 2022
 - Feb 2026 Update 1: I added a new input rotY to be used when the deformation represents platic-only deformation. The user-defined values of rotY is added to eps1 to compute the current ductility level (=current strain/(eps1+rotY)). You can define different values in positive and negative. This new argument affects the damage-parameter calcs as well as the unloading stiffness.
 - Feb 2026 Update 2: The second slope no longer needs to be positive, only the first stiffness does... in both directions.
 
@@ -17,7 +17,7 @@ Input Command:
 
   .. admonition:: OpenSeesPy
 
-    .. code-block:: python
+    .. code-block:: none
       
        uniaxialMaterial('HystereticSM',matTag,
           '-posEnv',s1p,e1p,s2p,e2p <,s3p,e3p> <,s4p,e4p><,s5p,e5p><,s6p,e6p><,s7p,e7p> 
@@ -35,7 +35,7 @@ Input Command:
 
   .. admonition:: Tcl interpreter
 
-    .. code-block:: tcl
+    .. code-block:: none
 
        uniaxialMaterial HystereticSM $matTag \
           -posEnv $s1p $e1p $s2p $e2p <$s3p $e3p> <$s4p $e4p> <$s5p $e5p> <$s6p $e6p> <$s7p $e7p> \
@@ -54,7 +54,7 @@ You can use the following input format as it is compatible with Hysteretic mater
 
   .. admonition:: OpenSeesPy
 
-    .. code-block:: python
+    .. code-block:: none
       
        uniaxialMaterial('HystereticSM',matTag,s1p,e1p,s2p,e2p <,s3p,e3p> <,s4p,e4p> <,s5p,e5p> <,s6p,e6p> <,s7p,e7p>,
           s1n,e1n,s2n,e2n <,s3n,e3n> <,s4n,e4n> <,s5n,e5n> <,s6n,e6n> <,s7n,e7n>,
@@ -68,7 +68,7 @@ You can use the following input format as it is compatible with Hysteretic mater
 
   .. admonition:: Tcl interpreter
 
-    .. code-block:: tcl
+    .. code-block:: none
 
        uniaxialMaterial HystereticSM $matTag $s1p $e1p $s2p $e2p <$s3p $e3p> <$s4p $e4p> <$s5p $e5p> <$s6p $e6p> <$s7p $e7p> \
           $s1n $e1n $s2n $e2n <$s3n $e3n> <$s4n $e4n> <$s5n $e5n> <$s6n $e6n> <$s7n $e7n> \
@@ -213,7 +213,7 @@ Recorder Options:
 -------------------------
 
 Backbone Curve for material:
------------------
+----------------------------
 
 .. admonition:: Backbone curve for **Symmetric** material behavior.
 
@@ -265,7 +265,7 @@ You have endless options with this material. Here are a few demos:
 
   - Tcl Interpreter
 
-    .. code-block:: tcl
+    .. code-block:: none
 
         uniaxialMaterial HystereticSM 99 \
           -posEnv 2772.0 0.01 3104.6 0.02 1663.2 0.04 1663.2 0.06 277.2 0.08 200.0 0.1 0 0.12 \
@@ -280,7 +280,7 @@ You have endless options with this material. Here are a few demos:
 -------------------------
 
 Input-Parameters Study:
------------------
+-----------------------
 
 .. admonition:: Pinching 
 
@@ -298,7 +298,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter
 
-      .. code-block:: tcl
+      .. code-block:: none
 
           uniaxialMaterial HystereticSM 99 \
               -posEnv 2772.0 0.01 3104.6 0.02 1663.2 0.04 1663.2 0.06 277.2 0.08 200.0 0.10 0 0.12 \
@@ -320,7 +320,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter
 
-      .. code-block:: tcl
+      .. code-block:: none
 
           uniaxialMaterial HystereticSM  99  \
               -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -341,7 +341,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
           uniaxialMaterial HystereticSM  99  \
               -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -352,19 +352,16 @@ Input-Parameters Study:
       :width: 35%
       :align: center
   
-  -------------------------
   
   .. figure:: figures/HystereticSM/HystereticSM_pinch_symmCycles.jpg
       :width: 35%
       :align: right
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_pinch_strainOneSidedPush.jpg
       :width: 35%
       :align: center
   
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_pinch_strainOneSidedPull.jpg
       :width: 35%
@@ -390,7 +387,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
           uniaxialMaterial HystereticSM  99  \
             -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -411,7 +408,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
           uniaxialMaterial HystereticSM  99  \
             -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -432,7 +429,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
           uniaxialMaterial HystereticSM  99  \
               -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -443,19 +440,16 @@ Input-Parameters Study:
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_damage1_symmCycles.jpg
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_damage1_strainOneSidedPush.jpg
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_damage1_strainOneSidedPull.jpg
       :width: 35%
@@ -480,7 +474,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
         uniaxialMaterial HystereticSM  99  \
             -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -501,7 +495,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
         uniaxialMaterial HystereticSM  99  \
             -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -522,7 +516,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
         uniaxialMaterial HystereticSM  99  \
             -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -533,19 +527,16 @@ Input-Parameters Study:
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_damage2_symmCycles.jpg
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_damage2_strainOneSidedPush.jpg
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_damage2_strainOneSidedPull.jpg
       :width: 35%
@@ -570,7 +561,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
           uniaxialMaterial HystereticSM  99  \
             -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -591,7 +582,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
           uniaxialMaterial HystereticSM  99  \
             -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -612,7 +603,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
           uniaxialMaterial HystereticSM  99  \
             -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -623,19 +614,16 @@ Input-Parameters Study:
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_beta_symmCycles.jpg
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_beta_strainOneSidedPush.jpg
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_beta_strainOneSidedPull.jpg
       :width: 35%
@@ -662,7 +650,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
         uniaxialMaterial HystereticSM  99  \
           -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -686,7 +674,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
           uniaxialMaterial HystereticSM  99  \
             -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -710,7 +698,7 @@ Input-Parameters Study:
 
     - Tcl Interpreter  
 
-      .. code-block:: tcl
+      .. code-block:: none
 
           uniaxialMaterial HystereticSM  99  \
             -posEnv  2772.0  0.01  3104.6  0.02  1663.2  0.04  1663.2  0.06  277.2  0.08  200.0  0.1  0  0.12  \
@@ -722,19 +710,16 @@ Input-Parameters Study:
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_degEnv_symmCycles.jpg
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_degEnv_strainOneSidedPush.jpg
       :width: 35%
       :align: center
 
-  -------------------------
 
   .. figure:: figures/HystereticSM/HystereticSM_degEnv_strainOneSidedPull.jpg
       :width: 35%
@@ -742,7 +727,7 @@ Input-Parameters Study:
 
 
 
-| HystereticSM Code Developed (2022) by: |Silvia Mazzoni| (Silvia's Brainery)
+| HystereticSM Code Developed (2022) by: |silvia|
 | Original Hysteretic-Material Code Developed by: |mhs| & Filip Filippou (UC Berkeley)
 
 

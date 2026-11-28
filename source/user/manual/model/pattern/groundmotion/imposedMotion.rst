@@ -1,42 +1,65 @@
 .. _imposedMotion:
 
-Imposed Motion Command
-^^^^^^^^^^^^^^^^^^^^^^
+imposedMotion Command
+*********************
 
-This command is used to construct an ImposedMotionSP constraint which is used to enforce the response of a dof at a node in the model. The response enforced at the node at any give time is obtained from the GroundMotion object associated with the constraint.
+This command is used to construct an ImposedMotionSP constraint and add it to the enclosing :ref:`MultipleSupport <multisupportExcitation>` pattern. The constraint imposes the motion of a ground motion on one degree-of-freedom at a node: at any time, the displacement of the degree-of-freedom is set to the displacement of the ground motion at that time.
 
-.. function:: imposedMotion $nodeTag $dirn $gMotionTag
+.. tabs::
 
-   $nodeTag, |integer|, tag of node on which constraint is to be placed
-   $dof, |integer|, dof of enforced response. Valid range is from 1 through ndf at node.
-   $gMotionTag, |integer|,   pre-defined GroundMotion object tag
+   .. tab:: Tcl
+
+      .. function:: imposedMotion $nodeTag $dof $gmTag <-other>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.imposedMotion(nodeTag, dof, gmTag, '-other')
+
+.. csv-table::
+   :header: "Argument", "Type", "Description"
+   :widths: 10, 10, 40
+
+   $nodeTag, |integer|, tag of the node at which the motion is imposed
+   $dof, |integer|, degree-of-freedom at which the motion is imposed (1 through **ndf** of the node)
+   $gmTag, |integer|, tag of a :ref:`groundMotion` already defined in the same pattern
+   -other, |string|, use the alternative ImposedMotionSP implementation instead of the default ImposedMotionSP1 (optional)
+
+.. note::
+
+   #. The command can also be given as **imposedSupportMotion**.
+   #. The ground motion must be defined, with :ref:`groundMotion`, before it is used.
+   #. The degree-of-freedom must not also be fixed with :ref:`fix`.
+   #. The responses at the nodes are **absolute** values. See the :ref:`MultipleSupport <multisupportExcitation>` pattern.
 
 .. admonition:: Example:
 
-   The following example shows how to construct a **Multi-Suppert Excitation** pattern with a tag of **1* that will constrain the nodes **1**, **4**, and **7** to move in the **1** dof direcection with the ground Motion supplied by the **groundMotion** with tag **101**, whose displacement is given by **timeSeries** with a tag of 3.
+   The following example creates a **MultipleSupport** pattern with tag **1** in which nodes **1**, **4** and **7** follow, in the **1** direction, the displacement of ground motion **101**. The displacement of the ground motion is given by the time series with tag **3**.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code:: tcl
+      .. tab:: Tcl
 
-      timeSeries Path 3 -filePath elCentroDisp.dat -dt 0.02
-      pattern MultipleSupport  1  {
-   	   groundMotion 101 Series -disp 3
+         .. code-block:: tcl
 
-   	   imposedSupportMotion 1 1 101
-   	   imposedSupportMotion 4 1 101
-   	   imposedSupportMotion 7 1 101
-      }
+            timeSeries Path 3 -dt 0.02 -filePath elCentroDisp.dat
+            pattern MultipleSupport 1 {
+                groundMotion 101 Plain -disp 3
+                imposedMotion 1 1 101
+                imposedMotion 4 1 101
+                imposedMotion 7 1 101
+            }
 
-   2. **Python Code**
+      .. tab:: Python
 
-   .. code:: python
+         .. code-block:: python
 
-      timeSeries('Path', 3, '-dt', 0.02, '-filePath', 'elCentroDisp.dat')
-      pattern('MultiSupport', 1)	 
-      groundMotion(101, 'Series', '-disp', 3)
-      imposedSupportMotion(1,1,101)
-      imposedSupportMotion(4,1,101)
-      imposedSupportMotion(7,1,101)
+            ops.timeSeries('Path', 3, '-dt', 0.02, '-filePath', 'elCentroDisp.dat')
+            ops.pattern('MultipleSupport', 1)
+            ops.groundMotion(101, 'Plain', '-disp', 3)
+            ops.imposedMotion(1, 1, 101)
+            ops.imposedMotion(4, 1, 101)
+            ops.imposedMotion(7, 1, 101)
 
 Code Developed by: |fmk|

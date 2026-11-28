@@ -5,7 +5,17 @@ ShellDKGQ Element
 
 This command constructs a four-node quadrilateral shell element based on generalized conforming element theory. The bending part uses the DKQ thin-plate formulation; the membrane part uses the GQ12 element with drilling DOF. Use with ``-ndm 3 -ndf 6``.
 
-.. function:: element ShellDKGQ $eleTag $iNode $jNode $kNode $lNode $secTag <-damp $dampTag>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element ShellDKGQ $eleTag $iNode $jNode $kNode $lNode $secTag <-damp $dampTag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('ShellDKGQ', eleTag, iNode, jNode, kNode, lNode, secTag, <'-damp', dampTag>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

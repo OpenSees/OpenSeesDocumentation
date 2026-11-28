@@ -3,35 +3,50 @@
 mass Command
 ************
 
-This command assigns lumped mass values to an existing node. The number of mass values must match the number of degrees of freedom at the node.
+This command is used to set the mass at a node that already exists. The mass is lumped: one value is given for each degree-of-freedom, and they form a diagonal mass matrix.
 
-.. function:: mass $nodeTag $m1 $m2 ...
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: mass $nodeTag (ndf $massValues)
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.mass(nodeTag, *massValues)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $nodeTag, |integer|, tag of the node whose mass is being set
-   $m1 $m2 ..., |listFloat|, nodal mass values for each DOF (diagonal lumped mass matrix)
+   $nodeTag, |integer|, tag of the node
+   $massValues, |listFloat|, "**ndf** mass values, one for each degree-of-freedom at the node, e.g. the translational masses followed by the rotational inertias"
 
 .. note::
 
-   Mass can also be assigned when a node is created using the :ref:`node` command with the ``-mass`` option.
+   #. The number of mass values must equal the number of degrees-of-freedom at the node. In Python, missing values are taken as 0.0.
+   #. The command **replaces** any mass already set at the node, by an earlier **mass** command or by the ``-mass`` option of the :ref:`node` command. It does not add to it.
+   #. Mass can also be given when the node is created, with the ``-mass`` option of the :ref:`node` command, and is also contributed by elements that have a mass density.
+   #. Mass is needed for transient and eigenvalue analyses, and for the inertia forces of a :ref:`uniformExcitation` pattern. A degree-of-freedom with no mass has no inertia.
 
-.. admonition:: Example
+.. admonition:: Example:
 
-   The following example assigns mass in the x and z directions at node 2 for a 6-DOF model.
+   The following example, for a 3d model with an **ndf** of **6**, sets a mass of **2.5** in the x and y directions at node **2**, and a rotational inertia of **100.0** about the z axis.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: tcl
+      .. tab:: Tcl
 
-      mass 2 2.5 0.0 2.5 0.0 0.0 0.0
+         .. code-block:: tcl
 
-   2. **Python Code**
+            mass 2 2.5 2.5 0.0 0.0 0.0 100.0
 
-   .. code-block:: python
+      .. tab:: Python
 
-      ops.mass(2, 2.5, 0.0, 2.5, 0.0, 0.0, 0.0)
+         .. code-block:: python
+
+            ops.mass(2, 2.5, 2.5, 0.0, 0.0, 0.0, 100.0)
 
 Code Developed by: |fmk|

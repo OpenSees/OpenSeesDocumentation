@@ -5,7 +5,17 @@ HDR Element
 
 This command constructs a three-dimensional high damping rubber (HDR) bearing element using the Grant et al. (2004) biaxial shear model. Axial and rotational behavior follow the same framework as :ref:`ElastomericX`. Use with ``-ndm 3 -ndf 6``.
 
-.. function:: element HDR $eleTag $Nd1 $Nd2 $Gr $Kbulk $D1 $D2 $ts $tr $n $a1 $a2 $a3 $b1 $b2 $b3 $c1 $c2 $c3 $c4 <$x1 $x2 $x3 $y1 $y2 $y3> <$kc> <$PhiM> <$ac> <$sDratio> <$m> <$tc>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element HDR $eleTag $Nd1 $Nd2 $Gr $Kbulk $D1 $D2 $ts $tr $n $a1 $a2 $a3 $b1 $b2 $b3 $c1 $c2 $c3 $c4 <$x1 $x2 $x3 $y1 $y2 $y3> <$kc> <$PhiM> <$ac> <$sDratio> <$m> <$tc>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('HDR', eleTag, Nd1, Nd2, Gr, Kbulk, D1, D2, ts, tr, n, a1, a2, a3, b1, b2, b3, c1, c2, c3, c4, <x1, x2, x3, y1, y2, y3>, <kc>, <PhiM>, <ac>, <sDratio>, <m>, <tc>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

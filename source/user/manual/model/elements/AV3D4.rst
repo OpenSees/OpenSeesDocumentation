@@ -5,7 +5,17 @@ AV3D4 Element
 
 This command constructs a four-node quadrilateral acoustic absorbing-transmitting boundary element for fluid domain edges in dam-reservoir analysis. The element requires an ``AcousticMedium`` ND material. Use with ``-ndm 3 -ndf 1`` on fluid boundary nodes.
 
-.. function:: element AV3D4 $eleTag $iNode $jNode $kNode $lNode $matTag
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element AV3D4 $eleTag $iNode $jNode $kNode $lNode $matTag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('AV3D4', eleTag, iNode, jNode, kNode, lNode, matTag)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

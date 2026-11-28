@@ -5,11 +5,20 @@ Manzari Dafalias Material
 
 Code Developed by: **Alborz Ghofrani**, |pedro|, U. Washington
 
-This command is used to construct a multi-dimensional [Manzari-Dafalias2004]_ material.
+This command is used to construct a multi-dimensional [#Manzari-Dafalias2004]_ material.
 
-.. admonition:: function
+.. tabs::
 
-   nDmaterial ManzariDafalias $matTag $G0 $nu $e_init $Mc $c $lambda_c $e0 $ksi $P_atm $m $h0 $ch $nb $A0 $nd $z_max $cz $Den
+   .. tab:: Tcl
+
+      .. function:: nDMaterial ManzariDafalias $matTag $G0 $nu $e_init $Mc $c $lambda_c $e0 $ksi $P_atm $m $h0 $ch $nb $A0 $nd $z_max $cz $Den
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('ManzariDafalias', matTag, G0, nu, e_init, Mc, c, lambda_c, e0, ksi, P_atm, m, h0, ch, nb, A0, nd, z_max, cz, Den)
+
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -176,7 +185,7 @@ The evolution of fabric and the back stress-ratio tensors are defined as
    This example, provides an undrained confined triaxial compression test using one 8-node SSPBrickUP element and ManzariDafalias material model.
 
    .. literalinclude:: ManzariDafaliasExample.tcl
-      :language: tcl
+      :language: none
 
 
-.. [Manzari-Dafalias2004] Dafalias YF, Manzari MT. "Simple plasticity sand model accounting for fabric change effects". Journal of Engineering Mechanics 2004
+.. [#Manzari-Dafalias2004] Dafalias YF, Manzari MT. "Simple plasticity sand model accounting for fabric change effects". Journal of Engineering Mechanics 2004

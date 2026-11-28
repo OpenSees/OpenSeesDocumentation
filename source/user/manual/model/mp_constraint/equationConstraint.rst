@@ -1,32 +1,64 @@
-Equation Constraint
-^^^^^^^^^^^^^^^^^^^
+.. _equationConstraint:
 
-An equation constraint relates a certain dof at a constrained node to certain dofs at retained nodes by the linear equation of::
+equationConstraint Command
+**************************
 
-    cCoef * cDOF(cNode)
- + rCoef1 * rDOF1(rNode1)
- + rCoef2 * rDOF2(rNode2)
- + ...
- + rCoefn * rDOFn(rNoden) = 0
+This command is used to construct an equation constraint, which relates one degree-of-freedom at a constrained node to one or more degrees-of-freedom at one or more retained nodes by the linear equation:
 
-.. function:: equationConstraint $cNodeTag $cDOF $cCoef $rNodeTag1 $rDOF1 $rCoef1 $rNodeTag2 $rDOF2 $rCoef2 ... $rNodeTagn $rDOFn $rCoefn
+.. math::
+
+   c_c \, U_c + c_{r1} \, U_{r1} + c_{r2} \, U_{r2} + \dots + c_{rn} \, U_{rn} = 0
+
+where :math:`U_c` is the response at degree-of-freedom **cDOF** of node **cNodeTag**, and :math:`U_{ri}` is the response at degree-of-freedom **rDOFi** of node **rNodeTagi**.
+
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: equationConstraint $cNodeTag $cDOF $cCoef $rNodeTag1 $rDOF1 $rCoef1 <$rNodeTag2 $rDOF2 $rCoef2 ...>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.equationConstraint(cNodeTag, cDOF, cCoef, rNodeTag1, rDOF1, rCoef1, *moreRetainedTerms)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $cNodeTag, |integer|, integer tag identifying the constrained node (cNode)
-   $cDOF, |integer|,  nodal degrees-of-freedom that is constrained at the cNode
-   $cCoef, |float|,  coefficient associated with cNode
-   $rNodeTag1, |integer|, integer tag identifying the 1st retained node (rNode1)
-   $rDOF1, |integer|,  nodal degrees-of-freedom that is retained at the rNode1
-   $rCoef1, |float|,  coefficient associated with rNode1
-   $rNodeTag2, |integer|, integer tag identifying the 2nd retained node (rNode2)
-   $rDOF2, |integer|,  nodal degrees-of-freedom that is retained at the rNode2
-   $rCoef2, |float|,  coefficient associated with rNode2
-   $rNodeTagn, |integer|, integer tag identifying the nth retained node (rNoden)
-   $rDOFn, |integer|,  nodal degrees-of-freedom that is retained at the rNoden
-   $rCoefn, |float|,  coefficient associated with rNoden
+   $cNodeTag, |integer|, tag of the constrained node
+   $cDOF, |integer|, degree-of-freedom that is constrained at the constrained node (1 through **ndf**)
+   $cCoef, |float|, coefficient :math:`c_c` of the constrained degree-of-freedom (non-zero)
+   $rNodeTagi, |integer|, tag of the i-th retained node
+   $rDOFi, |integer|, degree-of-freedom at the i-th retained node (1 through **ndf**)
+   $rCoefi, |float|, coefficient :math:`c_{ri}` of the i-th retained degree-of-freedom (non-zero)
+
+.. note::
+
+   #. At least one retained term (**rNodeTag**, **rDOF**, **rCoef**) must be given, and all coefficients must be non-zero.
+   #. Equation constraints are enforced by the **Penalty** and **Lagrange** handlers of the :ref:`constraints` command. The examples below use **Penalty**.
+   #. Setting :math:`c_c = 1` and :math:`c_{r1} = -1` gives the same constraint as :ref:`equalDOF` for a single degree-of-freedom.
+
+.. admonition:: Example:
+
+   The following example constrains the x-displacement of node **31** to be twice that of node **21** minus that of node **1**, i.e. :math:`U_{31} - 2 U_{21} + U_{1} = 0`.
+
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            equationConstraint 31 1 1.0 21 1 -2.0 1 1 1.0
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.equationConstraint(31, 1, 1.0, 21, 1, -2.0, 1, 1, 1.0)
+
+The following longer examples are written in Python.
 
 .. admonition:: Example 1, Representative Volume Element (RVE) analysis
 
@@ -201,4 +233,4 @@ An equation constraint relates a certain dof at a constrained node to certain do
       plt.xlabel('Time'); plt.ylabel('Shear')
       plt.legend(); plt.grid(); plt.show()
 
-Code developed by: Yuli Huang
+Code Developed by: Yuli Huang

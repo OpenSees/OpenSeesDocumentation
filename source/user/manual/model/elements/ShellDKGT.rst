@@ -5,7 +5,17 @@ ShellDKGT Element
 
 This command constructs a three-node triangular shell element based on generalized conforming element theory. The bending part uses the DKT thin-plate formulation; the membrane part uses the GT9 element with drilling DOF. Use with ``-ndm 3 -ndf 6``.
 
-.. function:: element ShellDKGT $eleTag $iNode $jNode $kNode $secTag <-damp $dampTag>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element ShellDKGT $eleTag $iNode $jNode $kNode $secTag <-damp $dampTag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('ShellDKGT', eleTag, iNode, jNode, kNode, secTag, <'-damp', dampTag>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

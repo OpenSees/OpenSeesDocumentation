@@ -1,16 +1,32 @@
+.. _systemBandGeneral:
+
 BandGeneral System
-------------------
+******************
 
-This command is used to construct a BandGeneral linear system of equation object. As the name implies, this class is used for matrix systems which have a banded profile. The matrix is stored as shown below in a 1dimensional array of size equal to the bandwidth times the number of unknowns. When a solution is required, the Lapack routines DGBSV and SGBTRS are used. The following command is used to construct such a system:
+.. tabs::
 
-.. function:: system BandGeneral
+   .. tab:: Tcl
 
-An n×n matrix A=(ai,j) is a band matrix if all matrix elements are zero outside a diagonally bordered band whose range is determined by constants k1 and k2:
+      .. function:: system BandGeneral
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.system('BandGeneral')
+
+
+.. rubric:: Discussion
+	    
+This command is used to construct a BandGeneral linear system of equations, for matrices that are banded but not necessarily symmetric. Only the terms within the band are stored, in a one-dimensional array of size equal to the bandwidth times the number of equations. The equations are solved using the LAPACK routines DGBSV and DGBTRS, with partial pivoting.
+
+An n×n matrix :math:`A = (a_{i,j})` is a band matrix if all matrix elements are zero outside a diagonally bordered band whose range is determined by constants k1 and k2:
 
 :math:`a_{i,j}=0 \quad\mbox{if}\quad j<i-k_1 \quad\mbox{ or }\quad j>i+k_2; \quad k_1, k_2 \ge 0.\ `
-The quantities k1 and k2 are the left and right half-bandwidth, respectively. The bandwidth of the matrix is :math:`k1 + k2 + 1` and only the entries in the band are stored; the rest being implicitly zero.
 
-For example, 6-by-6 a matrix with bandwidth 3:
+The quantities :math:`k_1` and :math:`k_2` are the left and right half-bandwidth, respectively. The bandwidth of the matrix is :math:`k_1 + k_2 + 1` and only the entries in the band are stored; the rest being implicitly zero.
+
+For example, a 6-by-6 matrix with a bandwidth of 3:
 
 .. math::
 
@@ -37,20 +53,27 @@ is stored as the 6-by-3 matrix
    B_{65} & B_{66} & 0
    \end{bmatrix}
 
-.. admonition:: Example 
+.. note::
 
-   The following example shows how to construct a ProfileSPD system
+   #. The storage, and the time to solve, depend on the bandwidth, which depends on the numbering of the equations. Use a numberer that reduces the bandwidth, e.g. **RCM** (see the :ref:`numberer` command).
+   #. As the matrix does not need to be symmetric or positive definite, this system can be used with any element, material and constraint handler.
 
-   1. **Tcl Code**
+.. admonition:: Example:
 
-   .. code-block:: tcl
+   The following example creates a **BandGeneral** system.
 
-      system BandGeneral
+   .. tabs::
 
-   2. **Python Code**
+      .. tab:: Tcl
 
-   .. code-block:: python
+         .. code-block:: tcl
 
-      system('BandGeneral')
+            system BandGeneral
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.system('BandGeneral')
 
 Code Developed by: |fmk|

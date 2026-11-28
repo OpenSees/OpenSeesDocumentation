@@ -1,32 +1,55 @@
-SparseSYM Solver
-----------------
+.. _systemSparseSYM:
 
-This command is used to construct a sparse symmetric system of equations which uses a row-oriented solution method in the solution phase. The following command is used to construct such a system:
+SparseSYM System
+****************
 
-.. function:: system SparseSYM
+.. tabs::
 
-.. note:: 
+   .. tab:: Tcl
 
-   Versions of OpenSees up to and including 2.2.0 used SparseSPD instead of SparseSYM as the option to create this system. The code is more general than the SPD moniker implies, working for negative definite as well as positive definite. For backward compatibility this old option continues to work.
+      .. function:: system SparseSYM <$ordering>
 
-.. admonition:: Example 
+   .. tab:: Python
 
-   The following example shows how to construct a SparseSYM system:
+      .. code-block:: python
 
-   1. **Tcl Code**
+         ops.system('SparseSYM', ordering)
 
-   .. code-block:: tcl
+.. csv-table:: 
+   :header: "Argument", "Type", "Description"
+   :widths: 10, 10, 40
 
-      system SparseSYM
+   $ordering, |integer|, "how the equations are reordered to reduce fill-in: **1** minimum degree, **2** nested dissection, **3** reverse Cuthill-McKee (optional: default = 1)"
 
-   2. **Python Code**
 
-   .. code-block:: python
+.. rubric:: Discussion
 
-      system('SparseSYM')
+This command is used to construct a sparse linear system of equations for symmetric matrices, which is solved using a row-oriented sparse solution method [1]_.
 
-Code developed by: `J. Peng <https://www.linkedin.com/in/james-peng-a6194b13/>`_
+.. note::
 
-.. [REFERENCES]
+   #. The matrix must be symmetric. Unlike the **BandSPD** and **ProfileSPD** systems it need not be positive definite, i.e. it also works for negative definite matrices.
+   #. The solver reorders the equations itself, so there is little point in using any numberer but **Plain**.
+   #. Versions of OpenSees up to and including 2.2.0 used **SparseSPD** for this system. That name still works.
 
-Kincho H. Law and David R. McKay, “A Parallel Row-Oriented Sparse Solution Method for Finite Element Structural Analysis,” International Journal for Numerical Methods in Engineering, 36:2895-2919, 1993.
+.. admonition:: Example:
+
+   The following example creates a **SparseSYM** system.
+
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            system SparseSYM
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.system('SparseSYM')
+
+Code Developed by: `J. Peng <https://www.linkedin.com/in/james-peng-a6194b13/>`_
+
+.. [1] Kincho H. Law and David R. McKay, "A Parallel Row-Oriented Sparse Solution Method for Finite Element Structural Analysis", International Journal for Numerical Methods in Engineering, 36:2895-2919, 1993.

@@ -5,9 +5,20 @@ QzLiq1 Material
 
 The command constructs a uniaxial q-z material that incorporates liquefaction effects. This q-z material is used with a zeroLength element to connect a pile (beam-column element) to a 2 D plane-strain FE mesh. The q-z material obtains the average mean effective stress (which decreases with increasing excess pore pressure) from two specified soil elements or from the mean effective stress provided explicitly as a timeseries data. Currently, in order to compute the mean effective stress from connected elements, the implementation requires that the specified soil elements consist of FluidSolidPorousMaterials in FourNodeQuad elements.
 
-.. function:: uniaxialMaterial QzLiq1 $matTag $soilType $tult $Z50 $suction <$c> $alpha $ele1 $ele2
+.. tabs::
 
-.. function:: uniaxialMaterial QzLiq1 $matTag $soilType $tult $Z50 $suction <$c> $alpha -timeSeries $tag
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial QzLiq1 $matTag $soilType $tult $Z50 $suction <$c> $alpha $ele1 $ele2
+
+      .. function:: uniaxialMaterial QzLiq1 $matTag $soilType $tult $Z50 $suction <$c> $alpha -timeSeries $tag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('QzLiq1', matTag, soilType, tult, Z50, suction, <c>, alpha, ele1, ele2)
+         ops.uniaxialMaterial('QzLiq1', matTag, soilType, tult, Z50, suction, <c>, alpha, '-timeSeries', tag)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -25,7 +36,17 @@ The command constructs a uniaxial q-z material that incorporates liquefaction ef
 
 To model the effects of liquefaction with QzLiq1, it is necessary to use the material stage updating command:
 
-.. function:: updateMaterialStage  –material matNum  –stage sNum
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: updateMaterialStage -material $matNum -stage $sNum
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.updateMaterialStage('-material', matNum, '-stage', sNum)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -106,4 +127,4 @@ The following constructs a QzLiq material with tag **1**, soil type **2**, :math
 Code Developed by: `Sumeet Kumar Sinha <https://sumeetksinha.com/>`_, UC Davis 
 
 
-.. [SinhaEtAl2022] Sinha, S. K., Ziotopoulou, K., and Kutter, B. L. (2022). "Numerical Modeling of Liquefaction-Induced Downdrag: Validation against Centrifuge Model Tests." Journal of Geotechnical and Geoenvironmental Engineering, ASCE, 148(12): 04022111. https://doi.org/10.1061/(ASCE)GT.1943-5606.0002930
+* Sinha, S. K., Ziotopoulou, K., and Kutter, B. L. (2022). "Numerical Modeling of Liquefaction-Induced Downdrag: Validation against Centrifuge Model Tests." Journal of Geotechnical and Geoenvironmental Engineering, ASCE, 148(12): 04022111. https://doi.org/10.1061/(ASCE)GT.1943-5606.0002930

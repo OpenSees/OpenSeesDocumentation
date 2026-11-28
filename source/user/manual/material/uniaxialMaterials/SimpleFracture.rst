@@ -5,7 +5,17 @@ SimpleFracture Material Wrapper
 
 This command is used to construct a SimpleFracture uniaxial material wrapper. The wrapper imposes tensile fracture on the wrapped material: after the strain exceeds a specified maximum tensile strain, the wrapper provides compressive stress based on an estimate of the elastic strain.
 
-.. function:: uniaxialMaterial SimpleFracture $matTag $otherTag $maxStrain
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial SimpleFracture $matTag $otherTag $maxStrain
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('SimpleFracture', matTag, otherTag, maxStrain)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

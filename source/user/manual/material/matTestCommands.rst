@@ -51,7 +51,7 @@ Alternatively, the trial strain or deformation values can be set with the setTri
 
    $strains,  |listFloat|,     **ndf** input strains (trial)
    
-.. function:: commitStrain
+.. describe:: commitStrain
 
 Once the material/section strains/deformations are set, information about the state of the material/section can be queried with the commands getStrain, getStress, getTangent and getDampTangent, and getResponse.
 

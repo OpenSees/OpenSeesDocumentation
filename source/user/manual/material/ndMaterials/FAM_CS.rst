@@ -5,9 +5,9 @@ FAM_CS Material
 
 Code Developed by: **Shaohui Zhang**, **Xiaodong Ji**, and **Yue Yu** at Tsinghua University.
 
-The FAM_CS material is a two-dimensional plane-stress nDMaterial for reinforced concrete panels and walls. FAM_CS stands for Fixed Angle Model Considering Crack Sliding. The material is intended for nonlinear simulation of reinforced concrete shear walls under tension/compression-flexure-shear and flexure-shear loading [Zhang2024FAMCS]_.
+The FAM_CS material is a two-dimensional plane-stress nDMaterial for reinforced concrete panels and walls. FAM_CS stands for Fixed Angle Model Considering Crack Sliding. The material is intended for nonlinear simulation of reinforced concrete shear walls under tension/compression-flexure-shear and flexure-shear loading [#Zhang2024FAMCS]_.
 
-The model keeps crack directions fixed after cracking and represents the reinforced concrete panel response using horizontal and vertical rebar materials together with concrete struts. Nonlinear shear aggregate interlock along concrete cracks [Maekawa2003FAMCS]_ and rebar dowel action are included to represent shear transfer mechanisms along crack surfaces. When two crack systems are active, the model activates the crack with lower shear stiffness for the aggregate interlock and dowel action calculation.
+The model keeps crack directions fixed after cracking and represents the reinforced concrete panel response using horizontal and vertical rebar materials together with concrete struts. Nonlinear shear aggregate interlock along concrete cracks [#Maekawa2003FAMCS]_ and rebar dowel action are included to represent shear transfer mechanisms along crack surfaces. When two crack systems are active, the model activates the crack with lower shear stiffness for the aggregate interlock and dowel action calculation.
 
 The panel-level mechanisms represented by FAM_CS are illustrated below. The material response combines the in-plane panel stress and strain field, uniaxial rebar response, dowel action after cracking, and concrete behavior before and after crack formation.
 
@@ -18,9 +18,18 @@ The panel-level mechanisms represented by FAM_CS are illustrated below. The mate
 
    Panel-level mechanisms represented by FAM_CS.
 
-.. admonition:: Command
+.. tabs::
 
-   nDMaterial FAM_CS $matTag $rho $sX $sY $conc $rouX $rouY $dY $Gamax $lm0 $sh
+   .. tab:: Tcl
+
+      .. function:: nDMaterial FAM_CS $matTag $rho $sX $sY $conc $rouX $rouY $dY $Gamax $lm0 $sh
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('FAM_CS', matTag, rho, sX, sY, conc, rouX, rouY, dY, Gamax, lm0, sh)
+
 
 .. csv-table::
    :header: "Parameter", "Type", "Description"
@@ -62,7 +71,7 @@ The following recorders are available with the FAM_CS material.
 
 .. admonition:: Verification
 
-   The FAM_CS model was first validated using six reinforced concrete wall tests under coupled axial tension and cyclic lateral loads [Ji2018FAMCS]_ [Zhang2024FAMCS]_. The comparisons below show the experimentally measured and simulated load-deformation responses for tensile wall specimens modeled with ``nDMaterial FAM_CS`` and ``quad`` elements.
+   The FAM_CS model was first validated using six reinforced concrete wall tests under coupled axial tension and cyclic lateral loads [#Ji2018FAMCS]_ [#Zhang2024FAMCS]_. The comparisons below show the experimentally measured and simulated load-deformation responses for tensile wall specimens modeled with ``nDMaterial FAM_CS`` and ``quad`` elements.
 
    .. figure:: FAM_CS_validation_six_walls.png
       :align: center
@@ -71,7 +80,7 @@ The following recorders are available with the FAM_CS material.
 
       Validation for tensile wall specimens under coupled axial tension and cyclic lateral loads.
 
-   Additional validation examples include 75 reinforced concrete wall tests under compression-flexure-shear and flexure-shear loading conditions. The following comparisons show validation against high-axial-compression T-shaped wall specimens [Ji2024FAMCS]_.
+   Additional validation examples include 75 reinforced concrete wall tests under compression-flexure-shear and flexure-shear loading conditions. The following comparisons show validation against high-axial-compression T-shaped wall specimens [#Ji2024FAMCS]_.
 
    .. figure:: FAM_CS_validation_compression_walls.png
       :align: center
@@ -98,10 +107,10 @@ The following recorders are available with the FAM_CS material.
 
 **References**
 
-.. [Zhang2024FAMCS] Zhang, S., Ji, X., Sun, L., Yu, Y., and Cheng, X. (2024). "New OpenSees material model for simulating reinforced concrete shear walls subjected to coupled axial tension and cyclic lateral loads." Engineering Structures, 318, 118774. https://doi.org/10.1016/j.engstruct.2024.118774.
+.. [#Zhang2024FAMCS] Zhang, S., Ji, X., Sun, L., Yu, Y., and Cheng, X. (2024). "New OpenSees material model for simulating reinforced concrete shear walls subjected to coupled axial tension and cyclic lateral loads." Engineering Structures, 318, 118774. https://doi.org/10.1016/j.engstruct.2024.118774.
 
-.. [Ji2018FAMCS] Ji, X., Cheng, X., and Xu, M. (2018). "Coupled axial tension-shear behavior of reinforced concrete walls." Engineering Structures, 167, 132-142. https://doi.org/10.1016/j.engstruct.2018.04.015.
+.. [#Ji2018FAMCS] Ji, X., Cheng, X., and Xu, M. (2018). "Coupled axial tension-shear behavior of reinforced concrete walls." Engineering Structures, 167, 132-142. https://doi.org/10.1016/j.engstruct.2018.04.015.
 
-.. [Ji2024FAMCS] Ji, X., Sun, L., Wang, S., and Kolozvari, K. (2024). "Seismic behavior and modeling of T-shaped reinforced concrete walls under high axial force ratios." Earthquake Engineering & Structural Dynamics, 53(3), 1085-1106. https://doi.org/10.1002/eqe.4060.
+.. [#Ji2024FAMCS] Ji, X., Sun, L., Wang, S., and Kolozvari, K. (2024). "Seismic behavior and modeling of T-shaped reinforced concrete walls under high axial force ratios." Earthquake Engineering & Structural Dynamics, 53(3), 1085-1106. https://doi.org/10.1002/eqe.4060.
 
-.. [Maekawa2003FAMCS] Maekawa, K., Pimanmas, A., and Okamura, H. (2003). Non-linear mechanics of reinforced concrete. Spon Press.
+.. [#Maekawa2003FAMCS] Maekawa, K., Pimanmas, A., and Okamura, H. (2003). Non-linear mechanics of reinforced concrete. Spon Press.

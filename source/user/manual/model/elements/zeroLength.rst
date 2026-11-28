@@ -5,24 +5,36 @@ ZeroLength Element
 
 This command is used to construct a zeroLength element object, which is defined by two nodes at the same location. A zeroLength element is similar to a set of springs placed between two nodes, each spring providing the force displacement relationship for a specified degree-of-freedom. The nodes are connected by multiple UniaxialMaterial objects, which provide the force-deformation relationship for the element in that degree-of-freedom direction. 
 
-.. function:: element zeroLength $eleTag $iNode $jNode -mat $matTag -dir $dir <-doRayleigh $rFlag> <-orient $x $yp>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element zeroLength $eleTag $iNode $jNode -mat $matTag1 $matTag2 ... -dir $dir1 $dir2 ... <-doRayleigh $rFlag> <-dampMats $dampMatTag1 $dampMatTag2 ...> <-damp $dampTag> <-orient $x1 $x2 $x3 $yp1 $yp2 $yp3>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('zeroLength', eleTag, iNode, jNode, '-mat', matTag1, matTag2, ..., '-dir', dir1, dir2, ..., <'-doRayleigh', rFlag>, <'-dampMats', dampMatTag1, dampMatTag2, ...>, <'-damp', dampTag>, <'-orient', x1, x2, x3, yp1, yp2, yp3>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
    $eleTag, |integer|, unique element object tag
-   $endNodes, |integerList|, 2 end nodes
-   $matTags, |integerList|, list of **n** material tags
-   $dirIDs, |integerList|, "| list of **n** degree-of-freedom directions
+   $iNode $jNode, |integer|, end nodes
+   $matTag1 $matTag2 ..., |integerList|, tags of the **n** uniaxial materials
+   $dir1 $dir2 ..., |integerList|, "| the **n** degree-of-freedom directions, one for each material
    | 1,2,3 - translation along local x,y,z axes,
    | 4,5,6 - rotation about local x,y,z axes"
-   $x, |floatList|,  (optional) 3 components in global coordinates defining local x-axis 
-   $yp, |floatList|, "| (optional) 3 components in global coordinates defining vector yp 
+   $x1 $x2 $x3, |floatList|,  (optional) 3 components in global coordinates defining local x-axis 
+   $yp1 $yp2 $yp3, |floatList|, "| (optional) 3 components in global coordinates defining vector yp 
    | which lies in the local x-y plane for the element."
    $rFlag, |integer|, "| optional, default = 0
    | rFlag = 0 NO RAYLEIGH DAMPING (default)
    | rFlag = 1 include rayleigh damping"
+   $dampMatTag1 ..., |integerList|, "(optional) tags of **n** uniaxial materials giving the damping force-velocity relationship in each direction; Rayleigh damping is then not used"
+   $dampTag, |integer|, (optional) tag of a previously defined damping object
 
 
 .. note::

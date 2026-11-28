@@ -1,13 +1,21 @@
-.. _SSPbrick::
+.. _SSPbrick:
 
 SSPbrick Element
 ^^^^^^^^^^^^^^^^
 
 This command is used to construct an eight-node ssp brick element. The SSPbrick element is an eight-node hexahedral element using physically stabilized single-point integration (SSP --> Stabilized Single Point). The stabilization incorporates an enhanced assumed strain field, resulting in an element which is free from volumetric and shear locking. The elimination of shear locking results in greater coarse mesh accuracy in bending dominated problems, and the elimination of volumetric locking improves accuracy in nearly-incompressible problems. Analysis times are generally faster than corresponding full integration elements.
 
-.. admonition:: Command
+.. tabs::
 
-   element SSPbrick $eleTag $node1 $node2 $node3 $node4 $node5 $node6 $node7 $node8 $matTag <$b1 $b2 $b3>
+   .. tab:: Tcl
+
+      .. function:: element SSPbrick $eleTag $node1 $node2 $node3 $node4 $node5 $node6 $node7 $node8 $matTag <$b1 $b2 $b3>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('SSPbrick', eleTag, node1, node2, node3, node4, node5, node6, node7, node8, matTag, <b1, b2, b3>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -27,7 +35,7 @@ This command is used to construct an eight-node ssp brick element. The SSPbrick 
 
 .. note::
 
-	Valid queries to the SSPbrick element when creating an ElementalRecorder object correspond to those for the nDMaterial object assigned to the element (e.g., 'stress', 'strain'). Material response is recorded at the single integration point located in the center of the element.
+   	Valid queries to the SSPbrick element when creating an ElementalRecorder object correspond to those for the nDMaterial object assigned to the element (e.g., 'stress', 'strain'). Material response is recorded at the single integration point located in the center of the element.
 
       The SSPbrick element was designed with intentions of duplicating the functionality of the stdBrick Element. If an example is found where the SSPbrick element cannot do something that works for the stdBrick Element, e.g., material updating, please contact the developers listed below so the bug can be fixed.
 

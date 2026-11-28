@@ -3,36 +3,49 @@
 nodeAccel Command
 *****************
 
-This command returns the current acceleration at a specified node.
+This command returns the current acceleration of a node.
 
-.. function:: nodeAccel $nodeTag <$dof>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: nodeAccel $nodeTag <$dof>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         accel = ops.nodeAccel(nodeTag, dof)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $nodeTag, |integer|, tag identifying node whose accelerations are sought
-   $dof, |integer|, optional: specific dof at the node (1 through ndf)
+   $nodeTag, |integer|, tag of the node
+   $dof, |integer|, "degree-of-freedom at the node (1 through **ndf**) (optional: default = all)"
 
 .. note::
 
-   If optional $dof is not provided, an array containing all acceleration components for every dof at the node is returned.
+   If **$dof** is given, the command returns a single value. Otherwise it returns a list of the acceleration for every degree-of-freedom at the node.
 
 .. admonition:: Example:
 
-   The following example is used to set the array/list **accel1** equal to the nodal accelerations at the node given by the variable **nodeTag**.
+   The following example sets the variable **accel** to the acceleration of the node with tag **nodeTag** in the **1** degree-of-freedom, and **accelAll** to all its accelerations.
 
-   1. **Tcl Code** (note use of **set** and **[ ]**)
+   .. tabs::
 
-   .. code-block:: tcl
+      .. tab:: Tcl
 
-	set accel1 [nodeAccel $nodeTag]
+         .. code-block:: tcl
 
-   2. **Python Code**
+            set accel [nodeAccel $nodeTag 1]
+            set accelAll [nodeAccel $nodeTag]
 
-   .. code-block:: python
+      .. tab:: Python
 
-	accel1 = nodeAccel(nodeTag)
+         .. code-block:: python
 
+            accel = ops.nodeAccel(nodeTag, 1)
+            accelAll = ops.nodeAccel(nodeTag)
 
-Code developed by: |fmk|
+Code Developed by: |fmk|

@@ -5,7 +5,17 @@ ShallowFoundationGen
 
 This command generates a two-dimensional Beam-on-Nonlinear-Winkler-Foundation (BNWF) mesh for shallow footing analysis. It reads footing and soil properties from an input file and writes a Tcl source file ``Foundation_$FoundationTag.tcl`` containing nodes; elastic beam-column footing elements; zeroLength soil springs; materials; and boundary conditions. Source the generated file after running this command.
 
-.. function:: ShallowFoundationGen $FoundationTag $ConnectNode $InputFileName $FootingCondition
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: ShallowFoundationGen $FoundationTag $ConnectNode $InputFileName $FootingCondition
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.ShallowFoundationGen(FoundationTag, ConnectNode, InputFileName, FootingCondition)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -26,20 +36,13 @@ This command generates a two-dimensional Beam-on-Nonlinear-Winkler-Foundation (B
 
    4. This is a model-generation utility; it does not create a single finite element.
 
-.. admonition:: Example
+   5. The command writes the nodes, materials and elements of the foundation to the Tcl script **Foundation_$FoundationTag.tcl**, which is then sourced. The script is written in Tcl in both interpreters, so in Python its commands must be converted to Python before they can be used.
 
-   1. **Tcl Code**
+.. admonition:: Example
 
    .. code-block:: tcl
 
       ShallowFoundationGen 1 10 footingInput.dat 4
       source Foundation_1.tcl
-
-   2. **Python Code**
-
-   .. code-block:: python
-
-      ShallowFoundationGen(1, 10, 'footingInput.dat', 4)
-      source('Foundation_1.tcl')
 
 Code developed by: Prishati Raychowdhury, UC San Diego

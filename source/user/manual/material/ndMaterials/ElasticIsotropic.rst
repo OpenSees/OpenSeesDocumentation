@@ -5,7 +5,18 @@ Elastic Isotropic Material
 
 This command is used to construct an ElasticIsotropic material object.
 
-.. function nDMaterial ElasticIsotropic $matTag $E $v <$rho>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: nDMaterial ElasticIsotropic $matTag $E $v <$rho>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('ElasticIsotropic', matTag, E, v, <rho>)
+
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 500" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+  <!-- UML class diagram of the OpenSees Domain.
+       open diamond  = aggregation, "contains" (the class at the diamond end contains the others)
+       open triangle = generalization, "is a type of" (concrete subclasses listed below)
+       italic name   = abstract class, "general category"
+       Element types are shown by their generic names; in the code most have 2d and 3d
+       classes (e.g. ElasticBeam2d, ElasticBeam3d, DispBeamColumn2d, ForceBeamColumn3d).
+       "Plain" is the plain LoadPattern class itself (pattern Plain), shown as a type for users. -->
+  <defs>
+    <marker id="agg" viewBox="0 0 16 10" refX="16" refY="5" markerWidth="16" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0,5 L8,0 L16,5 L8,10 z" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+    </marker>
+    <marker id="gen" viewBox="0 0 14 14" refX="14" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L14,7 L0,14 z" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .box  { fill: #2980b9; stroke: #1f618d; stroke-width: 1.5; }
+      .name { fill: #ffffff; font-weight: bold; text-anchor: middle; }
+      .abs  { font-style: italic; }
+      .cls  { fill: #1f4e79; font-size: 13.5px; }
+      .note { fill: #333333; font-size: 14px; }
+      .link { stroke: #444; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+  <rect class="box" x="380" y="20" width="120" height="44" rx="6"/>
+  <text class="name" x="440.0" y="48.3" font-size="18px">Domain</text>
+  <line class="link" x1="440" y1="64" x2="440" y2="112" marker-start="url(#agg)"/>
+  <line class="link" x1="70.0" y1="112" x2="710.0" y2="112"/>
+  <line class="link" x1="70.0" y1="112" x2="70.0" y2="140"/>
+  <rect class="box" x="10" y="140" width="120" height="44" rx="6"/>
+  <text class="name abs" x="70.0" y="167.6" font-size="16px">Element</text>
+  <line class="link" x1="215.0" y1="112" x2="215.0" y2="140"/>
+  <rect class="box" x="160" y="140" width="110" height="44" rx="6"/>
+  <text class="name" x="215.0" y="167.6" font-size="16px">Node</text>
+  <line class="link" x1="370.0" y1="112" x2="370.0" y2="140"/>
+  <rect class="box" x="295" y="140" width="150" height="44" rx="6"/>
+  <text class="name" x="370.0" y="167.6" font-size="16px">MP_Constraint</text>
+  <line class="link" x1="540.0" y1="112" x2="540.0" y2="140"/>
+  <rect class="box" x="465" y="140" width="150" height="44" rx="6"/>
+  <text class="name" x="540.0" y="167.6" font-size="16px">SP_Constraint</text>
+  <line class="link" x1="710.0" y1="112" x2="710.0" y2="140"/>
+  <rect class="box" x="630" y="140" width="160" height="44" rx="6"/>
+  <text class="name" x="710.0" y="167.6" font-size="16px">LoadPattern</text>
+  <line class="link" x1="790" y1="162" x2="835" y2="162"/>
+  <rect class="box" x="835" y="140" width="140" height="44" rx="6"/>
+  <text class="name abs" x="905.0" y="167.6" font-size="16px">TimeSeries</text>
+  <line class="link" x1="70" y1="184" x2="70" y2="206" marker-start="url(#gen)"/>
+  <line class="link" x1="10" y1="206" x2="70" y2="206"/>
+  <line class="link" x1="10" y1="206" x2="10" y2="216"/>
+  <text class="cls" x="10" y="232">Truss</text>
+  <text class="cls" x="10" y="250">ElasticBeamColumn</text>
+  <text class="cls" x="10" y="268">DispBeamColumn</text>
+  <text class="cls" x="10" y="286">ForceBeamColumn</text>
+  <text class="cls" x="10" y="304">Plate</text>
+  <text class="cls" x="10" y="322">Shell</text>
+  <text class="cls" x="10" y="340">FourNodeQuad</text>
+  <text class="cls" x="10" y="358">…</text>
+  <line class="link" x1="675" y1="184" x2="675" y2="206" marker-start="url(#gen)"/>
+  <line class="link" x1="632" y1="206" x2="675" y2="206"/>
+  <line class="link" x1="632" y1="206" x2="632" y2="216"/>
+  <text class="cls" x="632" y="232">Plain</text>
+  <text class="cls" x="632" y="250">UniformExcitation</text>
+  <text class="cls" x="632" y="268">MultiSupportPattern</text>
+  <text class="cls" x="632" y="286">…</text>
+  <line class="link" x1="905" y1="184" x2="905" y2="206" marker-start="url(#gen)"/>
+  <line class="link" x1="835" y1="206" x2="905" y2="206"/>
+  <line class="link" x1="835" y1="206" x2="835" y2="216"/>
+  <text class="cls" x="835" y="232">ConstantSeries</text>
+  <text class="cls" x="835" y="250">LinearSeries</text>
+  <text class="cls" x="835" y="268">PathSeries</text>
+  <text class="cls" x="835" y="286">TrigSeries</text>
+  <text class="cls" x="835" y="304">…</text>
+  <line class="link" x1="785" y1="184" x2="785" y2="320" marker-start="url(#agg)"/>
+  <line class="link" x1="635.0" y1="320" x2="932.5" y2="320"/>
+  <line class="link" x1="635.0" y1="320" x2="635.0" y2="340"/>
+  <rect class="box" x="560" y="340" width="150" height="44" rx="6"/>
+  <text class="name abs" x="635.0" y="367.6" font-size="16px">ElementalLoad</text>
+  <line class="link" x1="785.0" y1="320" x2="785.0" y2="340"/>
+  <rect class="box" x="725" y="340" width="120" height="44" rx="6"/>
+  <text class="name" x="785.0" y="367.6" font-size="16px">NodalLoad</text>
+  <line class="link" x1="932.5" y1="320" x2="932.5" y2="340"/>
+  <rect class="box" x="860" y="340" width="145" height="44" rx="6"/>
+  <text class="name" x="932.5" y="367.6" font-size="16px">SP_Constraint</text>
+  <line class="link" x1="635.0" y1="384" x2="635.0" y2="406" marker-start="url(#gen)"/>
+  <line class="link" x1="560" y1="406" x2="635.0" y2="406"/>
+  <line class="link" x1="560" y1="406" x2="560" y2="416"/>
+  <text class="cls" x="560" y="432">Beam2dUniformLoad</text>
+  <text class="cls" x="560" y="450">Beam2dPointLoad</text>
+  <text class="cls" x="560" y="468">Beam3dUniformLoad</text>
+  <text class="cls" x="560" y="486">…</text>
+  <line class="link" x1="230" y1="250" x2="274" y2="250" marker-start="url(#agg)"/>
+  <text class="note" x="286" y="255">contains</text>
+  <line class="link" x1="230" y1="282" x2="274" y2="282" marker-start="url(#gen)"/>
+  <text class="note" x="286" y="287">is a type of (types listed below the triangle)</text>
+  <text class="note" x="230" y="318" font-style="italic">Italic</text>
+  <text class="note" x="274" y="318">: general category (only its types are created)</text>
+</svg>

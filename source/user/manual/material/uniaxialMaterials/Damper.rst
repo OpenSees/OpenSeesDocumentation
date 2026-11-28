@@ -5,7 +5,17 @@ Damper Material Wrapper
 
 This command is used to construct a Damper uniaxial material wrapper. The wrapper uses the stress-strain response of any UniaxialMaterial as a **stress versus strain-rate** relationship for damping. The conversion is done by passing strain rate as strain and the material tangent as the damping tangent in the state determination.
 
-.. function:: uniaxialMaterial Damper $matTag $otherTag <-factors $fact1 $fact2 ...>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Damper $matTag $otherTag <-factors $fact1 $fact2 ...>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Damper', matTag, otherTag, <'-factors', fact1, fact2, ...>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

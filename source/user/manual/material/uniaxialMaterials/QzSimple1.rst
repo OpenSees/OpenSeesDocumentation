@@ -5,7 +5,17 @@ QzSimple1 Material
 
 This command is used to construct a QzSimple1 uniaxial material object:
 
-.. function:: uniaxialMaterial QzSimple1 $matTag $qzType $qult $Z50 <$suction $c>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial QzSimple1 $matTag $qzType $qult $Z50 <$suction $c>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('QzSimple1', matTag, qzType, qult, Z50, <suction, c>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -37,7 +47,7 @@ This command is used to construct a QzSimple1 uniaxial material object:
 
 EQUATIONS and EXAMPLE RESPONSES:
 
-The equations describing QzSimple1 behavior are similar to those for p-y materials by [BoulangerEtAl1999]_. Modifications were required for representing the different responses of a <math>q-z` material in compression versus uplift.
+The equations describing QzSimple1 behavior are similar to those for p-y materials by [#BoulangerEtAl1999]_. Modifications were required for representing the different responses of a <math>q-z` material in compression versus uplift.
 
 
 The nonlinear q-z behavior is conceptualized as consisting of elastic (q-:math:`z^e`), plastic (q-:math:`z^p`), and gap (:math:`q-z^g`) components in series. Radiation damping is modeled by a dashpot on the “far-field” elastic component (:math:`q-z^e`) of the displacement rate. The gap component consists of a bilinear closure spring (:math:`q^c-z^g`) in parallel with a nonlinear drag spring (:math:`q^d-z^g`). Note that :math:`z = z^e + z^p + z^g`, and that :math:`q = q^d + q^c`.
@@ -98,4 +108,4 @@ Examples of the monotonic backbones and cyclic loading response of QzSimple1 are
 Code Developed by: `Ross Boulanger <https://faculty.engineering.ucdavis.edu/boulanger/>`_, UC Davis 
 
 
-.. [BoulangerEtAl1999] Boulanger, R. W., Curras, C. J., Kutter, B. L., Wilson, D. W., and Abghari, A. (1999). "Seismic soil-pile-structure interaction experiments and analyses." Journal of Geotechnical and Geoenvironmental Engineering, ASCE, 125(9): 750-759. Only minor changes have been made in its implementation for OpenSees.
+.. [#BoulangerEtAl1999] Boulanger, R. W., Curras, C. J., Kutter, B. L., Wilson, D. W., and Abghari, A. (1999). "Seismic soil-pile-structure interaction experiments and analyses." Journal of Geotechnical and Geoenvironmental Engineering, ASCE, 125(9): 750-759. Only minor changes have been made in its implementation for OpenSees.

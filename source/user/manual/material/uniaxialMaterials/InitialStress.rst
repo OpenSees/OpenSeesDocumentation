@@ -5,7 +5,17 @@ InitStress Material Wrapper
 
 This command is used to construct an InitStress (or InitialStress) uniaxial material wrapper. The wrapper imposes an initial stress on the wrapped material. After the constructor, the wrapper passes through the wrapped material response with the initial stress offset.
 
-.. function:: uniaxialMaterial InitStress $matTag $otherTag $sig0
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial InitStress $matTag $otherTag $sig0
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('InitStress', matTag, otherTag, sig0)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

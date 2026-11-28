@@ -2,12 +2,22 @@
 .. _GMG_CyclicReinforcedConcrete:
 
 GMG_CyclicReinforcedConcrete Material
-^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct a uniaxial material object for simulating cyclic behavior of reinforced concrete members.
-The material is based on a newly developed Cyclic Reinforced Concrete model ([Ghorbani2022]_, [GhorbaniGhannoum2022]_).
+The material is based on a newly developed Cyclic Reinforced Concrete model ([#Ghorbani2022]_, [#GhorbaniGhannoum2022]_).
 
-.. function:: uniaxialMaterial GMG_CyclicReinforcedConcrete $matTag $Ke_pos $Ke_neg $My_pos $My_neg $Mc_pos $Mc_neg $theta_c_pos $theta_c_neg $Kd_pos $Kd_neg $Mr_pos $Mr_neg $theta_u_pos $theta_u_neg $alpha_ER_H $beta_ER_H $alpha_ER_C $beta_ER_C $ER_max_H $ER_max_C $alpha_Kunl_H $alpha_Kunl_C $beta_Krel_H $beta_Krel_C $mu $gamma $C1 $C2 $C3 $nu_H $nu_D
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial GMG_CyclicReinforcedConcrete $matTag $Ke_pos $Ke_neg $My_pos $My_neg $Mc_pos $Mc_neg $theta_c_pos $theta_c_neg $Kd_pos $Kd_neg $Mr_pos $Mr_neg $theta_u_pos $theta_u_neg $alpha_ER_H $beta_ER_H $alpha_ER_C $beta_ER_C $ER_max_H $ER_max_C $alpha_Kunl_H $alpha_Kunl_C $beta_Krel_H $beta_Krel_C $mu $gamma $C1 $C2 $C3 $nu_H $nu_D
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('GMG_CyclicReinforcedConcrete', matTag, Ke_pos, Ke_neg, My_pos, My_neg, Mc_pos, Mc_neg, theta_c_pos, theta_c_neg, Kd_pos, Kd_neg, Mr_pos, Mr_neg, theta_u_pos, theta_u_neg, alpha_ER_H, beta_ER_H, alpha_ER_C, beta_ER_C, ER_max_H, ER_max_C, alpha_Kunl_H, alpha_Kunl_C, beta_Krel_H, beta_Krel_C, mu, gamma, C1, C2, C3, nu_H, nu_D)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -134,7 +144,7 @@ The material is based on a newly developed Cyclic Reinforced Concrete model ([Gh
 
       uniaxialMaterial GMG_CyclicReinforcedConcrete 1 442032.89 442032.9 3302.7 -3302.7 3824.2 -3824.2 0.042 -0.042 -44203.2 -44203.2 627.4 -627.4 0.8 -0.8 0.2 -0.21 0.2 -0.21 0.6 0.3 32.4 25.4 1.4 1.0 0.1 20 0.75 0.8 1 0.12 0.55;
 
-.. [Ghorbani2022] Ghorbani, R. (2022). "`Computational Framework for Decision-Oriented Reinforced Concrete Column Simulation Capabilities <https://www.proquest.com/docview/2702490424?pq-origsite=gscholar&fromopenview=true>`_". PhD Dissertation, The University of Texas at San Antonio. 
-.. [GhorbaniGhannoum2022] Ghorbani, R., A. Suselo, S. Gendy, A. Matamoros and W. Ghannoum (2022). "`Uniaxial model for simulating the cyclic behavior of reinforced concrete members <https://doi.org/10.1002/eqe.3736>`_". Earthquake Engineering & Structural Dynamics 51(15): 3574-3597.
+.. [#Ghorbani2022] Ghorbani, R. (2022). "`Computational Framework for Decision-Oriented Reinforced Concrete Column Simulation Capabilities <https://www.proquest.com/docview/2702490424?pq-origsite=gscholar&fromopenview=true>`_". PhD Dissertation, The University of Texas at San Antonio. 
+.. [#GhorbaniGhannoum2022] Ghorbani, R., A. Suselo, S. Gendy, A. Matamoros and W. Ghannoum (2022). "`Uniaxial model for simulating the cyclic behavior of reinforced concrete members <https://doi.org/10.1002/eqe.3736>`_". Earthquake Engineering & Structural Dynamics 51(15): 3574-3597.
 
 Code Developed by: Rasool Ghorbani (rasool.ghorbani@my.utsa.edu).

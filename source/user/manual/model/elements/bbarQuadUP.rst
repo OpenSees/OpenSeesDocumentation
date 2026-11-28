@@ -5,7 +5,17 @@ bbarQuadUP Element
 
 This command constructs a four-node plane-strain quadrilateral element with the B-bar method to mitigate volumetric locking in coupled u-p analysis. Use with ``-ndm 2 -ndf 3``.
 
-.. function:: element bbarQuadUP $eleTag $iNode $jNode $kNode $lNode $thick $matTag $bulk $fmass $hPerm $vPerm <$b1 $b2 $t>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element bbarQuadUP $eleTag $iNode $jNode $kNode $lNode $thick $matTag $bulk $fmass $hPerm $vPerm <$b1 $b2 $t>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('bbarQuadUP', eleTag, iNode, jNode, kNode, lNode, thick, matTag, bulk, fmass, hPerm, vPerm, <b1, b2, t>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

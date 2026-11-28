@@ -1,7 +1,7 @@
-.. _RockingBC::
+.. _RockingBC:
 
 RockingBC Element
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^
 
 This command is used to construct a RockingBC element. This element can be used to describe the rocking motion of 2d deformable bodies, either elastic or inelastic, under static or dynamic loading. Apart from the deformability along the length of the member, the element is able to account for deformability near the contact area, where nonlinear stress distributions develop and sections do not remain plane. Furthermore, the element is able to account for constraints along the length of the rocking member imposed by other structural members, as well as sliding and upthrow. More information about the theory and usage of the element can be found in the References below.
 
@@ -12,9 +12,17 @@ This command is used to construct a RockingBC element. This element can be used 
 
    RockingBC element
 
-.. admonition:: Command
+.. tabs::
 
-   **element RockingBC $eleTag $iNode $jNode $Nw $E $nu $sy $B $w $mu <-convlim $convlim> <-useshear $useshear> <-blevery $blevery> <-useUelNM $useUelNM> <-usecomstiff $usecomstiff> <-af $af> <-aflim $aflim> <-convlimmult $convlimmult> <-maxtries $maxtries> <-NlimN $NlimN> <-NlimT $NlimT> <-Dtlim $Dtlim> <-errorifNexceeds $errorifNexceeds>**
+   .. tab:: Tcl
+
+      .. function:: element RockingBC $eleTag $iNode $jNode $Nw $E $nu $sy $B $w $mu <-convlim $convlim> <-useshear $useshear> <-blevery $blevery> <-useUelNM $useUelNM> <-usecomstiff $usecomstiff> <-af $af> <-aflim $aflim> <-convlimmult $convlimmult> <-maxtries $maxtries> <-NlimN $NlimN> <-NlimT $NlimT> <-Dtlim $Dtlim> <-errorifNexceeds $errorifNexceeds>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('RockingBC', eleTag, iNode, jNode, Nw, E, nu, sy, B, w, mu, <'-convlim', convlim>, <'-useshear', useshear>, <'-blevery', blevery>, <'-useUelNM', useUelNM>, <'-usecomstiff', usecomstiff>, <'-af', af>, <'-aflim', aflim>, <'-convlimmult', convlimmult>, <'-maxtries', maxtries>, <'-NlimN', NlimN>, <'-NlimT', NlimT>, <'-Dtlim', Dtlim>, <'-errorifNexceeds', errorifNexceeds>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"

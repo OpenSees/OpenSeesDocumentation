@@ -1,55 +1,71 @@
 .. _LoadControl:
 
-LoadControl Command
--------------------
+LoadControl Integrator
+**********************
 
-This command is used to construct a LoadControl integrator object.
+.. tabs::
 
-.. function:: integrator LoadControl $lambda <$numIter $minLambda $maxLambda>
+   .. tab:: Tcl
+
+      .. function:: integrator LoadControl $dLambda <$numIter $minLambda $maxLambda>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.integrator('LoadControl', dLambda, numIter, minLambda, maxLambda)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $lambda, |float|,the load factor increment :math:`\lambda`
-   $numIter, |integer|,   the number of iterations the user would like to occur in the solution algorithm. Optional: optional default = 1
-   $minLambda, |float|, the min stepsize the user will allow. optional: defualt :math:`= \lambda_{min} = \lambda`
-   $maxLambda, |float|, the max stepsize the user will allow. optional: default :math:`= \lambda_{max} = \lambda`
+   $dLambda, |float|, "the increment :math:`\Delta \lambda` in the load factor (pseudo time) at each step"
+   $numIter, |integer|, "the number of iterations the user would like the algorithm to take to converge; the step size is adjusted by the ratio of this number to the number taken in the previous step (optional: default = 1)"
+   $minLambda, |float|, "the minimum load factor increment (optional: default = $dLambda)"
+   $maxLambda, |float|, "the maximum load factor increment (optional: default = $dLambda)"
+
+
+.. rubric:: Discussion
+
+This command is used to construct a LoadControl integrator, for a static analysis. At each step the time in the domain is incremented by :math:`\Delta \lambda`. The loads applied then depend on the active load patterns (those not set constant) and the time series of those patterns. If the only active loads are in load patterns with a **Linear** time series with a factor of 1.0, the time is the load factor, and this integrator is the classical load control method, in which the load factor is incremented by :math:`\Delta \lambda` at each step.
+
+The optional arguments are used to change the step size during the analysis: to increase it when convergence is fast, and to decrease it when convergence is slow. The increment at step :math:`n` is
+
+.. math::
+
+   \Delta \lambda_n = \max \left( \Delta \lambda_{min}, \min \left( \Delta \lambda_{max}, \frac{numIter}{lastNumIter} \Delta \lambda_{n-1} \right) \right)
+
+where *lastNumIter* is the number of iterations taken to converge in the previous step.
 
 .. note::
 
-   The change in applied loads that this causes depends on the active load patterns (those load patterns not set constant) and the loads in the load patterns. If the only active loads acting on the domain are in load patterns with a Linear time series with a factor of 1.0, this integrator is the same as the classical load control method.
+   #. The three optional arguments must be given together.
+   #. Load control cannot trace a response past a limit point, i.e. where the stiffness becomes zero or negative, as the load must then decrease. Use :ref:`DisplacementControl` or :ref:`ArcLengthControl` instead.
 
-   The optional arguments are supplied to speed up the step size in cases where convergence is too fast and slow down the step size in cases where convergence is too slow.
+.. admonition:: Example:
 
-Theory
-^^^^^^
+   The following example creates a LoadControl integrator with a step size of **0.1**. If the full load is applied when the time in the domain is **1.0**, e.g. for a load pattern with a Linear time series, **10** steps are needed to apply it. The second creates one that starts with a step of **0.1**, and adjusts it, between **0.01** and **0.2**, to try to converge in **4** iterations.
 
-In Load Control the time in the domain is set to :math:`t + \lambda_{t+1}` where,
+   .. tabs::
 
-      .. math::
+      .. tab:: Tcl
 
-         \lambda_{t+1} = \max \left ( \lambda_{min}, \min \left ( \lambda_{max}, \frac{\text{numIter}}{\text{lastNumIter}} \lambda_{t} \right ) \right )
+         .. code-block:: tcl
 
+            integrator LoadControl 0.1
+            analyze 10
 
-where *lastNumIter* is number of steps required to achieve convergence in the previous step. Changing the step size based on number of iterations in previous step, allows user to reduce the step size when the analysis struggles to converge.
+            # adaptive step size
+            integrator LoadControl 0.1 4 0.01 0.2
 
+      .. tab:: Python
 
-.. admonition:: Example 
+         .. code-block:: python
 
-   The following example shows how to construct a Load Control Integrator with a step size of **0.1**, which in a static analysis would increment the pseudo time by the **0.1** factor at each analysis step, thus requiring **10** analysis steps if the full load is considered to be applied when the pseudo domain time is **1.0**.
+            ops.integrator('LoadControl', 0.1)
+            ops.analyze(10)
 
-   1. **Tcl Code**
-
-   .. code-block:: tcl
-
-      integrator LoadControl 0.1
-
-   2. **Python Code**
-
-   .. code-block:: python
-
-      integrator('LoadControl', 0.1)
-
+            # adaptive step size
+            ops.integrator('LoadControl', 0.1, 4, 0.01, 0.2)
 
 Code Developed by: |fmk|

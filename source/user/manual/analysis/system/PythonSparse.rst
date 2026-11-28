@@ -1,13 +1,21 @@
 .. _systemPythonSparse:
 
 PythonSparse System
-------------------
+*******************
 
-The **PythonSparse** system delegates linear system solves (:math:`\mathbf{A}\mathbf{x} = \mathbf{b}`) to user-defined Python objects. Sparse matrix buffers (CSR, CSC, or COO format) are exposed to Python via zero-copy memoryviews, enabling efficient integration with SciPy, CuPy, nvmath, or custom solvers without writing C++ wrappers or recompiling OpenSees. See :ref:`CuPy (GPU) <pythonSparseExampleCupy>` and :ref:`SciPy (CPU) <pythonSparseExampleScipy>` examples below.
+.. tabs::
 
-.. function:: system PythonSparse <dict>?
+   .. tab:: Tcl
 
-   Create a linear system that forwards sparse matrix data to a Python solver object. The dict is the solver configuration; see table below.
+      Not available in the Tcl interpreter.
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.system('PythonSparse', {'solver': solver, 'scheme': scheme, 'writable': writable})
+
+The dictionary is the solver configuration, with the keys:
 
 .. csv-table::
    :header: "Key", "Type", "Description"
@@ -16,6 +24,11 @@ The **PythonSparse** system delegates linear system solves (:math:`\mathbf{A}\ma
    solver, Python object, "A Python object with a ``solve(**kwargs)`` method. Required."
    scheme, string, "Sparse format: ``'CSR'``, ``'CSC'``, ``'COO'``. Default: ``'CSR'``."
    writable, string or list, "Buffers the solver may modify: ``'values'`` (matrix coefficients), ``'rhs'`` (right-hand side), ``'values,rhs'`` or ``'all'``, or ``'none'``. Also accepts list form: ``['values', 'rhs']``. Default: ``'none'`` — only the solution buffer ``x`` is writable."
+
+
+.. rubric:: Discussion
+
+The **PythonSparse** system delegates linear system solves (:math:`\mathbf{A}\mathbf{x} = \mathbf{b}`) to user-defined Python objects. Sparse matrix buffers (CSR, CSC, or COO format) are exposed to Python via zero-copy memoryviews, enabling efficient integration with SciPy, CuPy, nvmath, or custom solvers without writing C++ wrappers or recompiling OpenSees. See :ref:`CuPy (GPU) <pythonSparseExampleCupy>` and :ref:`SciPy (CPU) <pythonSparseExampleScipy>` examples below.
 
 .. note::
 
@@ -167,5 +180,5 @@ Code developed by: `gaaraujo <https://github.com/gaaraujo>`_
 
 .. seealso::
 
-   * :ref:`eigenPythonSparse` — PythonSparse interface for generalized eigenvalue problems
+   * :ref:`PythonSparse eigen solver <eigenPythonSparse>` — PythonSparse interface for generalized eigenvalue problems
    * The `EXAMPLES/SolverBenchmark <https://github.com/OpenSees/OpenSees/blob/master/EXAMPLES/SolverBenchmark/benchmark_python_sparse.py>`_ script in the OpenSees repository benchmarks PythonSparse against native solvers.

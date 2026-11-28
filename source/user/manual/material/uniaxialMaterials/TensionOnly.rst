@@ -5,7 +5,17 @@ TensionOnly Material Wrapper
 
 This command is used to construct a TensionOnly uniaxial material wrapper. The wrapper returns zero stress and zero tangent when the wrapped material would return negative stress; it does not call ``commitState()`` on the wrapped material when stress is negative. So only tensile (positive) stress is returned.
 
-.. function:: uniaxialMaterial TensionOnly $matTag $otherTag <-min $minStrain> <-max $maxStrain>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial TensionOnly $matTag $otherTag <-min $minStrain> <-max $maxStrain>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('TensionOnly', matTag, otherTag, <'-min', minStrain>, <'-max', maxStrain>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

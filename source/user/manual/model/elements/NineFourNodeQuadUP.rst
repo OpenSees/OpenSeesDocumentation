@@ -5,7 +5,17 @@ NineFourNodeQuadUP Element
 
 This command constructs a nine-node quadrilateral element (nine-four node) for coupled u-p plane-strain analysis. Corner nodes carry pore pressure; midside nodes carry solid displacement only. Use with ``-ndm 2``. The registered command name is ``9_4_QuadUP``.
 
-.. function:: element 9_4_QuadUP $eleTag $N1 $N2 $N3 $N4 $N5 $N6 $N7 $N8 $N9 $thick $matTag $bulk $fmass $permX $permY <$b1 $b2>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element 9_4_QuadUP $eleTag $N1 $N2 $N3 $N4 $N5 $N6 $N7 $N8 $N9 $thick $matTag $bulk $fmass $permX $permY <$b1 $b2>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('9_4_QuadUP', eleTag, N1, N2, N3, N4, N5, N6, N7, N8, N9, thick, matTag, bulk, fmass, permX, permY, <b1, b2>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

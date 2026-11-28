@@ -5,7 +5,17 @@ TripleFrictionPendulumBearing Element
 
 This command constructs the original triple friction pendulum (TFP) bearing element of Becker and Mahin. It models four sliding interfaces with geometry and friction coefficients specified directly. For the series-model element of Dao et al. see :ref:`TripleFrictionPendulum`. For heating effects see :ref:`TripleFrictionPendulumX`.
 
-.. function:: element TFP $eleTag $iNode $jNode $R1 $R2 $R3 $R4 $D1 $D2 $D3 $D4 $d1 $d2 $d3 $d4 $mu1 $mu2 $mu3 $mu4 $h1 $h2 $h3 $h4 $H0 $colLoad <$K>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element TFP $eleTag $iNode $jNode $R1 $R2 $R3 $R4 $D1 $D2 $D3 $D4 $d1 $d2 $d3 $d4 $mu1 $mu2 $mu3 $mu4 $h1 $h2 $h3 $h4 $H0 $colLoad <$K>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('TFP', eleTag, iNode, jNode, R1, R2, R3, R4, D1, D2, D3, D4, d1, d2, d3, d4, mu1, mu2, mu3, mu4, h1, h2, h3, h4, H0, colLoad, <K>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

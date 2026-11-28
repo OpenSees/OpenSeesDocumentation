@@ -5,7 +5,17 @@ Multi-Linear Material
 
 This command constructs a multi-linear uniaxial material defined by strain-stress point pairs.
 
-.. function:: uniaxialMaterial MultiLinear $matTag $e1 $s1 $e2 $s2 ...
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial MultiLinear $matTag $e1 $s1 $e2 $s2 ...
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('MultiLinear', matTag, e1, s1, e2, s2, ...)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

@@ -1,52 +1,68 @@
 .. _driftRecorder:
 
 Drift Recorder
-^^^^^^^^^^^^^^
+**************
 
-The Drift recorder records the displacement drift between pairs of nodes. Drift is computed as the relative displacement along a specified degree of freedom divided by the distance between the node pair, measured in a perpendicular global direction. This is commonly used for inter-story drift in building models.
+This command is used to construct a Drift recorder, which records the drift between pairs of nodes at every converged step. The drift is the difference between the displacements of the two nodes in a given degree-of-freedom, divided by the distance between the nodes in a perpendicular direction. It is typically used to record the inter-story drift of a building.
 
-.. function:: recorder Drift <-file $fileName> <-xml $fileName> <-binary $fileName> <-fileCSV $fileName> <-precision $nSD> <-time> <-dT $deltaT> <-rTolDt $rTol> <-closeOnWrite> -iNode $iNode1 $iNode2 ... -jNode $jNode1 $jNode2 ... -dof $dof -perpDirn $dirn
-   :noindex:
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: recorder Drift <-file $fileName> <-xml $fileName> <-binary $fileName> <-fileCSV $fileName> <-precision $nSD> <-time> <-dT $deltaT> <-closeOnWrite> -iNode $iNode1 $iNode2 ... -jNode $jNode1 $jNode2 ... -dof $dof -perpDirn $perpDirn
+         :noindex:
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.recorder('Drift', '-file', fileName, '-xml', fileName, '-binary', fileName, '-fileCSV', fileName, '-precision', nSD, '-time', '-dT', deltaT, '-closeOnWrite', '-iNode', *iNodes, '-jNode', *jNodes, '-dof', dof, '-perpDirn', perpDirn)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $fileName, |string|, file to which output is sent (one of ``-file``, ``-xml``, ``-binary``, or ``-fileCSV``)
-   $nSD, |integer|, number of significant digits (optional, default 6)
-   -time, |string|, place domain time in the first column of each output line
-   $deltaT, |float|, record only when elapsed time since last write exceeds this value
-   $rTol, |float|, relative tolerance on $deltaT (optional, default 0.00001)
-   -closeOnWrite, |string|, open and close the output file on each write
-   $iNode1 $iNode2 ..., |listInt|, tags of the first node in each drift pair
-   $jNode1 $jNode2 ..., |listInt|, tags of the second node in each drift pair (same length as ``-iNode`` list)
-   $dof, |integer|, global degree of freedom along which relative displacement is measured (1 through ndf)
-   $dirn, |integer|, global direction used to compute the distance between nodes (1 = X, 2 = Y, 3 = Z)
+   $fileName, |string|, "name of the file to which output is sent: a text file (-file), XML file (-xml), binary file (-binary) or comma-separated file (-fileCSV)"
+   $nSD, |integer|, number of significant digits written (optional: default = 6)
+   -time, |string|, write the domain time in the first column of each line (optional)
+   $deltaT, |float|, "record only when at least this much time has passed since the last record (optional: default = record every step)"
+   -closeOnWrite, |string|, open and close the file at every write (optional)
+   $iNode1 $iNode2 ..., |listInt|, tags of the first node of each pair
+   $jNode1 $jNode2 ..., |listInt|, tags of the second node of each pair
+   $dof, |integer|, degree-of-freedom in which the relative displacement is measured (1 through **ndf**)
+   $perpDirn, |integer|, "direction in which the distance between the nodes is measured: 1 (X), 2 (Y) or 3 (Z)"
+
+The drift recorded for each pair of nodes **i** and **j** is:
+
+.. math::
+
+   \text{drift} = \frac{U_j(dof) - U_i(dof)}{\left| X_j(perpDirn) - X_i(perpDirn) \right|}
+
+where :math:`U` is the displacement and :math:`X` the coordinate of a node.
 
 .. note::
 
-   1. The number of nodes listed after ``-iNode`` must equal the number listed after ``-jNode``. Node pairs are matched by position in the two lists.
+   #. The number of nodes after **-iNode** must equal the number after **-jNode**. The pairs are formed in order: the first iNode with the first jNode, and so on.
+   #. A pair whose two nodes have the same coordinate in direction **perpDirn** is skipped, as the drift cannot be computed.
+   #. Each line of the output contains the drift of each pair in turn. With **-time** the line starts with the time.
+   #. The record type **EnvelopeDrift**, with the same arguments, records the minimum, maximum and maximum absolute drift over the analysis instead, as the :ref:`envelopeNodeRecorder` does for nodal responses.
 
-   2. Only one output destination option may be used: ``-file``, ``-xml``, ``-binary``, or ``-fileCSV``.
+.. admonition:: Example:
 
-   3. | The function returns a value:
-      | SUCCESS: **>0** an integer tag that can be used as a handle to remove a recorder with the :ref:`remove` command.
-      | FAILURE: **-1** recorder command failed (read the log)
+   The following example records, in the file ``drift.out``, the drift in the **x** (**1**) direction between nodes **1** and **3**, and between nodes **2** and **4**, using the distance between the nodes in the **y** (**2**) direction, i.e. the story height.
 
-.. admonition:: Example
+   .. tabs::
 
-   The following example records drift in DOF 1 between node pairs (1, 3) and (2, 4), using the Y direction to compute story height.
+      .. tab:: Tcl
 
-   1. **Tcl Code**
+         .. code-block:: tcl
 
-   .. code-block:: tcl
+            recorder Drift -file drift.out -time -iNode 1 2 -jNode 3 4 -dof 1 -perpDirn 2
 
-      recorder Drift -file drift.out -time -iNode 1 2 -jNode 3 4 -dof 1 -perpDirn 2
+      .. tab:: Python
 
-   2. **Python Code**
+         .. code-block:: python
 
-   .. code-block:: python
+            ops.recorder('Drift', '-file', 'drift.out', '-time', '-iNode', 1, 2, '-jNode', 3, 4, '-dof', 1, '-perpDirn', 2)
 
-      recorder('Drift', '-file', 'drift.out', '-time', '-iNode', 1, 2, '-jNode', 3, 4, '-dof', 1, '-perpDirn', 2)
-
-Code developed by: |mhs|
+Code Developed by: |mhs|

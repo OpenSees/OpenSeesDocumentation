@@ -1,413 +1,444 @@
 .. _build:
 
-********************
-Building Application
-********************
+*****************
+Building OpenSees
+*****************
 
-This chapter is geared to provide information about building OpenSees applications and its Python Modules. Besides this document, there are Github Action workflows for Windows, Mac OS, and Ubuntu, which is located in ``.github/workflows/build_cmake.yml``. They will be good samples to build, though there are some differences between your computer and remote runner hosted by Github Actions because they are pre-installed many applications used for building applications.
+This chapter explains how to build the OpenSees applications and the OpenSeesPy Python module from source. The build uses `CMake <https://cmake.org/>`_ to configure and compile the code, and `Conan <https://conan.io/>`_ (version 2) to download and build the third-party libraries OpenSees needs (Tcl, HDF5, Eigen and zlib).
 
-The OpenSees applications are built using `CMake <https://cmake.org/>`_, an extensible open-source system that manages the build system. It provides a uniform build process across a range of operating systems: Windows, MacOS and different version of Linux. Thus, following applications need to be installed:
+The OpenSees repository has a build script for each operating system that runs all the steps for you:
 
-* CMake
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
 
-   * Version 3.20 or later is recommended.
+   * - Script
+     - Operating system
+   * - ``makeWIN.bat``
+     - Windows 10 and 11 (run from a Command Prompt)
+   * - ``makeMac.sh``
+     - macOS (Apple Silicon and Intel)
+   * - ``makeUbuntu.sh``
+     - Ubuntu and other Debian-based Linux distributions
 
-* Git
-* C, C++, Fortran Compiler
+Each script builds and installs:
 
-   * Microsoft Visual Studio and Intel oneAPI Fortran Compiler (for Windows)
-   * AppleClang in XCode Command Developer Tools and gfortran (for Mac)
-   * gcc, g++, and gfortran (for Linux)
+* ``OpenSees`` - the Tcl interpreter.
+* ``opensees.so`` (``opensees.pyd`` on Windows) - the OpenSeesPy Python module.
+* ``OpenSeesSP`` and ``OpenSeesMP`` - the parallel interpreters. These are only built if MPI is installed and you pass the location of a MUMPS build to the script with ``--mumps``.
 
-* Python 3.11
+The steps are: obtain the source code, install the requirements for your operating system, then run the script.
 
-   * It's necessary to OpenSeesPy and also required to install conan with PyPI.
-* Package Manager
+Obtaining the Source Code
+*************************
 
-   * Conan 1.x (for Windows, Linux)
+The source code is obtained with `Git <https://git-scm.com/>`_. From a terminal, **cd** to the folder you want to place OpenSees in and type:
 
-      * A package build manager for C/C++ applications.
-      * Conan 2.0 and beyond have been already released but currently we don't catch up with that. Thus, you should install Conan **1.64.1**, which is the last version of Conan 1.x
+.. code-block:: bash
 
-   * Homebrew (for Mac)
+   git clone https://github.com/OpenSees/OpenSees.git
 
-* MUMPS
+This creates a folder named ``OpenSees``. To get later updates, type ``git pull`` from inside that folder.
 
-   * A parallel solver used in OpenSees
-   * This should be cloned from GitHub and built.
-   * Following procedure specifies its location with relative location and assumes mumps and opensees foldera are located in a same directory.
+If you plan on contributing code to OpenSees, first fork the repository on GitHub and then clone your fork instead, replacing ``YOUR_USER_NAME`` with your GitHub user name:
 
-* Libraries
+.. code-block:: bash
 
-   * eigen
-   * hdf5
-   * tcl (for Windows)
-   * zlib (for Windows)
-   * Intel MPI Libray (for Windows)
-   * open-mpi (for Mac, Linux)
-   * scalapack (for Mac, Linux)
-   * lapack (for Linux)
-   * Intel oneAPI Math Kernel Library (for Windows)
-   * mkl (for Linux)
+   git clone https://github.com/YOUR_USER_NAME/OpenSees.git
 
-Obtaining OpenSees Source Code
-******************************
-
-Source codes will be obtained by Git and its command is same across different OSs.
-From a terminal **cd** to the directory you want to place OpenSees. Then type the following and you'll get the source codes in the directory named ``OpenSees``.:
-
-   .. code::
-
-      git clone https://github.com/OpenSees/OpenSees.git
-
-If you plan on contributing source code to the OpenSees effort, you should fork the OpenSees repository on GitHub and clone your own fork. To clone your own fork, replace OpenSees in above with your github username.
-
-   .. code::
-
-      git clone https://github.com/YOUR_USER_NAME/OpenSees.git
-
-Once the repository is forked, you can catch up with ``OpenSees/OpenSees`` by ``Sync fork`` on GitHub. Once the repository is cloned, you can get updates on GitHub to type:
-
-   .. code::
-
-      git pull
+See :ref:`contribute` for how to keep your fork up to date and submit changes.
 
 .. note::
 
-   Most code instructions below are run from a **Terminal** application. Type **cmd** in the Windows search or **terminal** in MacOS spotlight to start the application. If you are on a Unix machine this note may cause you some amusement!
+   The commands in this chapter are typed in a terminal. On Windows use a **Command Prompt** (type **cmd** in the Windows search), not PowerShell. On macOS use the **Terminal** application.
 
-Windows 10
-**********
+Requirements and Building
+*************************
 
-Software Requirements
-^^^^^^^^^^^^^^^^^^^^^
+Select your operating system.
 
-For Windows 10 the user must have the following applications installed on their computer:
+.. tabs::
 
-* CMake
-* Git
-* Microsoft VisualStudio
-* Intel oneAPI Basic and HPC Toolkits
-* Python 3.11
-* conan 1.64.1
-* MUMPS
+   .. tab:: Windows
 
-Other applications will be installed by conan in the building section.
+      **1. Install the requirements**
 
-CMake
-=====
+      Install the following, in this order:
 
-   Install from `<https://cmake.org/download/>`_. Version 3.20 or later is recommended.
+      #. **Microsoft Visual Studio.** The free `Community Edition <https://visualstudio.microsoft.com/vs/>`_ works. In the Visual Studio Installer, select the **Desktop development with C++** workload. This provides the C/C++ compiler, CMake and Ninja.
 
-Git
-===
+      #. **Intel oneAPI toolkits.** From Intel's `oneAPI <https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html>`_ page install:
 
-   Install from `<https://gitforwindows.org/>`_.
+         * the `Base Toolkit <https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html>`_, for the **Math Kernel Library (MKL)**.
+         * the `HPC Toolkit <https://www.intel.com/content/www/us/en/developer/tools/oneapi/hpc-toolkit-download.html>`_, for the **Fortran compiler** (``ifx``) and **Intel MPI**.
 
-Microsoft Visual Studio
-=======================
+         .. warning::
 
-   `Visual Studio (Community Edition) <https://visualstudio.microsoft.com/vs/>`_ can be used. Some extensions of Visual Studio are also needed: Open Visual Studio Installer, go to Installed / More / Modify, under the Workloads tab, check Desktop development with C++ and Visual Studio extension development;
+            Install oneAPI **after** Visual Studio, and keep the Visual Studio integration enabled when asked. If they are installed in the other order, the build fails because no Fortran compiler is found.
 
-   .. warning::
+         .. note::
 
-      The very latest release of MSVC, 2022.2, does not currently work with Intel OneAPI. Install the version 2022.1 or the 2019 version of MSVC.
+            You do not need an Intel account. After pressing Download, choose **Continue as Guest**.
 
-Intel oneAPI Basic & HPC Toolkits
-=================================
+      #. **Git**, from `<https://gitforwindows.org/>`_.
 
-   Intel's `oneAPI <https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html>`_ toolkits. You need to install ``Intel oneAPI Math Kernel Library`` from `Base Toolkit <https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html>`_ and ``Intel MPI Library`` and ``Intel Fortran Comipler & Intel Fortran Compiler Classic`` from `HPC Toolkit <https://www.intel.com/content/www/us/en/developer/tools/oneapi/hpc-toolkit-download.html>`_. One advantage of installing the HPC one to obtain the Fortran compiler is that it comes with **MPI** for building and running the parallel OpenSees applications.
+      #. **Python**, from `<https://www.python.org/downloads/windows/>`_.
 
-   .. note::
+      #. **A Python virtual environment.** We strongly recommend installing Conan, and building OpenSeesPy, inside a Python virtual environment. A virtual environment is a private copy of Python with its own packages. Installing Conan into your main Python can change packages that other Python software relies on; inside a virtual environment it cannot. Using one for each project is good practice. Keep them together in a folder such as ``%USERPROFILE%\python_env``. To create one named ``opensees``:
 
-      When downloading, you do not need to sign up with Intel. After you select the Download button a new window pops up titled 'Get Your Download'. In bottom left had corner you can select the 'Continue as Guest' link to start a download without logging in.
+         .. code-block:: bat
 
-   .. warning::
+            mkdir %USERPROFILE%\python_env
+            python -m venv %USERPROFILE%\python_env\opensees
 
-      You should install these toolkits after Microsoft Visual Studio is installed and the integration with Microsoft Visual Studio should be enabled. If you reverse the order or if the install was not successfull, cmake when running below will give an error message about failing to find a fortran compiler.
+         Then activate it:
 
-Python 3.11
-===========
+         .. code-block:: bat
 
-   Install from `<https://www.python.org/downloads/windows/>`_. Python **3.12** or newer is not supported by OpenSeesPy currently. Python 3.10 or older version may work. Of course you can install from other channels, i.e. Anaconda, Microsoft Stores.
+            %USERPROFILE%\python_env\opensees\Scripts\activate.bat
 
-conan 1.x
-=========
+         Your prompt now starts with ``(opensees)``, and ``python`` and ``pip`` refer to the virtual environment. The activation only lasts for the current Command Prompt, so run the ``activate.bat`` command again in every new Command Prompt you build OpenSees from. Type ``deactivate`` to leave the environment.
 
-   Conan is used to install Eigen, HDF5, Tcl and Zlib. Type the following to install:
+         .. note::
 
-   .. code::
+            OpenSeesPy is built against the Python that is active when the build script runs, so use this same virtual environment when you run OpenSeesPy.
 
-      pip install conan<2.0
+      #. **Conan 2**, the package manager, installed with pip into the active virtual environment:
 
-MUMPS
-=====
+         .. code-block:: bat
 
-   Mumps is one of the defaults solvers used in OpenSessMP and OpenSeesMP. Like OpenSees it  must be installed using **cmake**. Open a terminal window and type the following to set the intel env variables, download and then build the MUMPS library.
+            python -m pip install conan
 
-   .. code::
+      **2. Optional: build MUMPS (for OpenSeesSP and OpenSeesMP)**
 
-      git clone https://github.com/OpenSees/mumps.git
-      cd mumps
-      mkdir build
-      cd build
-      call "C:\Program Files (x86)\Intel\oneAPI\setVars.bat" intel64 mod
-      cmake .. -Darith=d -DCMAKE_MSVC_RUNTIME_LIBRARY="MultiThreaded" -G Ninja
-      cmake --build . --config Release --parallel 4
+      MUMPS is the parallel solver used by OpenSeesSP and OpenSeesMP. Skip this step if you only need ``OpenSees`` and OpenSeesPy. Clone and build it next to the ``OpenSees`` folder:
 
-   .. note::
+      .. code-block:: bat
 
-      Environment variables set by ``"C:\Program Files (x86)\Intel\oneAPI\setVars"`` are only available in Command Prompt just after the batch file is called. That means you should call the batch file from Command Prompt and should not from Powershell.
+         git clone https://github.com/OpenSees/mumps.git
+         cd mumps
+         call "C:\Program Files (x86)\Intel\oneAPI\setvars.bat" intel64
+         cmake -S . -B build -G Ninja -Darith=d -DCMAKE_Fortran_COMPILER=ifx -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+         cmake --build build --parallel
+         cd ..
 
-Building the OpenSees Applications and Python module
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      **3. Build OpenSees**
 
-With everything installed the build process is somewhat simple! From a terminal window move to the folder that contains the OpenSees folder and issue the following:
+      From the ``OpenSees`` folder type:
 
-.. code::
+      .. code-block:: bat
 
-   mkdir build
-   cd build
-   call "C:\Program Files (x86)\Intel\oneAPI\setVars.bat" intel64 mod
-   conan install .. --build missing --settings compiler.runtime="MT"
-   cmake .. -DBLA_STATIC=ON -DMKL_LINK=static -DMKL_INTERFACE_FULL=intel_lp64 -DMUMPS_DIR="..\..\mumps\build"
-   cmake --build . --config Release --target OpenSees -j8
-   cmake --build . --config Release --target OpenSeesPy -j8
-   move ./bin/OpenSeesPy.dll ./bin/opensees.pyd
-   copy C:\Program Files (x86)\Intel\oneAPI\compiler\2024.1\bin\libiomp5md.dll ./bin/
+         makeWIN.bat
 
-When completed the executables (OpenSees, OpenSeesMP, and OpenSeesMP) and the python module (opensees.pyd) are located in the build/bin directory.
+      or, to also build OpenSeesSP and OpenSeesMP:
 
-.. note::
+      .. code-block:: bat
 
-   #. Environment variables set by ``"C:\Program Files (x86)\Intel\oneAPI\setVars"`` are only available in Command Prompt just after the batch file is called. That means you should call the batch file from Command Prompt and should not from Powershell.
+         makeWIN.bat --mumps ..\mumps\build
 
-   #. The -j option is used to compile the code in parallel. Change the **4** to how many cores is at your disposal.
+      The script sets up the Intel oneAPI environment, checks that ``conan``, ``cmake``, ``ninja`` and ``ifx`` can be found, and then builds and installs everything. It also copies ``libiomp5md.dll`` (the Intel OpenMP runtime) next to the programs, as they will not start without it.
 
-   #. The last copy is needed as the OpenSeesPy.dll module at present actually needs to load from a file named **opensees.pyd**. To import this module in a python script you can do one of 2 things:
+      The results are installed in ``%USERPROFILE%\bin\OpenSeesLatest``. The build files are in ``build\Release``.
 
-      #. If you have used pip to install openseespy, you can replace the opensees.pyd file in the site_package location with the opensees.pyd above. To find the location of this module, use the following:
+   .. tab:: macOS
 
-         .. code::
+      **1. Install the requirements**
 
-            python3
-            import opensees
-            import inspect
-            inspect.getfile(opensees)
+      #. **Xcode Command Line Tools.** These provide the C/C++ compiler (AppleClang) and Git:
 
-         You may of course want to give the existing file a new name with the **copy** command before you overwrite it just in case! You can check the version of **opensees** installed by issuing ``opensees.version()`` at the python command prompt above.
+         .. code-block:: bash
 
-      #. If you have not installed openseespy or you want to load the .pyd you built instead of the installed one you can add the path to opensees.pyd to your **PYTHONPATH** env variables. Search for **env settings** in search bar lower left. Add a line to the PYTHONPATH variable with your location of the **bin** folder. If you do this, you also need to copy the python39.dll (or the python310.dll is that is what was used INTO the bin folder). This is because of a security feature with python versions above 3.8 and the dll search path they now use.
+            xcode-select --install
 
-   #. ``libiomp5md.dll`` should be located in a same folder as ``opensees.pyd`` or you'll get ``ImportError: DLL load failed while importing opensees: The specified module could not be found.`` when importing opensees on Python.
+         If you are told they are already installed, carry on. If the compiler stops working after a macOS update, reinstall them:
 
-   #. Please note you will get a segmentation fault if you run with a different python exe than the one you build for. Look in output of **cmake ..** for the python library used.
-
-   #. **conan install .. -build missing** may fail. If it is related to a **zlib** mismatch error see below. If something else and you had installed conan before, it may be related to the version ypu are using. First try installing the latest  by issuing  *pip install conan --upgrade**. Ty the build again. If it fails (and again it does not issue a warning about a zlib mismatch) try installing the bleeding head latest using the following commands issued at a terminal
-
-      .. code::
-
-         git clone https://github.com/conan-io/conan.git conan-io
-         cd conan-io
-         pip install -e .
-
-   #. The **conan install .. --build missing** step may fail due to a **zlib mismatch**. This is due to fact that the **hdf5** and **tcl** packages used to build OpenSees both rely on **zlib** and the hdf5 group are more apt to update their package to the lastest zlib package than the tcl group. This sometimes results in the **conan** step failing. There is a fix, but it requires you do edit a file in the **tcl** package!
-
-      In your home directory there is a **.conan** folder and in that folder there are some more folders. You need to edit the file **conanfile.py** in the folder **$HOME/.conan/data/tcl/8.6.10/_/_/export**. Change line **51** to use the same zlib as the hdf5 package, currently zlib 1.2.13, i.e. line 51 should now read **self.requires("zlib/1.2.13")**. Now go back to OpenSees/build folder and try again.
-
-MacOS
-*****
-
-Software Requirements
-^^^^^^^^^^^^^^^^^^^^^
-
-For MacOS the user must have the following applications installed on their computer:
-
-* xcode command line tools
-   * AppleClang
-   * Git
-* brew
-   * cmake
-   * eigen
-   * gfortran
-   * hdf5
-   * open-mpi
-   * scalapack.
-* mumps
-
-All the applications are installed via the command line. Some of these you can skip as you may already have them installed.
-
-XCode Command Line Tools
-========================
-
-   To make sure latest Xcode Command Line Tools installed, type the following in a terminal application. It's required for AppleClang and git.
-
-   .. code::
-
-      xcode-select install
-
-   .. note::
-
-      #. If `xcode-select: error: command line tools are already installed, use "Software Update" to install updates` appears, skip because it's already installed.
-
-      #. After update of OS, XCode Command Line Tools version may have a problem. To reinstall, type:
-
-         .. code::
+         .. code-block:: bash
 
             sudo rm -rf /Library/Developer/CommandLineTools
             sudo xcode-select --install
 
-Install other dependencies via Homebrew
-=======================================
+      #. **Homebrew**, the macOS package manager, from `<https://brew.sh>`_:
 
-   You can install HomeBrew package manager with typing the following in a terminal window:
+         .. code-block:: bash
 
-   .. code::
+            /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-      /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)
+      #. **CMake, the Fortran compiler and the OpenMP library**, from Homebrew. The ``gcc`` package provides ``gfortran``:
 
-   Then, you can install dependencies via Homebrew. Again from the command line type:
+         .. code-block:: bash
 
-   .. code::
+            brew install cmake gcc libomp
 
-      brew install cmake
-      brew install eigen
-      brew install gfortran
-      brew install hdf5
-      brew install open-mpi
-      brew install scalapack
+      #. **Python.** Install it from `<https://www.python.org/downloads/macos/>`_, or use the ``python3`` that comes with the Xcode Command Line Tools. Do not use Homebrew's Python.
 
-   Eigen via **brew** is installed in ``/usr/local/include/eigen3/Eigen`` by default but ``Eigen`` should be found in ``/usr/local/include``. Then, make link by typing:
+      #. **A Python virtual environment.** We strongly recommend installing Conan, and building OpenSeesPy, inside a Python virtual environment. A virtual environment is a private copy of Python with its own packages, so nothing you install for OpenSees can break, or be broken by, other Python software on your Mac. Using one for each project is good practice. Keep them together in a folder such as ``$HOME/python_env``. To create one named ``opensees``:
 
-   .. code::
+         .. code-block:: bash
 
-      sudo ln -sf /usr/local/include/eigen3/Eigen /usr/local/include/Eigen
+            mkdir -p $HOME/python_env
+            python3 -m venv $HOME/python_env/opensees
 
-   .. note::
+         Then activate it:
 
-      The location where eigen is installed may differ. It can be ``/opt/homebrew/include/eigen3/Eigen``
+         .. code-block:: bash
 
-MUMPS
-=====
+            source $HOME/python_env/opensees/bin/activate
 
-   Mumps is one of the defaults solvers used in OpenSessMP and OpenSeesMP. Like OpenSees it  must be installed using **cmake**. Open a terminal window and type the following to set the intel env variables, download and then build the MUMPS library.
+         Your prompt now starts with ``(opensees)``, and ``python3`` and ``pip`` refer to the virtual environment. The activation only lasts for the current terminal, so run the ``source`` command again in every new terminal you build OpenSees from. Type ``deactivate`` to leave the environment.
 
-   .. code::
+         .. note::
 
-      git clone https://github.com/OpenSees/mumps.git
-      cd mumps
-      mkdir build
-      cd build
-      cmake .. -Darith=d
-      cmake --build . --config Release --parallel 4
+            OpenSeesPy is built against the Python that is active when the build script runs, so use this same virtual environment when you run OpenSeesPy.
 
-Building the OpenSees Applications and Python module
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      #. **Conan 2**, the package manager, installed with pip into the active virtual environment:
 
-With everything installed the build process is somehwat simple! Again from a terminal window:
+         .. code-block:: bash
 
-.. code::
+            python3 -m pip install conan
 
-   mkdir build
-   cd build
-   cmake .. -DMUMPS_DIR=$PWD/../../mumps/build
-   cmake --build . --target OpenSees -j8
-   cmake --build . --target OpenSeesPy -j8
-   mv ./OpenSeesPy.dylib ./opensees.so
+      **2. Optional: build MUMPS (for OpenSeesSP and OpenSeesMP)**
+
+      MUMPS is the parallel solver used by OpenSeesSP and OpenSeesMP. Skip this step if you only need ``OpenSees`` and OpenSeesPy. Install MPI and ScaLAPACK, then clone and build MUMPS next to the ``OpenSees`` folder:
+
+      .. code-block:: bash
+
+         brew install open-mpi scalapack
+         git clone https://github.com/OpenSees/mumps.git
+         cd mumps
+         cmake -S . -B build -Darith=d
+         cmake --build build --parallel
+         cd ..
+
+      **3. Build OpenSees**
+
+      From the ``OpenSees`` folder type:
+
+      .. code-block:: bash
+
+         ./makeMac.sh
+
+      or, to also build OpenSeesSP and OpenSeesMP:
+
+      .. code-block:: bash
+
+         ./makeMac.sh --mumps ../mumps/build
+
+      This builds for the architecture of your Mac using the Conan ``default`` profile, which the script creates if you don't have one. The results are installed in ``$HOME/bin/OpenSeesLatest``. The build files are in ``build``.
+
+      **Building for a specific architecture**
+
+      The ``--arch arm64`` or ``--arch x86_64`` option builds for that architecture. Use it to make an Intel (x86_64) build on an Apple Silicon Mac, or to keep builds for both architectures side by side:
+
+      .. code-block:: bash
+
+         ./makeMac.sh --arch arm64
+
+      The build files then go in ``build_<arch>`` and the results in ``$HOME/bin/OpenSeesLatest_<arch>``. This option needs a Conan profile named ``macos-arm64`` or ``macos-x86_64-gcc`` in ``~/.conan2/profiles``. For example, ``macos-arm64`` contains:
+
+      .. code-block:: ini
+
+         [settings]
+         arch=armv8
+         build_type=Release
+         compiler=apple-clang
+         compiler.cppstd=gnu17
+         compiler.libcxx=libc++
+         compiler.version=16
+         os=Macos
+         os.version=13.0
+
+         [conf]
+         tools.build:compiler_executables={"c": "clang", "cpp": "clang++", "fortran": "gfortran"}
+
+      Set ``compiler.version`` to the major version shown by ``clang --version``. The ``x86_64`` build uses gcc 15 and gfortran from an Intel (Rosetta) Homebrew install in ``/usr/local/bin``.
+
+   .. tab:: Ubuntu
+
+      **1. Install the requirements**
+
+      #. **Compilers, CMake, Python and LAPACK**, from apt:
+
+         .. code-block:: bash
+
+            sudo apt update
+            sudo apt install -y git cmake gcc g++ gfortran python3-dev python3-venv liblapack-dev
+
+      #. **A Python virtual environment.** We strongly recommend installing Conan, and building OpenSeesPy, inside a Python virtual environment. A virtual environment is a private copy of Python with its own packages. Installing Conan into the system Python can change packages that Ubuntu and other Python software rely on; inside a virtual environment it cannot. Using one for each project is good practice. Keep them together in a folder such as ``$HOME/python_env``. To create one named ``opensees``:
+
+         .. code-block:: bash
+
+            mkdir -p $HOME/python_env
+            python3 -m venv $HOME/python_env/opensees
+
+         Then activate it:
+
+         .. code-block:: bash
+
+            source $HOME/python_env/opensees/bin/activate
+
+         Your prompt now starts with ``(opensees)``, and ``python3`` and ``pip`` refer to the virtual environment. The activation only lasts for the current terminal, so run the ``source`` command again in every new terminal you build OpenSees from. Type ``deactivate`` to leave the environment.
+
+         .. note::
+
+            OpenSeesPy is built against the Python that is active when the build script runs, so use this same virtual environment when you run OpenSeesPy.
+
+      #. **Conan 2**, the package manager, installed with pip into the active virtual environment:
+
+         .. code-block:: bash
+
+            python3 -m pip install conan
+
+      **2. Optional: build MUMPS (for OpenSeesSP and OpenSeesMP)**
+
+      MUMPS is the parallel solver used by OpenSeesSP and OpenSeesMP. Skip this step if you only need ``OpenSees`` and OpenSeesPy. Install MPI and ScaLAPACK, then clone and build MUMPS next to the ``OpenSees`` folder:
+
+      .. code-block:: bash
+
+         sudo apt install -y libopenmpi-dev libscalapack-openmpi-dev
+         git clone https://github.com/OpenSees/mumps.git
+         cd mumps
+         cmake -S . -B build -Darith=d
+         cmake --build build --parallel
+         cd ..
+
+      **3. Build OpenSees**
+
+      From the ``OpenSees`` folder type:
+
+      .. code-block:: bash
+
+         ./makeUbuntu.sh
+
+      or, to also build OpenSeesSP and OpenSeesMP:
+
+      .. code-block:: bash
+
+         ./makeUbuntu.sh --mumps ../mumps/build
+
+      The results are installed in ``$HOME/bin/OpenSees``. The build files are in ``build``.
+
+Script Options
+**************
+
+All three scripts take the same options:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Option
+     - Description
+   * - ``--mumps <dir>``
+     - The MUMPS build folder. Required, together with MPI, to build OpenSeesSP and OpenSeesMP.
+   * - ``--prefix <dir>``
+     - The folder to install into. The default is shown in the tab for your operating system.
+   * - ``--jobs <n>``
+     - The number of files to compile at the same time. The default is the number of cores on your computer.
+   * - ``--no-clean``
+     - Keep the existing build folder. By default it is deleted and everything is rebuilt. Use this option after changing source code to recompile only what changed.
+   * - ``--arch <arm64|x86_64>``
+     - macOS only. Build for the given architecture (see the macOS tab).
+   * - ``-h``, ``--help``
+     - List the options.
+
+Using What You Built
+********************
+
+Unless you gave a different folder with ``--prefix``, the scripts install into:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Operating system
+     - Install folder
+   * - Windows
+     - ``%USERPROFILE%\bin\OpenSeesLatest``
+   * - macOS
+     - ``$HOME/bin/OpenSeesLatest`` (``$HOME/bin/OpenSeesLatest_<arch>`` with ``--arch``)
+   * - Ubuntu
+     - ``$HOME/bin/OpenSees``
+
+The install folder contains:
+
+.. code-block:: none
+
+   bin/
+      OpenSees            Tcl interpreter (OpenSees.exe on Windows)
+      OpenSeesSP          if built with --mumps
+      OpenSeesMP          if built with --mumps
+      opensees.so         Python module (opensees.pyd on Windows)
+      libiomp5md.dll      Windows only
+   library/
+      init.tcl            Tcl startup file
+
+Keep the ``bin`` and ``library`` folders together. ``OpenSees`` looks for ``library`` next to ``bin`` when it starts.
+
+**Tcl:** run ``bin/OpenSees model.tcl``, or add the ``bin`` folder to your ``PATH`` as described in :doc:`../user/install`.
+
+**Python:** OpenSeesPy is imported as ``opensees``. To use the module you built, activate the virtual environment you built it with, then add the ``bin`` folder to the ``PYTHONPATH`` environment variable. On macOS and Linux:
+
+.. code-block:: bash
+
+   source $HOME/python_env/opensees/bin/activate
+   export PYTHONPATH=$HOME/bin/OpenSeesLatest/bin:$PYTHONPATH
+   python3 -c "import opensees; print(opensees.version())"
+
+On Windows, add the ``bin`` folder to ``PYTHONPATH`` in **Edit the system environment variables**.
 
 .. warning::
-   #. The -j option is used to compile the code in parallel. Change the **8** to how many cores is at your disposal.
 
-   #. Pre-installed python in ``/usr/bin`` may have problem especially on Apple Silicon Mac. It would be better to install ``python@3.11`` via brew. It will be installed in ``/usr/local/bin`` and called by ``python3.11``.
+   The module only works with the Python it was built against. Using any other Python causes an import error or a crash. The ``cmake`` output near the start of the build shows which Python was used.
 
-   #. ``cmake --build . --target OpenSeesPy`` yields ``OpenSeesPy.dylib`` as its target and this is exactly a python module. However, it can't be loaded from Python unless it's renamed to **opensees.so**.
-      To import this module in your code, you have two options to do: 1. replacing a file of openseespy.opensees which is installed by pip3 and 2. set an environment variable ``$PYTHONPATH``.
+To use your build in place of an installed ``openseespy`` package instead, find the module the package uses:
 
-      #. If you have used pip3 to install openseespy, you can replace the opensees.so file in the site_package location with the opensees.so above. To find the location of this module, use the following:
+.. code-block:: python
 
-         .. code::
+   import opensees, inspect
+   print(inspect.getfile(opensees))
 
-            python3
-            import opensees
-            import inspect
-            inspect.getfile(opensees)
+Rename that file to keep it as a backup, then copy your ``opensees.so`` (or ``opensees.pyd``) into the same folder.
 
-         You may of course want to give the existing file a new name with the **mv** command. You can check the version of **opensees** installed by issuing ``opensees.version()`` at the python command prompt above.
+What the Scripts Do
+*******************
 
-      #. If you have not installed openseespy or you want to load the .so you built instead of the installed one you can add the path to opensees.so to your **PYTHONPATH** env variables with ``export PYTHONPATH=$PWD`` or ``PYTHONPATH=$PWD:$PYTHONPATH`` depending on if PYTHONPATH exists when you type **env** in the terminal. NOTE: Using $PWD assumes you are in the directory containing the lib file, other put in the full path to the directory.
+You don't need this section to build OpenSees. It is for developers who want to run the steps by hand or change them. Leaving out the platform-specific settings, each script runs:
 
-   #. Finally plase note you will get a segmentation fault if you run with a different python exe than the one you build for. Look in output of **cmake ..** for the python library used.
+.. code-block:: bash
 
-Ubuntu
-******
+   # 1. download and build the third-party libraries, and write a CMake toolchain file
+   conan install . --output-folder=build --build=missing -s build_type=Release
 
-Software Requirements
-^^^^^^^^^^^^^^^^^^^^^
+   # 2. configure (add -DMUMPS_DIR=<absolute path> for OpenSeesSP & OpenSeesMP)
+   cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+         -DCMAKE_TOOLCHAIN_FILE=build/build/Release/generators/conan_toolchain.cmake
 
-Needed Applications and Libraries
-=================================
+   # 3. compile
+   cmake --build build --parallel
+   cmake --build build --target OpenSeesPy --parallel
 
-   For Ubuntu, the user must have a number of packages installed on their system. These can be installed following commands issued in a terminal window.
+   # 4. install
+   cmake --install build --prefix $HOME/bin/OpenSeesLatest
 
-   .. code::
+``makeWIN.bat`` uses ``build\Release`` as its build folder and also passes the Ninja generator, the ``ifx`` Fortran compiler and the static MKL settings. Read the script for the details.
 
-      sudo apt-get update
-      sudo apt install -y cmake
-      sudo apt install -y gcc g++ gfortran
-      sudo apt install -y python3-pip
-      sudo apt install -y liblapack-dev
-      sudo apt install -y libopenmpi-dev
-      sudo apt install -y libmkl-rt
-      sudo apt install -y libmkl-blacs-openmpi-lp64
-      sudo apt install -y libscalapack-openmpi-dev
+After the first build, you can recompile a single program from the build folder you already have. For example:
 
-Conan 1.x
-=========
+.. code-block:: bash
 
-   Conan is used to install Eigen, HDF5, Tcl and Zlib. Type the following to install:
+   cmake --build build --target OpenSees --parallel
 
-   .. code::
+Troubleshooting
+***************
 
-      pip install conan<2.0
+* **conan profile not found.** The scripts create the ``default`` Conan profile if it is missing. The macOS ``--arch`` option needs the profiles described in the macOS tab.
 
-Building the OpenSees Applications and Python module
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* **Compatibility with CMake < 3.5 has been removed.** Some Conan recipes are too old for CMake 4. The scripts set ``CMAKE_ARGS=-DCMAKE_POLICY_VERSION_MINIMUM=3.5`` to allow them. If you run ``conan install`` by hand, set the same environment variable first.
 
-With everything installed the build process is somewhat simple! Again from a terminal window enter the following commands:
+* **No Fortran compiler found (Windows).** Intel oneAPI was installed before Visual Studio, or without the Visual Studio integration. Reinstall oneAPI.
 
-   .. code::
+* **"DLL load failed" when importing opensees (Windows).** ``libiomp5md.dll`` must be in the same folder as ``opensees.pyd``. The script copies it there, so this usually means the module was copied somewhere else without it.
 
-      mkdir build
-      cd build
-      $HOME/.local/bin/conan install .. --build missing
-      cmake ..
-      cmake --build . --target OpenSees -j8
-      cmake --build . --target OpenSeesPy -j8
-      mv ./lib/OpenSeesPy.so ./opensees.so
+* **Compile errors in nataf_gsa (macOS).** The OpenMP library is missing. Install it with ``brew install libomp``.
 
-.. note::
-
-   #. If you have more than **4** cores available, you can use the extra cores by changing the **4** value!
-
-.. warning::
-
-   #. This last copy is needed as the OpenSeesPy.dylib module at present actually needs to load from a file named **opensees.so** (go figure). Also to import this module now in your code you can do one of 2 things:
-
-      #. If you have used pip3 to install openseespy, you can replace the opensees.so file in the site_package location with the opensees.so above. To find the location of this module, use the following:
-
-         .. code::
-
-            python3
-            import opensees
-            import inspect
-            inspect.getfile(opensees)
-
-         You may of course want to give the existing file a new name with the **mv** command. You can check the version of **opensees** installed by issuing ``opensees.version()`` at the python command prompt above.
-
-      #. If you have not installed openseespy or you want to load the .so you built instead of the installed one you can add the path to opensees.so to your **PYTHONPATH** env variables with export PYTHONPATH=$PWD or PYTHONPATH=$PWD:$PYTHONPATH depending on if PYTHONPATH exists when you type **env** in the terminal. NOTE: Using $PWD assumes you are in the directory containg the lib file.
-
-   #. Finally please note you will get a segmentation fault if you run with a different python exe than the one you build with. Look in output of **cmake ..** for the python library used.
-
-   #. The **conan install .. --build missing** step may fail. This is due to fact that the **hdf5** and **tcl** packages used to build OpenSees both rely on **zlib** and the hdf5 group are more apt to update their package to the lastest zlib package than the tcl group. This sometimes results in the **conan** step failing. There is a fix, but it requires you do edit a file in the **tcl** package!
-
-      In your home directory there is a **.conan** folder and in that folder there are some more folders. You need to edit the file **conanfile.py** in the folder **$HOME/.conan/data/tcl/8.6.10/_/_/export**. Change line **51** to use the same zlib as the hdf5 package, currently zlib 1.2.13, i.e. self.requires("zlib/1.2.13"). Now go back to OpenSees/build folder and try again.
+* **Python crashes or cannot import opensees.** The module is being loaded by a different Python from the one it was built against. See the warning in `Using What You Built`_.

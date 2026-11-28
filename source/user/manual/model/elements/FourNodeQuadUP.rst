@@ -5,7 +5,17 @@ FourNodeQuadUP Element
 
 This command constructs a four-node plane-strain quadrilateral element for coupled solid-fluid (u-p) analysis of saturated porous media based on Biot theory. Each node has two solid displacement DOFs and one pore-pressure DOF. Use with ``-ndm 2 -ndf 3``. The registered command name is ``quadUP``.
 
-.. function:: element quadUP $eleTag $iNode $jNode $kNode $lNode $thick $matTag $bulk $fmass $hPerm $vPerm <$b1 $b2 $t>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element quadUP $eleTag $iNode $jNode $kNode $lNode $thick $matTag $bulk $fmass $hPerm $vPerm <$b1 $b2 $t>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('quadUP', eleTag, iNode, jNode, kNode, lNode, thick, matTag, bulk, fmass, hPerm, vPerm, <b1, b2, t>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

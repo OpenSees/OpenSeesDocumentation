@@ -1,52 +1,57 @@
 .. _gmshRecorder:
 
 GMSH Recorder
-^^^^^^^^^^^^^
+*************
 
+This command is used to construct a GMSH recorder, a *whole model* recorder that writes the geometry of the model, along with selected responses, in the ``.msh`` file format (legacy version 2), for visualization with the `gmsh <https://gmsh.info/>`_ program. The recorder can be used in parallel models (both OpenSeesMP and OpenSeesSP).
 
-The GMSH recorder type is a *whole model* recorder, that is it is meant to record all the model geometry and metadata along with selecetd response quantities. The output of this recorder is in the ``.msh`` file format (legacy version 2) which can be visualized with the `gmsh <https://gmsh.info/>`_ program. This recorder is enabled for use in parallel model (both OpenSeesMP and OpenSeesSP works).
+.. tabs::
 
-.. function:: recorder gmsh $fileBaseName $respType
-   :noindex:
+   .. tab:: Tcl
 
-.. csv-table:: 
+      .. function:: recorder gmsh $fileBaseName $respType1 $respType2 ... <eigen $numModes> <-precision $nSD> <eleResponse $arg1 $arg2 ...>
+         :noindex:
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.recorder('gmsh', fileBaseName, *respTypes, 'eigen', numModes, '-precision', nSD, 'eleResponse', *args)
+
+.. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $fileBaseName, |string|, base-name of file to which output is sent (see note 1)
-
-   $respType, |string|,  a string indicating response requested
+   $fileBaseName, |string|, base name of the files to which output is sent (see note 1)
+   $respType, |string|, "nodal response to record: **disp**, **vel**, **accel**, **incrDisp**, **reaction**, **pressure**, **unbalancedLoad** or **mass**"
+   $numModes, |integer|, record the first **numModes** mode shapes (after an **eigen** command)
+   $nSD, |integer|, number of significant digits written (optional)
+   $arg1 $arg2 ..., |list|, "element response to record, passed to the elements in the same way as for the :ref:`elementRecorder`"
 
 .. note::
 
-   1. This recorder writes several files readable by gmsh. The files are named using the convention be name ``$fileBaseName.$respType.$rank.msh`` where ``$rank`` is the MPI rank of current processor (always 0 in sequential mode, differs in parallel mode). The mesh information is always outputted (during the first write operation only, typically the first time-step) and stored in the file with name: ``$fileBaseName.mesh.$rank.msh``.
-   
-
-   2. The valid strings for respType are:
-
-   .. code:: none
-
-      disp
-      vel
-      accel
-      partition
-      eleResponse
-
-   Note the response type ``partition`` is unique to this recorder type and it contains information on the partition each element was assigned (useful in parallel processing to check model partitioning).
-
-   3. | The function returns a value:   
-      | SUCCESS: **>0** an integer tag that can be used as a handle to remove a recorder with the :ref:`remove` command.
-      | FAILURE: **-1** recorder command failed (read the log)
-   
+   #. The recorder writes several files, named ``$fileBaseName.$respType.$rank.msh``, where **$rank** is the MPI rank of the processor (always 0 in a sequential analysis). The mesh is written once, the first time the recorder writes, to the file ``$fileBaseName.mesh.$rank.msh``.
+   #. **eleResponse** takes all the arguments that follow it, so it must be the last option.
+   #. The type can also be given as **GMSH** in Tcl.
 
 .. admonition:: Example:
 
-   The following examples demonstrate the use of the gmsh recorder command to store displacement results
+   The following example records the displacements of the model.
 
-   .. code:: tcl
-   
-     recorder gmsh results disp
+   .. tabs::
 
-   Execution results in the files ``results.mesh.0.msh`` (where mesh info is stored) and ``results.disp.0.msh`` (where displacement response at each node are stored). In gmsh, open first the `mesh` file and then merge the `disp` file into the current model to generate a post-processing view. 
+      .. tab:: Tcl
 
-Code developed by: |jaabell| based on code by |mhscott|, |zhuminjie| and |fmk|.
+         .. code-block:: tcl
+
+            recorder gmsh results disp
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.recorder('gmsh', 'results', 'disp')
+
+   The analysis writes the files ``results.mesh.0.msh``, which holds the mesh, and ``results.disp.0.msh``, which holds the nodal displacements. In gmsh, first open the ``mesh`` file, then merge the ``disp`` file into it to create a post-processing view.
+
+Code Developed by: |jaabell| based on code by |mhscott|, |zhuminjie| and |fmk|.

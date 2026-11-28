@@ -5,7 +5,17 @@ TripleFrictionPendulum Element
 
 This command constructs a triple friction pendulum bearing element using the series model of Dao et al. (2013). Three friction model objects define sliding behavior at the three active interfaces; four :ref:`uniaxialMaterial` objects define axial and rotational behavior. For the original geometry-based TFP element see :ref:`TripleFrictionPendulumBearing`. For heating effects see :ref:`TripleFrictionPendulumX`.
 
-.. function:: element TripleFrictionPendulum $eleTag $iNode $jNode $frnMdl1 $frnMdl2 $frnMdl3 $matP $matT $matMy $matMz $L1 $L2 $L3 $Ubar1 $Ubar2 $Ubar3 $W $Uy $Kvt $minFv $tol
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element TripleFrictionPendulum $eleTag $iNode $jNode $frnMdl1 $frnMdl2 $frnMdl3 $matP $matT $matMy $matMz $L1 $L2 $L3 $Ubar1 $Ubar2 $Ubar3 $W $Uy $Kvt $minFv $tol
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('TripleFrictionPendulum', eleTag, iNode, jNode, frnMdl1, frnMdl2, frnMdl3, matP, matT, matMy, matMz, L1, L2, L3, Ubar1, Ubar2, Ubar3, W, Uy, Kvt, minFv, tol)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

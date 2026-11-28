@@ -46,7 +46,18 @@ which shows that :eq:`eq_2` actually imposes an iso-stress condition on each sum
    :label: eq_6
 
 
-.. function:: nDMaterial Series3D $matTag    $tag1 $tag2 ... $tagN   <-weights $w1 $w2 ... $wN> <-maxIter $maxIter> <-relTol $relTol> <-absTol $absTol> <-verbose>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: nDMaterial Series3D $matTag $tag1 $tag2 ... $tagN <-weights $w1 $w2 ... $wN> <-maxIter $maxIter> <-relTol $relTol> <-absTol $absTol> <-verbose>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('Series3D', matTag, tag1, tag2, ..., tagN, <'-weights', w1, w2, ..., wN>, <'-maxIter', maxIter>, <'-relTol', relTol>, <'-absTol', absTol>, <'-verbose'>)
+
 
 
 
@@ -83,6 +94,7 @@ Usage Notes
 
    | A simple example to validate the Series3D material. First material is twice as stiff as the second one. All weights are assumed equal to 1.
    | The expected results are:
+
    * equal stress 
    * additive strain
    * strain in the soft material twice as large as the strain in the stiff material

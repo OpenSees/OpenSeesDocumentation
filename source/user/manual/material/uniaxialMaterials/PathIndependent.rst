@@ -5,7 +5,17 @@ PathIndependent Material Wrapper
 
 This command is used to construct a PathIndependent uniaxial material wrapper. The wrapper does not call commitState() on the wrapped material, so the stress-strain response is path-independent: the response depends only on the current strain, not on the loading history.
 
-.. function:: uniaxialMaterial PathIndependent $matTag $otherTag
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial PathIndependent $matTag $otherTag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('PathIndependent', matTag, otherTag)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

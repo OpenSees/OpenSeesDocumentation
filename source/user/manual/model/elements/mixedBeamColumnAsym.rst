@@ -1,16 +1,26 @@
 .. _mixedBeamColumnAsym:
 
 Mixed Beam Element (Asymmetric Sections)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 This command is used to construct a **MixedBeamColumnAsym3d** element object, which is suitable for modeling flexural, flexural-torsionl and torsional buckling of members with asymmetric section such as angles and tees. It can also be used to model members with doublely-symmetric sections. The corotational total Lagrangian method is used to capture the axial-flexural-torsional interaction behavior, while the fiber section method is used for modeling material nonlinearity. The fibers and coordinates of the shear center should be defined with respect to the principal axes of the section. This element can represent a nonlinear curvature field within the element. Note that warping is not considered in this element.
 
 For more information about the element formulation, please refer to the references at the end of this page.
 
-**TCL ELEMENT COMMAND**
-
 For 3D problems:
 
-.. function:: element mixedBeamColumnAsym $eleTag $iNode $jNode $numIntgrPts $secTag $transfTag <-shearCenter $y0 $z0> <-integration integrType>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element mixedBeamColumnAsym $eleTag $iNode $jNode $numIntgrPts $secTag $transfTag <-shearCenter $y0 $z0> <-integration $integrType> <-mass $massDens> <-doRayleigh $rFlag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('mixedBeamColumnAsym', eleTag, iNode, jNode, transfTag, integrTag, <'-shearCenter', y0, z0>, <'-mass', massDens>, <'-doRayleigh', rFlag>)
+
+**Tcl arguments**
 
 The required arguments are:
 
@@ -34,6 +44,10 @@ The optional arguments are:
    "", $y0  $z0,	|float|,  coordinates of the shear center S w.r.t. the centroid C and the principal axes (Fig. 1) (default y0=z0=0.0)
    -integration, "", "",	  used to select integration type
    "", integrType,	|string|, "numerical integration type, options are Lobatto, Legendre, Radau, NewtonCotes, Trapzoidal (default = Lobatto)"
+   -mass, "", "",	  "element mass per unit length (optional: default = 0.0)"
+   "", $massDens,	|float|,  mass per unit length
+   -doRayleigh, "", "",	  "Rayleigh damping flag (optional)"
+   "", $rFlag,	|integer|,  "0 for no Rayleigh damping, 1 to include it (default = 1)"
 
 .. figure:: dispBeamColumnAsym_Fig1.jpg
 	:align: center
@@ -42,11 +56,7 @@ The optional arguments are:
 
 	Fig. 1: Coordinate systems for members with asymmetric sections (CC': centroidal axis, SS': shear center axis)
 
-**PYTHON ELEMENT COMMAND**
-
-For 3D problems:
-
-.. function:: element  ('mixedBeamColumnAsym', $eleTag, $iNode, $jNode, $transfTag, $integrTag, '-shearCenter', $y0, $z0)
+**Python arguments**
 
 The required arguments are:
 
@@ -271,4 +281,4 @@ NOTES:
 
 #. Du, X., & Hajjar, J. F. (2021). Three-dimensional nonlinear mixed 6-DOF beam element for thin-walled members. Thin-Walled Structures, 164, 107817.
 
-Code developed by: `Xinlong Du <https://github.com/dxl9838/>`_ |dxl| (Northeastern University).
+Code developed by: `Xinlong Du <https://github.com/dxl9838/>`__ (Northeastern University).

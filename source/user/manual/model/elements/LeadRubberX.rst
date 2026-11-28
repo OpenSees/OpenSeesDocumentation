@@ -5,7 +5,17 @@ LeadRubberX Element
 
 This command constructs a three-dimensional lead-rubber bearing element extending :ref:`ElastomericX` with strength degradation in the lead core due to heating. Use with ``-ndm 3 -ndf 6``.
 
-.. function:: element LeadRubberX $eleTag $Nd1 $Nd2 $Fy $alpha $Gr $Kbulk $D1 $D2 $ts $tr $n <$x1 $x2 $x3 $y1 $y2 $y3> <$kc> <$PhiM> <$ac> <$sDratio> <$m> <$cd> <$tc> <$qL> <$cL> <$kS> <$aS> <$tag1> <$tag2> <$tag3> <$tag4> <$tag5>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element LeadRubberX $eleTag $Nd1 $Nd2 $Fy $alpha $Gr $Kbulk $D1 $D2 $ts $tr $n <$x1 $x2 $x3 $y1 $y2 $y3> <$kc> <$PhiM> <$ac> <$sDratio> <$m> <$cd> <$tc> <$qL> <$cL> <$kS> <$aS> <$tag1> <$tag2> <$tag3> <$tag4> <$tag5>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('LeadRubberX', eleTag, Nd1, Nd2, Fy, alpha, Gr, Kbulk, D1, D2, ts, tr, n, <x1, x2, x3, y1, y2, y3>, <kc>, <PhiM>, <ac>, <sDratio>, <m>, <cd>, <tc>, <qL>, <cL>, <kS>, <aS>, <tag1>, <tag2>, <tag3>, <tag4>, <tag5>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

@@ -5,13 +5,31 @@ Beam With Hinges Element
 
 This command constructs a force-based beam-column element with plastic hinges at the ends using modified Gauss-Radau integration. The command name in OpenSees is ``beamWithHinges``. The element interior is elastic; nonlinear behavior is concentrated in user-defined hinge sections at ends I and J.
 
-For 2D (``ndm=2``, ``ndf=3``):
+.. tabs::
 
-.. function:: element beamWithHinges $eleTag $iNode $jNode $secTagI $LpI $secTagJ $LpJ $E $A $Iz $transfTag <-mass $massDens> <-iter $maxIters $tol> <-subdivide $numSub $subFac>
+   .. tab:: Tcl
 
-For 3D (``ndm=3``, ``ndf=6``):
+      For 2D (``ndm=2``, ``ndf=3``):
 
-.. function:: element beamWithHinges $eleTag $iNode $jNode $secTagI $LpI $secTagJ $LpJ $E $A $Iz $Iy $G $J $transfTag <-mass $massDens> <-iter $maxIters $tol> <-subdivide $numSub $subFac>
+      .. function:: element beamWithHinges $eleTag $iNode $jNode $secTagI $LpI $secTagJ $LpJ $E $A $Iz $transfTag <-mass $massDens> <-iter $maxIters $tol> <-subdivide $numSub $subFac>
+
+      For 3D (``ndm=3``, ``ndf=6``):
+
+      .. function:: element beamWithHinges $eleTag $iNode $jNode $secTagI $LpI $secTagJ $LpJ $E $A $Iz $Iy $G $J $transfTag <-mass $massDens> <-iter $maxIters $tol> <-subdivide $numSub $subFac>
+
+   .. tab:: Python
+
+      For 2D (``ndm=2``, ``ndf=3``):
+
+      .. code-block:: python
+
+         ops.element('beamWithHinges', eleTag, iNode, jNode, secTagI, LpI, secTagJ, LpJ, E, A, Iz, transfTag, <'-mass', massDens>, <'-iter', maxIters, tol>, <'-subdivide', numSub, subFac>)
+
+      For 3D (``ndm=3``, ``ndf=6``):
+
+      .. code-block:: python
+
+         ops.element('beamWithHinges', eleTag, iNode, jNode, secTagI, LpI, secTagJ, LpJ, E, A, Iz, Iy, G, J, transfTag, <'-mass', massDens>, <'-iter', maxIters, tol>, <'-subdivide', numSub, subFac>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

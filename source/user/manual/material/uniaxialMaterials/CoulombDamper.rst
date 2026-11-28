@@ -5,7 +5,17 @@ CoulombDamper Material
 
 This command is used to construct the uniaxial CoulombDamper material producing elastic stiffness and friction force.
 
-.. function:: uniaxialMaterial CoulombDamper $matTag $Tangent $FrictionFoce -tol $tol -numFlipped $numFlipped -reduceFc -dampOutTangent $dampOutTangent
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial CoulombDamper $matTag $Tangent $FrictionFoce -tol $tol -numFlipped $numFlipped -reduceFc -dampOutTangent $dampOutTangent
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('CoulombDamper', matTag, Tangent, FrictionFoce, '-tol', tol, '-numFlipped', numFlipped, '-reduceFc', '-dampOutTangent', dampOutTangent)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"

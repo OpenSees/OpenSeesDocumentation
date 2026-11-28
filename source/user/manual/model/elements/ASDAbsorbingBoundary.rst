@@ -11,8 +11,23 @@ ASDAbsorbingBoundary Element (2D and 3D)
 | The ASDAbsorbingBoundary2D is a 4-node quadrilateral element, while the ASDAbsorbingBoundary3D is a 8-node hexaedron element.
 | This elements can be used as an extra layer at the boundaries of a soil domain to avoid wave reflections which typically arise with fixed boundaries.
 
-.. function:: element ASDAbsorbingBoundary2D $tag $n1 $n2 $n3 $n4 $G $v $rho $thickness $btype <-fx $tsxTag> <-fy $tsyTag>
-.. function:: element ASDAbsorbingBoundary3D $tag $n1 $n2 $n3 $n4 $n5 $n6 $n7 $n8 $G $v $rho $btype <-fx $tsxTag> <-fy $tsyTag> <-fz $tszTag>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element ASDAbsorbingBoundary2D $tag $n1 $n2 $n3 $n4 $G $v $rho $thickness $btype <-fx $tsxTag> <-fy $tsyTag>
+
+      .. function:: element ASDAbsorbingBoundary3D $tag $n1 $n2 $n3 $n4 $n5 $n6 $n7 $n8 $G $v $rho $btype <-fx $tsxTag> <-fy $tsyTag> <-fz $tszTag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('ASDAbsorbingBoundary2D', tag, n1, n2, n3, n4, G, v, rho, thickness, btype, <'-fx', tsxTag>, <'-fy', tsyTag>)
+
+      .. code-block:: python
+
+         ops.element('ASDAbsorbingBoundary3D', tag, n1, n2, n3, n4, n5, n6, n7, n8, G, v, rho, btype, <'-fx', tsxTag>, <'-fy', tsyTag>, <'-fz', tszTag>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -257,4 +272,4 @@ Usage Notes
 
 Code Developed by: **Massimo Petracca** at ASDEA Software, Italy.
 
-.. [Nielsen2006] | Nielsen, Andreas H. "Absorbing boundary conditions for seismic analysis in ABAQUS." ABAQUS users’ conference. 2006.. (`Link to article <https://www.researchgate.net/profile/Sahand-Jabini-Asli-2/post/How_can_i_define_Absorbing_boundary_in_ABAQUS_EXPLICIT2/attachment/59d634b679197b80779925d8/AS%3A380916271730688%401467828924106/download/architecture_absorbing_auc06_babtie.pdf>`_)
+.. [Nielsen2006] | Nielsen, Andreas H. "Absorbing boundary conditions for seismic analysis in ABAQUS." ABAQUS users’ conference. 2006.. (`Link to article <https://www.researchgate.net/profile/Sahand-Jabini-Asli-2/post/How_can_i_define_Absorbing_boundary_in_ABAQUS_EXPLICIT2/attachment/59d634b679197b80779925d8/AS%3A380916271730688%401467828924106/download/architecture_absorbing_auc06_babtie.pdf>`__)

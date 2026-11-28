@@ -1,48 +1,61 @@
 .. _RelativeNormUnbalance:
 
-Relative Norm Unbalance
------------------------
+RelativeNormUnbalance Test
+**************************
 
-This command is used to construct a convergence test which uses the norms of the right hand side of the matrix equation, i.e. :math:`b` vector in :math:`Ax=b`, to determine if convergence has been reached. It uses the ratio of the current norm to the first norm, i.e. :math:`\frac{\sqrt({b_i}^T{b_i})}{\sqrt({b_1}^T{b_1})}. What the right-hand-side of the matrix equation is depends on integrator and constraint handler chosen. Usually, though not always, it is equal to the unbalanced forces in the system. The command to create a RelativeNormUnbalance test is the following:
+.. tabs::
 
-.. function:: test RelativeNormUnbalance $tol $iter <$pFlag> <$nType>
+   .. tab:: Tcl
+
+      .. function:: test RelativeNormUnbalance $tol $iter <$pFlag> <$nType>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.test('RelativeNormUnbalance', tol, iter, pFlag, nType)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $tol, |float|, the tolerance criteria used to check for convergence
-   $iter, |integer|, the max number of iterations to check before returning failure condition
-   $pFlag, |integer|, " | print flag (optional: default is 0) valid options:
-    | 0 print nothing
-    | 1 print information on norms each time test() is invoked
-    | 2 print information on norms and number of iterations at end of successful test
-    | 4 at each step it will print the norms and also the <math>\Delta U</math> and <math>R(U)</math> vectors.
-    | 5 if it fails to converge at end of $numIter it will print an error message BUT RETURN A SUCCESSFUL test."
-    $nType, |integer|, "type of norm (optional: default is 2 (0 = max-norm 1 = 1-norm 2 = 2-norm ...))"
+   $tol, |float|, tolerance used to check for convergence
+   $iter, |integer|, maximum number of iterations before the step fails
+   $pFlag, |integer|, "| print flag (optional: default = 0):
+   | **0** print nothing
+   | **1** print the norms at each iteration
+   | **2** print the norms and number of iterations at the end of a successful step
+   | **4** print the norms, and the :math:`\Delta \mathbf{U}` and :math:`\mathbf{R}(\mathbf{U})` vectors, at each iteration
+   | **5** if the step fails to converge in **$iter** iterations, print a warning BUT RETURN SUCCESS
+   | **6** as 2 and 5 together"
+   $nType, |integer|, "type of norm: **0** max-norm, **1** 1-norm, **2** 2-norm, ... (optional: default = 2)"
+
+
+.. rubric:: Discussion
+
+This command is used to construct a convergence test that uses the ratio of the current norm of the right-hand side of the matrix equation, :math:`\mathbf{b}`, to its norm at the first iteration: the step has converged when :math:`\left\| \mathbf{b}_i \right\| / \left\| \mathbf{b}_1 \right\| \le tol`. What the right-hand side :math:`\mathbf{b}` and the solution :math:`\mathbf{x}` are depends on the integrator and constraint handler. Usually, though not always, :math:`\mathbf{b}` is the unbalanced force and :math:`\mathbf{x}` the displacement increment.
 
 .. note::
 
-   The convergence test compares the current norm of the unbalance with the norm of the first step to determine if convergence has been achieved. As a consequence it will always take at least two steps to achieve convergence.
-
-   If numerically the solution has a very small unbalance at the first step, this may mean that the test may never indicate success even though the solution had indeed converged to a solution. This is because machine precision and numerical round-off limit how small the unbalance can become.
-
+   #. As the norm is compared with that of the first iteration, at least two iterations are always needed to converge.
+   #. If the unbalance is already very small at the first iteration, the test may never be satisfied, even though the solution has converged, as machine precision limits how small the unbalance can become.
 
 .. admonition:: Example:
 
-   The following examples demonstrate the command to create a RelativeNormUnbalance test which allows 10 iterations till failure with a 2-norm in the :math:`b` vector, i.e. :math:`\sqrt(b^T b)` of **1.0e-2**.
+   The following example creates a RelativeNormUnbalance test with a tolerance of **1.0e-6** and a maximum of **10** iterations.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: tcl
+      .. tab:: Tcl
 
-      test RelativeNormUnbalance 1.0e-2  10 2
+         .. code-block:: tcl
 
-   2. **Python Code**
+            test RelativeNormUnbalance 1.0e-6 10
 
-   .. code-block:: python
+      .. tab:: Python
 
-      test('RelativeNormUnbalance', 1.0e-2, 10, 2)
+         .. code-block:: python
 
+            ops.test('RelativeNormUnbalance', 1.0e-6, 10)
 
 Code Developed by: |fmk|

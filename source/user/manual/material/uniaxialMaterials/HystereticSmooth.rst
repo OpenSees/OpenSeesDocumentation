@@ -3,9 +3,19 @@
 HystereticSmooth Material (Smooth hysteretic material)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This command is used to construct the uniaxial HystereticSmooth material producing smooth hysteretic loops with hardening-softening behavior. It implements the "Exponential Material" formulated by Vaiana et al. [VaianaEtAl2018]_ based on an exponential formulation of the tangent stiffness.
+This command is used to construct the uniaxial HystereticSmooth material producing smooth hysteretic loops with hardening-softening behavior. It implements the "Exponential Material" formulated by Vaiana et al. [#VaianaEtAl2018]_ based on an exponential formulation of the tangent stiffness.
 
-.. function:: uniaxialMaterial HystereticSmooth $matTag $ka $kb $fbar $beta <-alpha>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial HystereticSmooth $matTag $ka $kb $fbar $beta <-alpha>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('HystereticSmooth', matTag, ka, kb, fbar, beta, <'-alpha'>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -24,7 +34,7 @@ This command is used to construct the uniaxial HystereticSmooth material produci
    
    The HystereticSmooth material provides the response sensitivity for reliability and parametric analysis. Possible calls for the parameters are 'ka', 'kb', 'fbar' and 'beta'.
    
-The equations describing HystereticSmooth behavior are described in [VaianaEtAl2018]_. Only minor changes have been made in its implementation for OpenSees.
+The equations describing HystereticSmooth behavior are described in [#VaianaEtAl2018]_. Only minor changes have been made in its implementation for OpenSees.
 
 The model may reproduce either force-displacement or stress-strain relationships and behaves as a sort of smoothed bilinear model:
 
@@ -72,4 +82,4 @@ so that different loop shapes can be obtained:
 Code Developed by: `Salvatore Sessa <https://www.docenti.unina.it/salvatore.sessa2/>`_, University of Naples Federico II, Italy 
 
 
-.. [VaianaEtAl2018] Vaiana, N., Sessa, S., Marmo, F. and Rosati, L. (2018). "A class of uniaxial phenomenological models for simulating hysteretic phenomena in rate-independent mechanical systems and materials." Nonlinear Dynamics, 93(3): 1647-1669. `DOI: https://doi.org/10.1007/s11071-018-4282-2 <https://link.springer.com/article/10.1007/s11071-018-4282-2>`_
+.. [#VaianaEtAl2018] Vaiana, N., Sessa, S., Marmo, F. and Rosati, L. (2018). "A class of uniaxial phenomenological models for simulating hysteretic phenomena in rate-independent mechanical systems and materials." Nonlinear Dynamics, 93(3): 1647-1669. `DOI: https://doi.org/10.1007/s11071-018-4282-2 <https://link.springer.com/article/10.1007/s11071-018-4282-2>`_

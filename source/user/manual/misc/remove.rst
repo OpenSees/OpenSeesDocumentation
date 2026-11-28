@@ -3,38 +3,67 @@
 remove Command
 **************
 
-This command is used to remove components from the model.
+This command is used to remove a component, e.g. an element, a load pattern or a recorder, from the model.
 
-.. function:: remove element $eleTag
+.. tabs::
 
-   Remove an element from the domain.
+   .. tab:: Tcl
 
-.. function:: remove node $nodeTag
+      .. function:: remove $type $arg1 ...
 
-   Remove a node from the domain.
+   .. tab:: Python
 
-.. function:: remove loadPattern $patternTag
+      .. code-block:: python
 
-   Remove a load pattern from the domain.
+         ops.remove(type, *args)
 
-.. function:: remove parameter $paramTag
+The components that can be removed, and the arguments required for each, are:
 
-   Remove a parameter from the model.
+.. csv-table:: 
+   :header: "Type and arguments", "Removes"
+   :widths: 20, 40
 
-.. function:: remove recorders
+   element $eleTag, "the element with tag **eleTag** (**ele** may be used for **element**)"
+   node $nodeTag, the node with tag **nodeTag**
+   loadPattern $patternTag, "the load pattern with tag **patternTag** (**pattern** may be used for **loadPattern**)"
+   timeSeries $tsTag, the time series with tag **tsTag**
+   parameter $paramTag, the parameter with tag **paramTag**
+   recorders, all recorders
+   recorder $recorderTag, "the recorder with tag **recorderTag**, the value returned by the :ref:`recorder` command"
+   sp $nodeTag $dof <$patternTag>, "the single-point constraint at degree-of-freedom **dof** of node **nodeTag**, in the load pattern **patternTag** if given (**SPconstraint** may be used for **sp**)"
+   sp $spTag, the single-point constraint with tag **spTag**
+   mp $cNodeTag, "all multi-point constraints whose constrained node is **cNodeTag** (**MPconstraint** may be used for **mp**)"
+   mp -tag $mpTag, the multi-point constraint with tag **mpTag**
 
-   Remove all recorders.
+.. note::
 
-.. function:: remove recorder $tag
+   #. Removing a recorder closes it, so its file is complete. For envelope recorders this is when the envelope is written.
+   #. Remove elements before the nodes they are connected to.
 
-   Remove a single recorder. The tag is the integer returned when the recorder was created.
+.. admonition:: Example:
 
-.. function:: remove sp $nodeTag $dof
+   The following example removes element **5**, load pattern **2** and the recorder whose tag was stored in the variable **recTag** when it was created.
 
-   Remove a single-point constraint.
+   .. tabs::
 
-.. function:: remove mp $constrainedNodeTag
+      .. tab:: Tcl
 
-   Remove a multi-point constraint.
+         .. code-block:: tcl
+
+            set recTag [recorder Node -file disp.out -node 1 -dof 1 disp]
+            ...
+            remove element 5
+            remove loadPattern 2
+            remove recorder $recTag
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            recTag = ops.recorder('Node', '-file', 'disp.out', '-node', 1, '-dof', 1, 'disp')
+            ...
+            ops.remove('element', 5)
+            ops.remove('loadPattern', 2)
+            ops.remove('recorder', recTag)
 
 Code Developed by: |fmk|

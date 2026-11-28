@@ -5,7 +5,17 @@ zeroLengthContactNTS2D Element
 
 This command is used to construct a node-to-segment (NTS) frictional contact element for 2D analysis. The relation follows the Mohr-Coulomb frictional law: :math:`T = N \times \tan(\phi)`, where :math:`T` is tangential force, :math:`N` is normal force, and :math:`\phi` is friction angle.
 
-.. function:: element zeroLengthContactNTS2D $eleTag -sNdNum $sNdNum -mNdNum $mNdNum -Nodes $nodeTags $kn $kt $phi
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element zeroLengthContactNTS2D $eleTag -sNdNum $sNdNum -mNdNum $mNdNum -Nodes $nodeTags $kn $kt $phi
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('zeroLengthContactNTS2D', eleTag, '-sNdNum', sNdNum, '-mNdNum', mNdNum, '-Nodes', *nodeTags, kn, kt, phi)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -28,7 +38,7 @@ This command is used to construct a node-to-segment (NTS) frictional contact ele
 
 .. seealso::
 
-   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/ZeroLengthContactNTS2D>`_
+   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/ZeroLengthContactNTS2D>`__
 
 .. admonition:: Example
 
@@ -48,4 +58,4 @@ This command is used to construct a node-to-segment (NTS) frictional contact ele
 
 **References:** Wriggers, P., *Computational Contact Mechanics*, John Wiley & Sons, 2002.
 
-Code developed by: `Roozbeh G. Mikola <http://www.roozbehgm.com/>`_, UC Berkeley and `N. Sitar <http://www.ce.berkeley.edu/~sitar/>`_, UC Berkeley
+Code developed by: `Roozbeh G. Mikola <http://www.roozbehgm.com/>`__, UC Berkeley and `N. Sitar <http://www.ce.berkeley.edu/~sitar/>`__, UC Berkeley

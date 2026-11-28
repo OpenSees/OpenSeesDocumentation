@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <style>
+      .box   { fill: #2980b9; stroke: #1f618d; stroke-width: 1.5; }
+      .name  { fill: #ffffff; font-size: 22px; font-weight: bold; text-anchor: middle; }
+      .note  { fill: #333333; font-size: 15px; }
+      .link  { stroke: #555; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Domain caption (above) -->
+  <text class="note" x="320" y="48" text-anchor="middle">holds the model and its state</text>
+  <text class="note" x="320" y="68" text-anchor="middle">at time t and t + Δt</text>
+
+  <!-- boxes -->
+  <rect class="box" x="20"  y="90" width="170" height="60" rx="6"/>
+  <text class="name" x="105" y="128">Model Builder</text>
+
+  <rect class="box" x="240" y="90" width="160" height="60" rx="6"/>
+  <text class="name" x="320" y="128">Domain</text>
+
+  <rect class="box" x="450" y="90" width="170" height="60" rx="6"/>
+  <text class="name" x="535" y="128">Analysis</text>
+
+  <rect class="box" x="240" y="236" width="160" height="60" rx="6"/>
+  <text class="name" x="320" y="274">Recorders</text>
+
+  <!-- links: builder adds objects to the domain; analysis updates the domain;
+       recorders read from the domain -->
+  <line class="link" x1="190" y1="120" x2="238" y2="120" marker-end="url(#arrow)"/>
+  <line class="link" x1="402" y1="120" x2="450" y2="120" marker-start="url(#arrow)"/>
+  <line class="link" x1="320" y1="150" x2="320" y2="234" marker-end="url(#arrow)"/>
+
+  <!-- captions -->
+  <text class="note" x="20" y="178">creates the objects of the</text>
+  <text class="note" x="20" y="198">model and adds them to</text>
+  <text class="note" x="20" y="218">the domain</text>
+
+  <text class="note" x="450" y="178">moves the model from the</text>
+  <text class="note" x="450" y="198">state at time t to the</text>
+  <text class="note" x="450" y="218">state at time t + Δt</text>
+
+  <text class="note" x="320" y="324" text-anchor="middle">record chosen response quantities</text>
+  <text class="note" x="320" y="344" text-anchor="middle">to the screen, files or databases</text>
+  <text class="note" x="320" y="364" text-anchor="middle">as the analysis proceeds</text>
+</svg>

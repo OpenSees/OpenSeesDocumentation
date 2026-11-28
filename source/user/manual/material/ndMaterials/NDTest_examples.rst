@@ -1,3 +1,7 @@
+:orphan:
+
+.. _NDTest_examples:
+
 NDTest Examples
 ===============
 
@@ -564,7 +568,7 @@ Automated Testing Procedure
 Integration with Analysis Workflow
 ===================================
 
-.. code-block:: tcl
+.. code-block:: none
 
    # =============================================
    # Example 8: Integration with Structural Analysis

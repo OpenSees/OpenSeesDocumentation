@@ -1,9 +1,24 @@
+.. _systemBandSPD:
+
 BandSPD System
---------------
+**************
 
-This command is used to construct a BandSPD linear system of equation object. As the name implies, this class is used for symmetric positive definite matrix systems which have a banded profile. The matrix is stored as shown below in a 1 dimensional array of size equal to the (bandwidth/2) times the number of unknowns. When a solution is required, the Lapack routines DPBSV and DPBTRS are used. The following command is used to construct such a system:
+.. tabs::
 
-.. function:: system BandSPD
+   .. tab:: Tcl
+
+      .. function:: system BandSPD
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.system('BandSPD')
+
+
+.. rubric:: Discussion
+
+This command is used to construct a BandSPD linear system of equations, for symmetric positive definite matrices that are banded. As the matrix is symmetric, only the diagonal and the terms within the band on one side of it are stored, in a one-dimensional array of size equal to the half-bandwidth plus one, times the number of equations. The equations are solved using the LAPACK routines DPBSV and DPBTRS.
 
 An n×n matrix is a symmetric positive definite banded matrix if:
 
@@ -11,13 +26,14 @@ An n×n matrix is a symmetric positive definite banded matrix if:
 
 2. :math:`A_{i,j} = A_{j,i}`
 
-3. :math:`y^T A y != 0` for all non-zero vectors y with real entries (:math:`y \in \mathbb{R}^n`),
+3. :math:`y^T A y > 0` for all non-zero vectors :math:`y \in \mathbb{R}^n`.
 
-The bandwidth of the matrix is k + k + 1.
+The bandwidth of the matrix is :math:`2k + 1`.
 
-For example, a symmetric 6-by-6 matrix with a right bandwidth of 2:
+For example, a symmetric 6-by-6 matrix with a half-bandwidth of 2:
 
 .. math::
+
    \begin{bmatrix}
    A_{11} & A_{12} & A_{13} &   0  & \cdots & 0 \\
    & A_{22} & A_{23} & A_{24} & \ddots & \vdots \\
@@ -30,6 +46,7 @@ For example, a symmetric 6-by-6 matrix with a right bandwidth of 2:
 is stored as follows:
 
 .. math::
+
    \begin{bmatrix}
    A_{11} & A_{12} & A_{13} \\
    A_{22} & A_{23} & A_{24} \\
@@ -39,20 +56,27 @@ is stored as follows:
    A_{66} & 0 & 0
    \end{bmatrix}
 
-.. admonition:: Example 
+.. note::
 
-   The following example shows how to construct a BandSPD system
+   #. The matrix must be symmetric and positive definite. It cannot be used, for example, with elements or materials whose tangent is not symmetric, with the **Lagrange** constraint handler, or when the tangent stops being positive definite, e.g. after a structure loses its stiffness. Use :ref:`systemBandGeneral` or a sparse general system in these cases.
+   #. The storage, and the time to solve, depend on the bandwidth, which depends on the numbering of the equations. Use a numberer that reduces the bandwidth, e.g. **RCM**.
 
-   1. **Tcl Code**
+.. admonition:: Example:
 
-   .. code-block:: tcl
+   The following example creates a **BandSPD** system.
 
-      system BandSPD
+   .. tabs::
 
-   2. **Python Code**
+      .. tab:: Tcl
 
-   .. code-block:: python
+         .. code-block:: tcl
 
-      system('BandSPD')
+            system BandSPD
 
-Code developed by: |fmk|
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.system('BandSPD')
+
+Code Developed by: |fmk|

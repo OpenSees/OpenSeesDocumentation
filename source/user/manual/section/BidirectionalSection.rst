@@ -1,11 +1,19 @@
 .. _BidirectionalSection:
 
-BidirectionalSection
-^^^^^^^^^^^^^^^^^^^^
+Bidirectional Section
+*********************
 
-This command constructs a bidirectional elastoplastic section model with combined isotropic and kinematic hardening. The command name in OpenSees is ``Bidirectional``.
+.. tabs::
 
-.. function:: section Bidirectional $secTag $E $sigY $Hiso $Hkin <$code1 $code2>
+   .. tab:: Tcl
+
+      .. function:: section Bidirectional $secTag $E $sigY $Hiso $Hkin <$code1 $code2>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.section('Bidirectional', secTag, E, sigY, Hiso, Hkin, <code1, code2>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -13,25 +21,34 @@ This command constructs a bidirectional elastoplastic section model with combine
 
    $secTag, |integer|, unique section tag
    $E, |float|, elastic modulus
-   $sigY, |float|, yield stress
+   $sigY, |float|, yield stress (force)
    $Hiso, |float|, isotropic hardening modulus
    $Hkin, |float|, kinematic hardening modulus
-   $code1 $code2, |string|, optional section response components (default ``Vy`` and ``P``)
+   $code1 $code2, |string|, "the two response components (optional: default = Vy and P)"
 
-Valid response codes are ``P``, ``Mz``, ``My``, ``Vy``, ``Vz``, and ``T``.
 
-.. admonition:: Example
+.. rubric:: Discussion
 
-   1. **Tcl Code**
+This command is used to construct a section with a bidirectional (coupled) elastoplastic response in two components, with a circular yield surface and combined isotropic and kinematic hardening. It is used, e.g., for the two shear directions of elastomeric or sliding bearings.
 
-   .. code-block:: tcl
+The response codes are **P** (axial force), **Mz** (moment about the local z axis), **My** (moment about the local y axis), **Vy** (shear along y), **Vz** (shear along z) and **T** (torsion).
 
-      section Bidirectional 1 1000.0 10.0 0.0 100.0 Vy P
+.. admonition:: Example:
 
-   2. **Python Code**
+   The following example defines a bidirectional section for the shear response along y and z.
 
-   .. code-block:: python
+   .. tabs::
 
-      ops.section('Bidirectional', 1, 1000.0, 10.0, 0.0, 100.0, 'Vy', 'P')
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            section Bidirectional 1 1000.0 10.0 0.0 100.0 Vy Vz
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.section('Bidirectional', 1, 1000.0, 10.0, 0.0, 100.0, 'Vy', 'Vz')
 
 Code Developed by: |mhs|

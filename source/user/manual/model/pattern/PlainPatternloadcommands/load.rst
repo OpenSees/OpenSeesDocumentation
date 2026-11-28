@@ -1,25 +1,39 @@
 .. _load:
 
 load Command
-""""""""""""
+************
 
-This command is used to construct a NodalLoad object.
+This command is used to construct a NodalLoad object, a set of reference forces applied at a node, and add it to the enclosing load pattern.
 
-.. function:: load $nodeTag (ndf $LoadValues)
+.. tabs::
 
-The nodal load is added to the LoadPattern being defined in the enclosing scope of the pattern command.
+   .. tab:: Tcl
 
+      .. function:: load $nodeTag (ndf $loadValues) <-const> <-pattern $patternTag>
 
-.. csv-table:: 
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.load(nodeTag, *loadValues, '-const', '-pattern', patternTag)
+
+.. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $nodeTag, |integer|, tag of node on which loads act
-   $LoadValues, |listFloat|, **ndf** load values that are to be applied to the node.
+   $nodeTag, |integer|, tag of the node on which the loads act
+   $loadValues, |listFloat|, "**ndf** reference load values, one for each degree-of-freedom at the node"
+   -const, |string|, the load is not scaled by the load factor of the pattern (optional)
+   $patternTag, |integer|, add the load to the pattern with this tag instead of the enclosing one (optional)
+
+.. note::
+
+   #. The load values are **reference** values. The load actually applied to the node at time :math:`t` is the reference value times the load factor :math:`\lambda(t)` from the pattern's :ref:`timeSeries`, times the pattern's constant factor.
+   #. In Tcl, **load** commands are placed inside the curly brackets of the :ref:`plainPattern` command. In Python, a **load** command is added to the most recently created pattern.
 
 .. admonition:: Example:
 
-   The following example demonstrates how to create a **Linear** time series, and asociate it with a **Plain** load pattern which contains **nodal loads** to be applied to nodes **3** and **4** of reference magnitude **(0,-50)** and **(50.0, -100)** respectivily. 
+   The following example creates a **Linear** time series and a **Plain** load pattern that applies reference loads of **(0.0, -50.0, 0.0)** at node **3** and **(50.0, -100.0, 0.0)** at node **4**, in a model with an **ndf** of **3**.
 
    1. **Tcl Code**
 
@@ -27,19 +41,17 @@ The nodal load is added to the LoadPattern being defined in the enclosing scope 
 
       timeSeries Linear 2
       pattern Plain 1 2 {
-      	      load  3   0.0  -50.0  0.0
-    	      load  4   50.0  -100.0 0.0
+          load 3  0.0  -50.0 0.0
+          load 4 50.0 -100.0 0.0
       }
 
    2. **Python Code**
 
    .. code-block:: python
 
-      timeSeries("Linear", 2)
-      pattern("Plain", 1, 2)
-      load(3, 0.0, -50.0)
-      load(4, 50.0, -100.0)
-
-
+      ops.timeSeries('Linear', 2)
+      ops.pattern('Plain', 1, 2)
+      ops.load(3,  0.0,  -50.0, 0.0)
+      ops.load(4, 50.0, -100.0, 0.0)
 
 Code Developed by: |fmk|

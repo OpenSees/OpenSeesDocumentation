@@ -5,7 +5,17 @@ This command is used to construct a zero length element object, which is defined
 
 
 
-.. function:: element zeroLengthSection $eleTag $iNode $jNode $secTag <-orient $x1 $x2 $x3 $yp1 $yp2 $yp3> <-doRayleigh $rFlag>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element zeroLengthSection $eleTag $iNode $jNode $secTag <-orient $x1 $x2 $x3 $yp1 $yp2 $yp3> <-doRayleigh $rFlag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('zeroLengthSection', eleTag, iNode, jNode, secTag, <'-orient', x1, x2, x3, yp1, yp2, yp3>, <'-doRayleigh', rFlag>)
 
 
 .. csv-table:: 

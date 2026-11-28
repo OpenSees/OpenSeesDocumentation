@@ -7,13 +7,31 @@ This element models a prismatic elastic beam-column member using stiffness modif
 
 The command names in OpenSees are ``ModElasticBeam2d`` and ``ModElasticBeam3d``. Full formulation details, stiffness modifier definitions, and references are given in :ref:`ModElasticBeam`.
 
-For ``ndm=2``:
+.. tabs::
 
-.. function:: element ModElasticBeam2d $eleTag $iNode $jNode $A $E $Iz $K11 $K33 $K44 $transfTag <-mass $massDens> <-cMass>
+   .. tab:: Tcl
 
-For ``ndm=3``:
+      For ``ndm=2``:
 
-.. function:: element ModElasticBeam3d $eleTag $iNode $jNode $A $E $G $J $Iy $Iz $K11y $K33y $K44y $K11z $K33z $K44z $transfTag <-mass $massDens> <-cMass>
+      .. function:: element ModElasticBeam2d $eleTag $iNode $jNode $A $E $Iz $K11 $K33 $K44 $transfTag <-mass $massDens> <-cMass>
+
+      For ``ndm=3``:
+
+      .. function:: element ModElasticBeam3d $eleTag $iNode $jNode $A $E $G $J $Iy $Iz $K11y $K33y $K44y $K11z $K33z $K44z $transfTag <-mass $massDens> <-cMass>
+
+   .. tab:: Python
+
+      For ``ndm=2``:
+
+      .. code-block:: python
+
+         ops.element('ModElasticBeam2d', eleTag, iNode, jNode, A, E, Iz, K11, K33, K44, transfTag, <'-mass', massDens>, <'-cMass'>)
+
+      For ``ndm=3``:
+
+      .. code-block:: python
+
+         ops.element('ModElasticBeam3d', eleTag, iNode, jNode, A, E, G, J, Iy, Iz, K11y, K33y, K44y, K11z, K33z, K44z, transfTag, <'-mass', massDens>, <'-cMass'>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

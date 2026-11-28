@@ -5,7 +5,17 @@ Multiplier Material Wrapper
 
 This command is used to construct a Multiplier uniaxial material wrapper. The wrapper multiplies the stress and tangent of its wrapped UniaxialMaterial by a factor. Typical uses include overstrength factors for materials and p-y multipliers for shadowing effects in pile groups.
 
-.. function:: uniaxialMaterial Multiplier $matTag $otherTag $multiplier
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Multiplier $matTag $otherTag $multiplier
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Multiplier', matTag, otherTag, multiplier)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

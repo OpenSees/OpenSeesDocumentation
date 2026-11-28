@@ -1,11 +1,21 @@
 .. _Hysteretic:
 
 Hysteretic Material
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct a uniaxial hysteretic material object with pinching of force and deformation, damage due to ductility and energy, and degraded unloading stiffness based on ductility. The backbone can be either bilinear or trilinear.
 
-.. function:: uniaxialMaterial Hysteretic $matTag $s1p $e1p $s2p $e2p <$s3p $e3p> $s1n $e1n $s2n $e2n <$s3n $e3n> $pinchX $pinchY $damage1 $damage2 <$beta> 
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Hysteretic $matTag $s1p $e1p $s2p $e2p <$s3p $e3p> $s1n $e1n $s2n $e2n <$s3n $e3n> $pinchX $pinchY $damage1 $damage2 <$beta>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Hysteretic', matTag, s1p, e1p, s2p, e2p, <s3p, e3p>, s1n, e1n, s2n, e2n, <s3n, e3n>, pinchX, pinchY, damage1, damage2, <beta>)
 
 .. list-table:: 
    :widths: 10 10 40
@@ -51,4 +61,22 @@ This command is used to construct a uniaxial hysteretic material object with pin
      - |float|
      - power used to determine the degraded unloading stiffness based on ductility, mu-beta (optional, default=0.0) 
 
-Code Developed by: |Michael Scott (Oregon State University) & Filip Filippou (UC Berkeley)|
+.. figure:: figures/Hysteretic/Hysteretic.gif
+   :align: center
+   :width: 60%
+
+   Hysteretic material: envelope and parameters
+
+.. figure:: figures/Hysteretic/Hysteretic2.png
+   :align: center
+   :width: 60%
+
+   Pinching: definition of the reloading path by pinchX and pinchY
+
+.. note::
+
+   #. Beyond the third point of the envelope, in each direction, the envelope continues with the slope between points 2 and 3 if that slope is positive (:math:`|s_3| > |s_2|`), and remains constant at the stress of point 3 otherwise.
+
+Code Developed by: |mhs| and Filip Filippou, UC Berkeley
+
+Images Developed by: |silvia|

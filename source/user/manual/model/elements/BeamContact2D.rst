@@ -5,7 +5,17 @@ BeamContact2D Element
 
 This command constructs a two-dimensional beam-to-surface contact element. A beam segment (nodes i-j) contacts a secondary node through a Lagrange multiplier node. Use with ``-ndm 2``.
 
-.. function:: element BeamContact2D $eleTag $iNode $jNode $secondaryNode $lambdaNode $matTag $width $gapTol $forceTol <$cSwitch>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element BeamContact2D $eleTag $iNode $jNode $secondaryNode $lambdaNode $matTag $width $gapTol $forceTol <$cSwitch>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('BeamContact2D', eleTag, iNode, jNode, secondaryNode, lambdaNode, matTag, width, gapTol, forceTol, <cSwitch>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

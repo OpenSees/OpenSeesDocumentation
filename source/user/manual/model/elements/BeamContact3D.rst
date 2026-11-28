@@ -5,7 +5,17 @@ BeamContact3D Element
 
 This command constructs a three-dimensional beam-to-surface contact element. A beam segment (nodes i-j) contacts a secondary node through a Lagrange multiplier node. Use with ``-ndm 3``.
 
-.. function:: element BeamContact3D $eleTag $iNode $jNode $secondaryNode $lambdaNode $radius $crdTransf $matTag $tolGap $tolF <$cSwitch>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element BeamContact3D $eleTag $iNode $jNode $secondaryNode $lambdaNode $radius $crdTransf $matTag $tolGap $tolF <$cSwitch>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('BeamContact3D', eleTag, iNode, jNode, secondaryNode, lambdaNode, radius, crdTransf, matTag, tolGap, tolF, <cSwitch>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

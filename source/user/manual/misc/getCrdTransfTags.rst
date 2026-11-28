@@ -3,38 +3,46 @@
 getCrdTransfTags Command
 ************************
 
-This command returns a list of all defined coordinate transformation object tags
+This command returns a list of the tags of all the coordinate transformations (created with the :ref:`geomTransf` command) in the model.
 
-.. function:: getCrdTransfTags
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. describe:: getCrdTransfTags
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         tags = ops.getCrdTransfTags()
 
 .. admonition:: Example:
 
-   The following example is used to set the variable **currentTime** to current state of **time** in the **Domain**
+   The following example creates three coordinate transformations, then sets the variable **allTags** to the list of their tags and prints it.
 
-   1. **Tcl Code** (note use of **set** and **[ ]**)
+   .. tabs::
 
-   This example creates a set of **geomTransf** objects and the asks for a list of all the created objects using the 
-   command **getCrdTransfTags** and assigning the list to the variable called **allCrdTransfTags**, then prints them.
+      .. tab:: Tcl
 
-   .. code-block:: tcl
+         .. code-block:: tcl
 
-      model BasicBuilder -ndm 3 -ndf 6
-      
-      geomTransf Linear 1        0                -1               0                -jntOffset 100              0                0                -0               -0               -0              
-      geomTransf Linear 2        0                -1               0                -jntOffset 0                0                0                -0               -0               -0              
-      geomTransf Linear 3        0                -1               0                -jntOffset 0                0                0                -0               -0               -0              
-      geomTransf Linear 4        0                -1               0                -jntOffset 0                0                0                -0               -0               -0              
-      geomTransf Linear 5        0                -1               0                -jntOffset 0                0                0                -0               -0               -0              
-      
-      set allCrdTransfTags [getCrdTransfTags]
-      
-      puts $allCrdTransfTags
+            model BasicBuilder -ndm 3 -ndf 6
+            geomTransf Linear 1 0 -1 0
+            geomTransf Linear 2 0 -1 0
+            geomTransf PDelta 3 1 0 0
+            set allTags [getCrdTransfTags]
+            puts $allTags
 
-   2. **Python Code**
+      .. tab:: Python
 
-   .. code-block:: python
+         .. code-block:: python
 
-      # missing
+            ops.model('basic', '-ndm', 3, '-ndf', 6)
+            ops.geomTransf('Linear', 1, 0, -1, 0)
+            ops.geomTransf('Linear', 2, 0, -1, 0)
+            ops.geomTransf('PDelta', 3, 1, 0, 0)
+            allTags = ops.getCrdTransfTags()
+            print(allTags)
 
-
-Code developed by: |fmk|
+Code Developed by: |fmk|

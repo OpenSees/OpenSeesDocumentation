@@ -111,4 +111,4 @@ analyze $numSteps $deltaT [expr $deltaT/100] $deltaT 10
 set endT [clock seconds]
 puts "Execution time: [expr $endT-$startT] seconds."
 
-wipe  #flush ouput stream
+wipe ;# flush output stream

@@ -5,13 +5,31 @@ zeroLengthContact Element
 
 This command is used to construct a node-to-node frictional contact element (2D or 3D). The element connects a constrained node and a retained node. The relation follows the Mohr-Coulomb law: :math:`T = \mu N + c`, where :math:`T` is tangential force, :math:`N` is normal force, :math:`\mu` is friction coefficient, and :math:`c` is cohesion.
 
-**2D:**
+.. tabs::
 
-.. function:: element zeroLengthContact2D $eleTag $cNode $rNode $Kn $Kt $mu -normal $Nx $Ny
+   .. tab:: Tcl
 
-**3D:**
+      **2D:**
 
-.. function:: element zeroLengthContact3D $eleTag $cNode $rNode $Kn $Kt $mu $c $dir
+      .. function:: element zeroLengthContact2D $eleTag $cNode $rNode $Kn $Kt $mu -normal $Nx $Ny
+
+      **3D:**
+
+      .. function:: element zeroLengthContact3D $eleTag $cNode $rNode $Kn $Kt $mu $c $dir
+
+   .. tab:: Python
+
+      **2D:**
+
+      .. code-block:: python
+
+         ops.element('zeroLengthContact2D', eleTag, cNode, rNode, Kn, Kt, mu, '-normal', Nx, Ny)
+
+      **3D:**
+
+      .. code-block:: python
+
+         ops.element('zeroLengthContact3D', eleTag, cNode, rNode, Kn, Kt, mu, c, dir)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -34,7 +52,7 @@ This command is used to construct a node-to-node frictional contact element (2D 
 
 .. seealso::
 
-   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/ZeroLengthContact_Element>`_
+   `Notes (OpenSees wiki) <http://opensees.berkeley.edu/wiki/index.php/ZeroLengthContact_Element>`__
 
 .. admonition:: Example
 

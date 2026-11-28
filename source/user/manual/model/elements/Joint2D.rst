@@ -9,13 +9,23 @@ This command is used to construct a two-dimensional beam-column-joint element ob
 Command Lines
 """""""""""""""""""""""
 
-TCL:
+.. tabs::
 
-.. function:: element Joint2D $eleTag $Node1 $Node2 $Node3 $Node4 $NodeC <$Mat1 $Mat2 $Mat3 $Mat4> $MatC $LrgDspTag <-damage <Dmg1 Dmg2 Dmg3 Dmg4> DmgC>
+   .. tab:: Tcl
 
-Python:
+      .. function:: element Joint2D $eleTag $Node1 $Node2 $Node3 $Node4 $NodeC <$Mat1 $Mat2 $Mat3 $Mat4> $MatC $LrgDspTag <-damage $DmgTag>
 
-.. function:: element('Joint2D', eleTag, Node1, Node2, Node3, Node4, NodeC, <Mat1, Mat2, Mat3, Mat4>, MatC, LrgDspTag, <'-damage', DmgTag>, <'-damage', Dmg1 Dmg2 Dmg3 Dmg4 DmgC>)
+      .. function:: element Joint2D $eleTag $Node1 $Node2 $Node3 $Node4 $NodeC $Mat1 $Mat2 $Mat3 $Mat4 $MatC $LrgDspTag -damage $Dmg1 $Dmg2 $Dmg3 $Dmg4 $DmgC
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('Joint2D', eleTag, Node1, Node2, Node3, Node4, NodeC, <Mat1, Mat2, Mat3, Mat4>, MatC, LrgDspTag, <'-damage', DmgTag>)
+
+      .. code-block:: python
+
+         ops.element('Joint2D', eleTag, Node1, Node2, Node3, Node4, NodeC, Mat1, Mat2, Mat3, Mat4, MatC, LrgDspTag, '-damage', Dmg1, Dmg2, Dmg3, Dmg4, DmgC)
 
 where:
 
@@ -122,7 +132,7 @@ Examples
 
 	More information available in the following reference:
 	
-	#. Arash Altoontash, 2004, "Simulation and damage models for performance assessment of reinforced concrete beam-column joints", PhD Dissertation, Stanford University, California, USA. [`URL <https://opensees.berkeley.edu/OpenSees/doc/Altoontash_Dissertation.pdf>`_].
+	#. Arash Altoontash, 2004, "Simulation and damage models for performance assessment of reinforced concrete beam-column joints", PhD Dissertation, Stanford University, California, USA. [`URL <https://opensees.berkeley.edu/OpenSees/doc/Altoontash_Dissertation.pdf>`__].
 	
 
 	

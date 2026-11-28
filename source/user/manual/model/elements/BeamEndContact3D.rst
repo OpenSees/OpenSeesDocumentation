@@ -5,7 +5,17 @@ BeamEndContact3D Element
 
 This command constructs a three-dimensional contact element between a beam end (nodes i-j) and a secondary node using a Lagrange multiplier node. Use with ``-ndm 3``.
 
-.. function:: element BeamEndContact3D $eleTag $iNode $jNode $secondaryNode $lambdaNode $radius $gapTol $forceTol <$cFlag>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element BeamEndContact3D $eleTag $iNode $jNode $secondaryNode $lambdaNode $radius $gapTol $forceTol <$cFlag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('BeamEndContact3D', eleTag, iNode, jNode, secondaryNode, lambdaNode, radius, gapTol, forceTol, <cFlag>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

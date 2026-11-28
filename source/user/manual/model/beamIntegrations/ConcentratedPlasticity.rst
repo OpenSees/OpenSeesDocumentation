@@ -1,43 +1,55 @@
 .. _ConcentratedPlasticity:
 
-ConcentratedPlasticity
-^^^^^^^^^^^^^^^^^^^^^^
-
-This command creates a Concentrated-Plasticity beamIntegration object. This integration places one plastic-rotation integration point at each element end and three elastic-curvature integration points along the length.
+ConcentratedPlasticity Integration
+**********************************
 
 .. tabs::
 
-  .. tab:: Tcl
+   .. tab:: Tcl
 
-     .. function:: beamIntegration ConcentratedPlasticity $integrationTag $secTagI $secTagJ $secTagE
+      .. function:: beamIntegration ConcentratedPlasticity $tag $secTagI $secTagJ $secTagE
 
-  .. tab:: OpenSeesPy
-	   
-     .. function:: beamIntegration('ConcentratedPlasticity',integrationTag,secTagI,secTagJ,secTagE)
+   .. tab:: Python
 
-.. list-table:: 
-   :widths: 10 10 40
-   :header-rows: 1
+      .. code-block:: python
 
-   * - Argument
-     - Type
-     - Description
-   * - $integrationTag
-     - |integer|
-     - Integer tag identifying beamIntegration
-   * - $secTagI 
-     - |integer|
-     - Tag of previously-defined section object for plastic "deformations" of the plastic hinge at node-I end of the element. (see note 1 below)
-   * - $secTagJ
-     - |integer| 
-     - Tag of previously-defined section object for plastic "deformations" of the plastic hinge at node-J end of the element. (see note 1 below)
-   * - $secTagE 
-     - |integer| 
-     - Tag of previously-defined Elastic section object elastic behavior along element length. (see note 2 below)
-   
+         ops.beamIntegration('ConcentratedPlasticity', tag, secTagI, secTagJ, secTagE)
 
-Note 1: The plastic-deformations behavior at the element ends represents finite plastic deformations. E.g. Bending must be defined in terms of bending moment vs plastic rotation, Axial must be defined in terms of axial force vs plastic axial deformations, etc. Because this integration defines flexibilities, you do not need to add rigid behavior for elastic deformation components, as they are already taken care of by the elastic segment.
+.. csv-table::
+   :header: "Argument", "Type", "Description"
+   :widths: 10, 10, 40
 
-Note 2: Use an elastic section which defines elastic moment-curvature, force-strain deformations
+   $tag, |integer|, unique beam integration tag
+   $secTagI, |integer|, "tag of the section for the plastic deformations of the hinge at end I (see note 1)"
+   $secTagJ, |integer|, "tag of the section for the plastic deformations of the hinge at end J (see note 1)"
+   $secTagE, |integer|, "tag of the elastic section for the element length (see note 2)"
 
-Code Developed (2023) by: |Silvia Mazzoni (Silvia's Brainery) & Michael Scott (Oregon State University)|
+
+.. rubric:: Discussion
+
+This command is used to construct a ConcentratedPlasticity beamIntegration object. It places one plastic-rotation integration point at each end of the element, and three elastic-curvature integration points along its length.
+
+.. note::
+
+   #. The sections at the element ends represent finite plastic deformations: e.g. bending must be defined in terms of bending moment vs plastic rotation, and axial response in terms of axial force vs plastic axial deformation. As this integration combines flexibilities, rigid behaviour does not need to be added for the elastic deformation components, which are taken care of by the elastic segment.
+   #. Use an elastic section, which defines the elastic moment-curvature and force-strain response.
+
+.. admonition:: Example:
+
+   The following example creates a ConcentratedPlasticity integration with plastic hinge sections **1** and **2** at ends I and J, and elastic section **3** along the element.
+
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            beamIntegration ConcentratedPlasticity 1 1 2 3
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.beamIntegration('ConcentratedPlasticity', 1, 1, 2, 3)
+
+Code Developed (2023) by: |silvia| and |mhs|

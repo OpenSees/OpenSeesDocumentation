@@ -1,58 +1,48 @@
 .. _envelopeElementRecorder:
 
-Envelope Element Recorder
-^^^^^^^^^^^^^^^^^^^^^^^^^
+EnvelopeElement Recorder
+************************
 
-The EnvelopeElement recorder tracks the minimum, maximum, and maximum absolute value of element response quantities over the analysis. The response arguments are the same as for the :ref:`elementRecorder`; see that page for fiber and section recording options.
+This command is used to construct an EnvelopeElement recorder, which records the minimum, maximum and maximum absolute value of the response of a number of elements over the whole analysis.
 
-.. function:: recorder EnvelopeElement <-file $fileName> <-xml $fileName> <-binary $fileName> <-tcp $inetAddress $port> <-precision $nSD> <-time> <-dT $deltaT> <-rTolDt $rTol> <-closeOnWrite> <-ele $ele1 $ele2 ...> <-eleRange $startEle $endEle> <-region $regionTag> $responseArgs
-   :noindex:
+.. tabs::
 
-.. csv-table::
-   :header: "Argument", "Type", "Description"
-   :widths: 10, 10, 40
+   .. tab:: Tcl
 
-   $fileName, |string|, file to which output is sent
-   $inetAddr, |string|, IP address of remote machine (with ``-tcp``)
-   $port, |integer|, TCP port on remote machine
-   $nSD, |integer|, number of significant digits (optional, default 6)
-   -time, |string|, include the time at which each envelope extremum occurred
-   $deltaT, |float|, time interval for updating the envelope
-   $rTol, |float|, relative tolerance on $deltaT (optional, default 0.00001)
-   -closeOnWrite, |string|, open and close the output file on each write
-   $ele1 $ele2 ..., |listInt|, element tags to record
-   $startEle $endEle, |integer|, inclusive range of element tags
-   $regionTag, |integer|, tag of a previously defined :ref:`region`
-   $responseArgs, |list|, element response request (e.g. ``globalForce``, ``localForce``, ``section 1 force``)
+      .. function:: recorder EnvelopeElement <-file $fileName> <-xml $fileName> <-binary $fileName> <-fileCSV $fileName> <-tcp $inetAddress $port> <-precision $nSD> <-time> <-dT $deltaT> <-closeOnWrite> <-ele $ele1 $ele2 ...> <-eleRange $startEle $endEle> <-region $regionTag> $arg1 $arg2 ...
+         :noindex:
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.recorder('EnvelopeElement', '-file', fileName, '-xml', fileName, '-binary', fileName, '-csv', fileName, '-tcp', inetAddress, port, '-precision', nSD, '-time', '-dT', deltaT, '-closeOnWrite', '-ele', *eleTags, '-eleRange', startEle, endEle, '-region', regionTag, *args)
+
+The arguments are the same as for the :ref:`elementRecorder`, and the same responses can be recorded, including section and fiber responses.
 
 .. note::
 
-   1. Only one of ``-file``, ``-xml``, ``-binary``, or ``-tcp`` may be used to specify the output destination.
+   #. The output contains three lines: the **minimum**, the **maximum** and the **maximum absolute** value of each recorded response. With **-time**, each value is preceded by the time at which it occurred.
+   #. The envelope is written when the recorder is closed, e.g. by the **wipe** command, the :ref:`remove` command, or the end of the script. The file is empty until then.
 
-   2. Only one of ``-ele``, ``-eleRange``, or ``-region`` may be used to select elements.
+.. admonition:: Example:
 
-   3. For each recorded quantity, the output contains three values: minimum, maximum, and maximum absolute value. When ``-time`` is used, the time at which each extremum occurred is also recorded.
+   The following example records the envelope of the global end forces of element **1**, and of the forces in its first section, with the time at which each value occurred.
 
-   4. Common beam-column response requests include ``globalForce``, ``localForce``, ``section $secNum force``, ``section $secNum deformation``, and ``section $secNum fiber $y $z stressStrain``.
+   .. tabs::
 
-   5. | The function returns a value:
-      | SUCCESS: **>0** an integer tag that can be used as a handle to remove a recorder with the :ref:`remove` command.
-      | FAILURE: **-1** recorder command failed (read the log)
+      .. tab:: Tcl
 
-.. admonition:: Example
+         .. code-block:: tcl
 
-   1. **Tcl Code**
+            recorder EnvelopeElement -file ele1global.out -time -ele 1 globalForce
+            recorder EnvelopeElement -file ele1sec1.out -time -ele 1 section 1 force
 
-   .. code-block:: tcl
+      .. tab:: Python
 
-      recorder EnvelopeElement -file ele1global.out -time -ele 1 globalForce
-      recorder EnvelopeElement -file ele1sec1.out -time -ele 1 section 1 force
+         .. code-block:: python
 
-   2. **Python Code**
+            ops.recorder('EnvelopeElement', '-file', 'ele1global.out', '-time', '-ele', 1, 'globalForce')
+            ops.recorder('EnvelopeElement', '-file', 'ele1sec1.out', '-time', '-ele', 1, 'section', 1, 'force')
 
-   .. code-block:: python
-
-      recorder('EnvelopeElement', '-file', 'ele1global.out', '-time', '-ele', 1, 'globalForce')
-      recorder('EnvelopeElement', '-file', 'ele1sec1.out', '-time', '-ele', 1, 'section', 1, 'force')
-
-Code developed by: |fmk|
+Code Developed by: |fmk|

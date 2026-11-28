@@ -1,27 +1,44 @@
 .. _pattern:
 
-Pattern Command
+pattern Command
 ***************
-
-The pattern command is used to construct a LoadPattern and add it to the Domain. Each LoadPattern in OpenSees has a TimeSeries associated with it. In addition it may contain ElementLoads, NodalLoads and SinglePointConstraints. Some of these SinglePoint constraints may be associated with GroundMotions.
-
 
 The command has the following form:
 
-.. function:: pattern patternType? arg1? arg2? ...
+.. tabs::
 
+   .. tab:: Tcl
+
+      .. function:: pattertn $type $tag $arg1 ...
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.pattern(type, tag, *args)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $patternType, |string|, pattern type
-   $eleTag,  |integer|,  unique epattern tag.
+   $type, |string|, pattern type
+   $tag,  |integer|,  unique epattern tag.
    $args, |list|,  a list of args
 
-The type of pattern created and the additional arguments required depends on the patternType? provided in the command. The following contain information about patternType? and the additional args required for each of the available pattern types:
+The following subsections contain information about **$type** and the specifics of the args required for each:
 
+.. toctree::
+   :maxdepth: 1
 
+   pattern/plainPattern
+   pattern/uniformExcitationPattern
+   pattern/multiSupportPattern
+   pattern/H5DRM
+
+.. rubric:: Background   
+
+The pattern command is used to construct a LoadPattern and add it to the Domain. Each LoadPattern in OpenSees has a TimeSeries associated with it. In addition it may contain ElementLoads, NodalLoads and SinglePointConstraints. Some of these SinglePoint constraints may be associated with GroundMotions.
+	    
 .. figure:: figures/OpenSeesLoads.png
 	:align: center
 	:width: 600px
@@ -29,11 +46,3 @@ The type of pattern created and the additional arguments required depends on the
 
 	OpenSees Loads
 
-.. toctree::
-   :maxdepth: 4
-
-   pattern/plainPattern
-   pattern/uniformExcitationPattern
-   pattern/multiSupportPattern
-   pattern/DRM
-   pattern/H5DRM

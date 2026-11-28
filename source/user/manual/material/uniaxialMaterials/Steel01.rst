@@ -5,7 +5,17 @@ Steel01 Material
 
 This command is used to construct a uniaxial bilinear steel material object with kinematic hardening and optional isotropic hardening described by a non-linear evolution equation (REF: Fedeas).
 
-.. function:: uniaxialMaterial Steel01 $matTag $Fy $E0 $b <$a1 $a2 $a3 $a4>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Steel01 $matTag $Fy $E0 $b <$a1 $a2 $a3 $a4>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Steel01', matTag, Fy, E0, b, <a1, a2, a3, a4>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"

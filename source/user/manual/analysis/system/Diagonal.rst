@@ -1,129 +1,105 @@
-Diagonal & MPIDiagonal System
------------------------------
+.. _systemDiagonal:
 
-This command is used to construct a Diagonal linear system of equation object. This system stores only the diagonal entries of the coefficient matrix, making it extremely memory efficient for problems where off-diagonal coupling can be neglected or lumped into the diagonal. The system is solved by direct inversion of the diagonal entries. The following command is used to construct such a system:
+Diagonal System
+***************
 
-.. function:: system (Diagonal|MPIDiagonal) <-lumped>
+.. tabs::
 
-   **Optional Parameter:**
+   .. tab:: Tcl
 
-   * **-lumped** - If specified, off-diagonal matrix entries are added (lumped) to the diagonal before solving. This is useful for mass matrix lumping or when converting a coupled system to a diagonal approximation.
+      .. function:: system Diagonal <-lumped>
 
-A diagonal system stores only the diagonal entries of an n×n matrix **A**, where:
+      .. function:: system MPIDiagonal <-lumped>
 
-:math:`K = \begin{bmatrix} k_{11} & 0 & \cdots & 0 \\ 0 & k_{22} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & k_{nn} \end{bmatrix}`
+   .. tab:: Python
 
-The solution for :math:`K u = f` is obtained directly as:
+      .. code-block:: python
 
-:math:`u_i = \frac{f_i}{k_{ii}} \quad \text{for } i = 1, \ldots, n`
+         ops.system('Diagonal', '-lumped')
+
+         ops.system('MPIDiagonal', '-lumped')
+
+.. csv-table:: 
+   :header: "Argument", "Type", "Description"
+   :widths: 10, 10, 40
+
+   -lumped, |string|, "add the off-diagonal terms of the matrix to the diagonal (row-sum lumping) instead of ignoring them (optional)"
+
+
+.. rubric:: Discussion
+
+This command is used to construct a Diagonal linear system of equations. Only the diagonal terms of the matrix are stored, and the equations are solved directly as :math:`x_i = b_i / A_{ii}`. It is intended for explicit dynamic analysis with a diagonal (lumped) mass matrix.
+
+The matrix stored is:
+
+.. math::
+
+   \mathbf{A} = \begin{bmatrix} A_{11} & 0 & \cdots & 0 \\ 0 & A_{22} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & A_{nn} \end{bmatrix}
+
+**MPIDiagonal** is the version for parallel processing.
 
 .. note::
 
-   1. This solver requires that all diagonal entries are non-zero.
-   2. The system only stores n values instead of n² for a full matrix, providing significant memory savings
-   3. When using the **-lumped** option, the solver accumulates all off-diagonal entries in each row/column into the corresponding diagonal entry
-
-Mass Lumping
-^^^^^^^^^^^^
-
-When the **-lumped** option is specified, the Diagonal or MPIDiagonal system performs **mass lumping** (also called diagonal lumping or row-sum lumping). This technique converts a consistent (coupled) mass matrix into a diagonal form by summing all entries in each row and placing the total on the diagonal.
-
-**Mathematical Formulation:**
-
-For a consistent mass matrix **M** with entries :math:`m_{ij}`, the lumped diagonal entry is:
-
-:math:`\tilde{m}_{ii} = \sum_{j=1}^{n} m_{ij}`
-
-All off-diagonal entries are set to zero: :math:`\tilde{m}_{ij} = 0` for :math:`i \neq j`
-
-   \end{bmatrix}
-
+   #. Without **-lumped**, the off-diagonal terms of the matrix are ignored. With **-lumped**, each one is added to the diagonal term of its row (row-sum lumping), so that, for a consistent mass matrix :math:`m_{ij}`, the diagonal term becomes :math:`\tilde{m}_{ii} = \sum_{j} m_{ij}`.
+   #. All the diagonal terms must be non-zero.
+   #. The system only stores **n** values, instead of the :math:`n^2` of a full matrix, so it uses very little memory.
+   #. In the Tcl interpreter of versions up to 3.8.0, **-lumped** is ignored and the off-diagonal terms are not lumped.
+   #. For **MPIDiagonal** in a parallel application, **-lumped** is ignored.
 
 .. warning::
 
-   1. This system is only appropriate when the problem structure allows diagonal treatment
-   2. Mass lumping is generally only recommended for the mass matrix in dynamic analysis (ExplicitDifference integrator or CentralDifference integrator if no damping matrix is used or only mass proportional Rayleigh damping is used)
-   3. Lumping the stiffness matrix is rarely appropriate and can lead to poor results
-   4. For static analysis or implicit dynamics use full sparse solvers.
-   5. Ideally, lumping should be handled at the element level, especially for high-order elements (like the TenNodeTetrahedron or SixNodeTriangle) where this technique leads to negative mass values (!!). 
+   #. The system is only appropriate when the matrix to be solved is, or can reasonably be made, diagonal. This is the case for the mass matrix of an explicit dynamic analysis, e.g. with the **ExplicitDifference** integrator, or the **CentralDifference** integrator with no damping or only mass-proportional Rayleigh damping.
+   #. Lumping the stiffness matrix is rarely appropriate and can give poor results. For static analysis or implicit dynamic analysis use one of the other systems.
+   #. Lumping is best done at the element level. For higher-order elements, e.g. **TenNodeTetrahedron** or **SixNodeTri**, row-sum lumping can give negative masses.
 
-**Implementation Details:**
+.. admonition:: Example 1:
 
-When **-lumped** is specified:
+   The following example creates a **Diagonal** system.
 
-.. code-block:: none
+   .. tabs::
 
-   For each element matrix entry m(i,j) at DOF locations id(i), id(j):
-      A[id(i)] += m(i,i)           // Add diagonal entry
-      if (lumped):
-         for all j ≠ i:
-            A[id(i)] += m(j,i)     // Add all column entries to diagonal
+      .. tab:: Tcl
 
-This ensures that the total contribution from each element is preserved while creating a diagonal system.
+         .. code-block:: tcl
 
+            system Diagonal
 
-.. admonition:: Example 
+      .. tab:: Python
 
-   The following examples show how to construct a Diagonal system
+         .. code-block:: python
 
-   **1. Tcl Code - Basic diagonal system (no lumping)**
+            ops.system('Diagonal')
 
-   .. code-block:: tcl
+.. admonition:: Example 2: Explicit dynamic analysis
 
-      system Diagonal
+   The following example sets up an explicit dynamic analysis with a lumped mass matrix, e.g. for a blast or impact analysis. The time step must be small enough for the explicit integrator to be stable.
 
-   **2. Tcl Code - Diagonal system with mass lumping for explicit dynamics**
+   .. tabs::
 
-   .. code-block:: tcl
+      .. tab:: Tcl
 
-      # Explicit dynamic analysis with lumped mass
-      system Diagonal -lumped
-      
-      constraints Plain
-      numberer Plain
-      test NormDispIncr 1.0e-6 10 0
-      algorithm Linear
-      integrator CentralDifference
-      analysis Transient
+         .. code-block:: tcl
 
-   **3. Python Code - Basic diagonal system**
+            system Diagonal -lumped
+            constraints Plain
+            numberer Plain
+            test NormDispIncr 1.0e-6 10 0
+            algorithm Linear
+            integrator CentralDifference
+            analysis Transient
+            analyze 1000 0.0001
 
-   .. code-block:: python
+      .. tab:: Python
 
-      ops.system('Diagonal')
+         .. code-block:: python
 
-   **4. Python Code - Lumped mass for explicit analysis**
-
-   .. code-block:: python
-
-      # Setup for explicit central difference method
-      ops.system('Diagonal', '-lumped')
-      ops.constraints('Plain')
-      ops.numberer('Plain')
-      ops.integrator('CentralDifference')
-      ops.analysis('Transient')
-
-   **5. Python Code - Complete explicit dynamics example**
-
-   .. code-block:: python
-
-      import openseespy.opensees as ops
-      
-      # ... model definition ...
-      
-      # Analysis setup for blast/impact with lumped mass
-      ops.system('Diagonal', '-lumped')
-      ops.constraints('Plain')
-      ops.numberer('Plain')
-      ops.test('NormDispIncr', 1.0e-6, 10, 0)
-      ops.algorithm('Linear')
-      ops.integrator('CentralDifference')
-      ops.analysis('Transient')
-      
-      # Time step (must satisfy CFL condition)
-      dt = 0.0001
-      ops.analyze(1000, dt)
+            ops.system('Diagonal', '-lumped')
+            ops.constraints('Plain')
+            ops.numberer('Plain')
+            ops.test('NormDispIncr', 1.0e-6, 10, 0)
+            ops.algorithm('Linear')
+            ops.integrator('CentralDifference')
+            ops.analysis('Transient')
+            ops.analyze(1000, 0.0001)
 
 Code Developed by: |fmk|
-
-

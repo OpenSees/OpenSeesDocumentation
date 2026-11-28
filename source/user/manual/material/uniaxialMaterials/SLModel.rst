@@ -6,7 +6,17 @@ SLModel Material
 
 This command is used to construct a material based on the Suzuki and Lignos model.
 
-.. function:: uniaxialMaterial SLModel $Mat_Tag $Dt $E $sigma_y $C $gamma $QInf $b $sigma_c0 $epsilon_c0 $Ed1 $Ed2 $sigma_dm $aSigma $aE $Lambda $c
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial SLModel $Mat_Tag $Dt $E $sigma_y $C $gamma $QInf $b $sigma_c0 $epsilon_c0 $Ed1 $Ed2 $sigma_dm $aSigma $aE $Lambda $c
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('SLModel', Mat_Tag, Dt, E, sigma_y, C, gamma, QInf, b, sigma_c0, epsilon_c0, Ed1, Ed2, sigma_dm, aSigma, aE, Lambda, c)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description (Units)"
@@ -37,7 +47,7 @@ This command is used to construct a material based on the Suzuki and Lignos mode
    
    (-) means that the parameter is unitless
 
-.. [SuzukiAndLignos2020] Suzuki, Y., Lignos, D. G. (2020). "Fiber-based hysteretic model for simulating strength and stiffness deterioration of steel hollow structural section columns under cyclic loading." Earthquake Engineering & Structural Dynamics 49 (15): 1702–20. https://doi.org/10.1002/eqe.3324.
+* Suzuki, Y., Lignos, D. G. (2020). "Fiber-based hysteretic model for simulating strength and stiffness deterioration of steel hollow structural section columns under cyclic loading." Earthquake Engineering & Structural Dynamics 49 (15): 1702-20. https://doi.org/10.1002/eqe.3324.
 
 
 .. _fig-SLModel:

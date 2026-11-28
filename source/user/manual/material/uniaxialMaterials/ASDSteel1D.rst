@@ -1,9 +1,5 @@
 .. _ASDSteel1D:
 
-.. |integer| replace:: ``integer``
-.. |string| replace:: ``string``
-.. |float| replace:: ``float``
-
 ASDSteel1D Material
 ^^^^^^^^^^^^^^^^^^^
 
@@ -15,17 +11,27 @@ ASDSteel1D Material
 | To improve numerical robustness and computational performance under severe nonlinearities  an optional IMPL-EX integration scheme is available.
 | Additionally, the entire model is regularized using the element's characteristic length to guarantee mesh-independent results.
 
-.. function::
-   uniaxialMaterial ASDSteel1D $tag $E $sy $su $eu 
-   <-implex> 
-   <-auto_regularization> 
-   <-buckling $lch <$r>> 
-   <-fracture <$r>> 
-   <-slip $matTag <$r>> 
-   <-K_alpha $K_alpha> 
-   <-max_iter $max_iter> 
-   <-tolU $tolU> 
-   <-tolR $tolR>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. tabs::
+
+         .. tab:: Tcl
+
+            .. function:: uniaxialMaterial ASDSteel1D $tag $E $sy $su $eu <-implex> <-auto_regularization> <-buckling $lch <$r>> <-fracture <$r>> <-slip $matTag <$r>> <-K_alpha $K_alpha> <-max_iter $max_iter> <-tolU $tolU> <-tolR $tolR>
+
+         .. tab:: Python
+
+            .. code-block:: python
+
+               ops.uniaxialMaterial('ASDSteel1D', tag, E, sy, su, eu, <'-implex'>, <'-auto_regularization'>, <'-buckling', lch, <r>>, <'-fracture', <r>>, <'-slip', matTag, <r>>, <'-K_alpha', K_alpha>, <'-max_iter', max_iter>, <'-tolU', tolU>, <'-tolR', tolR>)
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('ASDSteel1D', tag, E, sy, su, eu, <'-implex'>, <'-auto_regularization'>, <'-buckling', lch, <r>>, <'-fracture', <r>>, <'-slip', matTag, <r>>, <'-K_alpha', K_alpha>, <'-max_iter', max_iter>, <'-tolU', tolU>, <'-tolR', tolR>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -104,7 +110,7 @@ Buckling
 Bond-Slip
 """""""""
 
-| A bond–slip material can be inserted in series with the steel to simulate anchor slip phenomena. The following conditions apply: 
+| A bond-slip material can be inserted in series with the steel to simulate anchor slip phenomena. The following conditions apply: 
 
 .. math::
    \sigma_{\text{steel}} = \sigma_{\text{slip}}
@@ -112,7 +118,7 @@ Bond-Slip
 .. math::
    \varepsilon_{\text{total}} = \varepsilon_{\text{steel}} + \varepsilon_{\text{slip}}
 
-| The slip law (e.g., :math:`\tau–slip` curve) is defined by the user via an external uniaxial material and internally converted into a stress–strain relationship.
+| The slip law (e.g., :math:`\tau-slip` curve) is defined by the user via an external uniaxial material and internally converted into a stress-strain relationship.
 
 Regularization
 """"""""""""""
@@ -120,7 +126,7 @@ Regularization
 | Three of the four nonlinear mechanisms included in the model, damage, buckling, and bond-slip, can exhibit strain-softening behavior, which leads to mesh sensitivity when modeled without proper regularization.
 | To ensure that the material response remains objective and independent of the element size, each of these mechanisms is regularized through tailored strategies based on the characteristic length of the finite element.
 
-| For the bond–slip mechanism, regularization must be handled by the secondary material used in series. At present, the only uniaxial material that supports this form of regularization is the :ref:`ASDConcrete1D`.
+| For the bond-slip mechanism, regularization must be handled by the secondary material used in series. At present, the only uniaxial material that supports this form of regularization is the :ref:`ASDConcrete1D`.
 
 IMPL-EX scheme
 """"""""""""""
@@ -169,5 +175,5 @@ References
 """"""""""
 
 
-.. [Kashani2015] Kashani, M. M., Lowes, L. N., Crewe, A. J., & Alexander, N. A. (2015). "Phenomenological hysteretic model for corroded reinforcing bars including inelastic buckling and low-cycle fatigue degradation" Computers & Structures, 156, 58-71 (`Link to article <https://www.researchgate.net/publication/275652031_Phenomenological_hysteretic_model_for_corroded_reinforcing_bars_including_inelastic_buckling_and_low-cycle_fatigue_degradation>`_)
-.. [Oliver2008] Oliver, J., Huespe, A. E., & Cante, J. C. (2008). "An implicit/explicit integration scheme to increase computability of non-linear material and contact/friction problems" Computer Methods in Applied Mechanics and Engineering, 197(21-24), 1865-1889 (`Link to article <https://core.ac.uk/download/pdf/325948712.pdf>`_)
+* Kashani, M. M., Lowes, L. N., Crewe, A. J., & Alexander, N. A. (2015). "Phenomenological hysteretic model for corroded reinforcing bars including inelastic buckling and low-cycle fatigue degradation" Computers & Structures, 156, 58-71 (`Link to article <https://www.researchgate.net/publication/275652031_Phenomenological_hysteretic_model_for_corroded_reinforcing_bars_including_inelastic_buckling_and_low-cycle_fatigue_degradation>`__)
+* Oliver, J., Huespe, A. E., & Cante, J. C. (2008). "An implicit/explicit integration scheme to increase computability of non-linear material and contact/friction problems" Computer Methods in Applied Mechanics and Engineering, 197(21-24), 1865-1889 (`Link to article <https://core.ac.uk/download/pdf/325948712.pdf>`__)

@@ -2,13 +2,22 @@
 Examples
 **************
 
+.. note::
 
-In this section, several example script of OpenSees model is shown.
+   This section is **under construction**. The examples are being revised and more will be added.
 
+   There exists a number of online resources from the past that contain examples:
+
+   https://opensees.berkeley.edu/wiki/index.php/Examples_Manual
+
+   https://opensees.berkeley.edu/wiki/index.php/Examples
+
+   https://quakesim.net/opensees/
+   
 .. _examples:
 
 .. toctree::
-   :maxdepth: 1   
+   :maxdepth: 1
 
    examples/basicExamples
    examples/thermalExamples

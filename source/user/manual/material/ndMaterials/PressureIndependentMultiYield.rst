@@ -12,9 +12,18 @@ During the application of gravity load (and static loads if any), material behav
 
 The command to create the material object is:
 
-.. admonition:: function
+.. tabs::
 
-   nDmaterial PressureIndependMultiYield $tag $nd $rho $refShearModul $refBulkModul $cohesi $peakShearStra <$frictionAng=0. $refPress=100. $pressDependCoe=0. $noYieldSurf=20 <$r1 $Gs1 …> >
+   .. tab:: Tcl
+
+      .. function:: nDMaterial PressureIndependMultiYield $tag $nd $rho $refShearModul $refBulkModul $cohesi $peakShearStra <$frictionAng $refPress $pressDependCoe $noYieldSurf <$r1 $Gs1 ...>>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('PressureIndependMultiYield', tag, nd, rho, refShearModul, refBulkModul, cohesi, peakShearStra, <frictionAng, refPress, pressDependCoe, noYieldSurf, <r1, Gs1, ...>>)
+
 
 .. csv-table:: Arguments
    :header: "Argument", "Type", "Description"
@@ -105,10 +114,18 @@ The command to create the material object is:
    frictionAng, 	0, 	0,	0
    pressDependCoe, 0, 	0,	0
 
-** Pressure Dependent Multi Yield Examples **
+.. rubric:: Examples
 
 .. toctree::
    :maxdepth: 1
 
    PressureIndependentMultiYieldExample1
+   PressureIndependentMultiYieldExample2
+
+.. csv-table::
+   :header: "Example", "Description"
+   :widths: 15, 60
+
+   :ref:`Example 1 <PressureIndependentMultiYieldExample1>`, "material in elastic state: single 2D plane-strain quadrilateral element, subjected to sinusoidal base shaking"
+   :ref:`Example 2 <PressureIndependentMultiYieldExample2>`, "material in elastic state: single 2D plane-strain quadrilateral element, subjected to a monotonic pushover"
 

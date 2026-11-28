@@ -1,38 +1,62 @@
 .. _Isolator2springSection:
 
-Isolator2springSection
-^^^^^^^^^^^^^^^^^^^^^^
+Isolator2spring Section
+***********************
 
-This command constructs a two-spring isolator section based on the Koh and Kelly model for elastomeric bearing buckling, with optional material nonlinearity and strength degradation. In Tcl the command is ``Iso2spring``; in Python it is ``Isolator2spring``.
+.. tabs::
 
-.. function:: section Iso2spring $secTag $tol $k1 $Fy $k2 $kv $hb $Pe <$Po>
+   .. tab:: Tcl
+
+      .. function:: section Isolator2spring $secTag $tol $k1 $Fy $k2 $kv $hb $Pe <$Po>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.section('Isolator2spring', secTag, tol, k1, Fy, k2, kv, hb, Pe, <Po>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
    $secTag, |integer|, unique section tag
-   $tol, |float|, convergence tolerance for the internal solution
-   $k1, |float|, pre-buckling stiffness
+   $tol, |float|, tolerance of the iterations of the element
+   $k1, |float|, initial elastic stiffness in the horizontal direction
    $Fy, |float|, yield force
-   $k2, |float|, post-buckling stiffness
-   $kv, |float|, vertical stiffness
-   $hb, |float|, bearing height
-   $Pe, |float|, Euler buckling load
-   $Po, |float|, axial load (optional, default 0)
+   $k2, |float|, post-yield stiffness
+   $kv, |float|, nominal stiffness in the vertical direction
+   $hb, |float|, total height of the elastomeric bearing
+   $Pe, |float|, Euler buckling load of the bearing
+   $Po, |float|, "axial load at which the nominal yield strength is reached (optional: default = 0.0)"
 
-.. admonition:: Example
 
-   1. **Tcl Code**
+.. rubric:: Discussion
 
-   .. code-block:: tcl
+This command is used to construct an Isolator2spring section, the two-spring model of Koh and Kelly for the buckling of elastomeric bearings, with a nonlinear horizontal spring and a vertical spring, which represents the reduction of the horizontal stiffness with axial load, and the vertical-horizontal coupling, including buckling, of the bearing.
 
-      section Iso2spring 1 1.0e-6 100.0 50.0 10.0 500.0 6.0 200.0 0.0
+.. note::
 
-   2. **Python Code**
+   #. The section is for 2D models: use it with a zeroLengthSection element, and constrain the bearing against rotation. The local x axis is in the shear direction and the local y axis in the axial direction.
+   #. Suggested **$tol**: 1.0e-12 to 1.0e-10.
+   #. Element recorder responses: **force**, **basicForce** and **deformation**.
+   #. **Iso2spring** is another name for this section. In versions up to 3.8.0, Tcl only accepts **Iso2spring**, and Python only **Isolator2spring**.
 
-   .. code-block:: python
+.. admonition:: Example:
 
-      ops.section('Isolator2spring', 1, 1.0e-6, 100.0, 50.0, 10.0, 500.0, 6.0, 200.0, 0.0)
+   The following example defines an elastomeric bearing section.
 
-Code Developed by: |fmk|
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            section Isolator2spring 1 1.0e-6 100.0 50.0 10.0 500.0 6.0 200.0 0.0
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.section('Isolator2spring', 1, 1.0e-6, 100.0, 50.0, 10.0, 500.0, 6.0, 200.0, 0.0)
+
+Code Developed by: Keri Ryan

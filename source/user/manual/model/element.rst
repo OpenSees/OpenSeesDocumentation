@@ -1,33 +1,35 @@
 .. _element:
 
-Element Command
+element Command
 ***************
 
-This command is used to construct an element and add it to the Domain. 
+.. tabs::
 
-.. function:: element $eleType $tag (num $nodes) $arg1 ...
+   .. tab:: Tcl
 
-.. csv-table:: 
+      .. function:: element $eleType $eleTag $node1 $node2 ... $arg1 ...
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element(eleType, eleTag, *eleNodes, *args)
+
+.. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $eleType, |string|,      element type
-   $eleTag,  |integer|,     unique element tag.
-   $nodes,   |integerlist|, a list of element nodes with number dependent on ele type
-   $eleArgs, |list|,        a list of element arguments with number dependent on ele type
+   $eleType, |string|, the element type
+   $eleTag, |integer|, unique element tag
+   $node1 $node2 ..., |integerList|, "the element nodes, their number depending on the element type"
+   $arg1 ..., |list|, "arguments that depend on the element type, e.g. material, section or transformation tags, and options"
 
-.. note::
-   The type of element created and the additional arguments required depends on the **$eleType** provided.
+The following subsections contain information about each element type and its arguments:
 
-   The valid queries to any element when creating an ElementRecorder are documented in the NOTES section for each element. 
-
-
-The following subsections contain information about **$eleType** and the number of nodes and args required for each of the available element types:
-
-1. Zero-Length Elements
+**Zero-Length Elements**
 
 .. toctree::
-   :maxdepth: 4
+   :maxdepth: 1
 
    elements/zeroLength
    elements/zeroLengthSection
@@ -36,10 +38,10 @@ The following subsections contain information about **$eleType** and the number 
    elements/zeroLengthContact
    elements/zeroLengthContactNTS2D
    elements/zeroLengthInterface2D
-   elements/zeroLengthImpact3D 
+   elements/zeroLengthImpact3D
    elements/zeroLengthContactASDimplex
 
-2. Trusss Elements
+**Truss Elements**
 
 .. toctree::
    :maxdepth: 1
@@ -47,16 +49,16 @@ The following subsections contain information about **$eleType** and the number 
    elements/Truss
    elements/CorotationalTruss
    elements/InertiaTruss
+   elements/Truss2
 
-
-3. Beam Column Elements
+**Beam Column Elements**
 
 .. toctree::
    :maxdepth: 1
 
    elements/elasticBeamColumn
    elements/dispBeamColumn
-   elements/forceBeamColumn   
+   elements/forceBeamColumn
    elements/ModElasticBeam
    elements/ElasticBeamColumnElementWithStiffnessModifiers
    elements/ElasticTimoshenkoBeamColumnElement
@@ -70,9 +72,10 @@ The following subsections contain information about **$eleType** and the number 
    elements/dispBeamColumnAsym
    elements/mixedBeamColumnAsym
    elements/E_SFI
+   elements/SFI_MVLEM
+   elements/Pipe
 
-
-4. Quadrilateral & Shell Elements
+**Quadrilateral & Shell Elements**
 
 .. toctree::
    :maxdepth: 1
@@ -90,7 +93,7 @@ The following subsections contain information about **$eleType** and the number 
    elements/MEFI
 
    
-5. Triangles
+**Triangles**
 
 .. toctree::
    :maxdepth: 1
@@ -100,7 +103,7 @@ The following subsections contain information about **$eleType** and the number 
    elements/ShellNLDKGT
    elements/ASDShellT3
 
-6. Bricks
+**Bricks**
 
 .. toctree::
    :maxdepth: 1
@@ -108,8 +111,9 @@ The following subsections contain information about **$eleType** and the number 
    elements/stdBrick
    elements/bbarBrick
    elements/SSPbrick
+   elements/TwentyNodeBrick
 
-7. Tetrahedrons
+**Tetrahedrons**
 
 .. toctree::
    :maxdepth: 1
@@ -117,8 +121,7 @@ The following subsections contain information about **$eleType** and the number 
    elements/FourNodeTetrahedron
    elements/TenNodeTetrahedron
 
-
-8. Joint Elements
+**Joint Elements**
 
 .. toctree::
    :maxdepth: 1
@@ -129,14 +132,14 @@ The following subsections contain information about **$eleType** and the number 
    elements/Inno3DPnPJoint
    elements/LehighJoint2D
 
-9. Link Elements
+**Link Elements**
 
 .. toctree::
    :maxdepth: 1
 
    elements/TwoNodeLink
 
-10. Bearing Elements
+**Bearing Elements**
 
 .. toctree::
    :maxdepth: 1
@@ -157,9 +160,7 @@ The following subsections contain information about **$eleType** and the number 
    elements/FPBearingPTV
    elements/TripleFrictionPendulumX
 
-
-
-11. U-P Elements (saturated soil)
+**U-P Elements (saturated soil)**
 
 .. toctree::
    :maxdepth: 1
@@ -173,7 +174,7 @@ The following subsections contain information about **$eleType** and the number 
    elements/SSPquadUP
    elements/SSPbrickUP
 
-12. Contact
+**Contact**
 
 .. toctree::
    :maxdepth: 1
@@ -184,24 +185,24 @@ The following subsections contain information about **$eleType** and the number 
    elements/BeamContact3D
    elements/BeamEndContact3D
 
-13. Cable
+**Cable**
 
 .. toctree::
    :maxdepth: 1
 
    elements/CatenaryCableElement
 
-14. Absorbing Elements
+**Absorbing Elements**
 
 .. toctree::
-   :maxdepth: 1   
+   :maxdepth: 1
 
    elements/PML
 
-15. Misc.
+**Miscellaneous**
 
 .. toctree::
-   :maxdepth: 1   
+   :maxdepth: 1
 
    elements/ShallowFoundationGen
    elements/SurfaceLoad
@@ -215,4 +216,27 @@ The following subsections contain information about **$eleType** and the number 
    elements/FSIFluidBoundaryElement2D
    elements/FSIFluidElement2D
    elements/FSIInterfaceElement2D
+   elements/MasonPan12
+   elements/PFEMElements
+   elements/SensitivityElements
 
+.. rubric:: Discussion
+
+This command is used to construct an Element object and add it to the Domain. An element connects nodes and gives the resisting forces at those nodes, and its stiffness, damping and mass matrices, for the nodal displacements, velocities and accelerations. Its response is usually given by the materials or sections it is built with:
+
+* **zero-length, truss and link elements** use uniaxial materials (:ref:`uniaxialMaterial`), or sections;
+* **beam-column elements** use sections (:ref:`section`), placed at integration points by a :ref:`beamIntegration`, and a coordinate transformation (:ref:`geomTransf`), which also gives the geometric nonlinearity;
+* **continuum elements** (quadrilaterals, triangles, bricks, tetrahedra) use nD materials (:ref:`nDMaterial`), with the stress state, e.g. PlaneStrain or PlaneStress, set by the element;
+* **shell elements** use plate and shell sections, e.g. :ref:`LayeredShell` or :ref:`PlateFiberSection`;
+* **bearing, joint and contact elements** use uniaxial materials, friction models or contact materials, as given on their pages.
+
+.. note::
+
+   #. The nodes, materials, sections, transformations and beam integrations used by an element must be defined before the element. The element takes a copy of each material and section, so one definition may be used by any number of elements.
+   #. The number of degrees of freedom of the nodes, set by the **-ndf** option of the :ref:`model` command, must be the one the element expects, e.g. 2 for a quad in 2D, 3 for a beam-column in 2D and 6 in 3D, or 3 for the u-p elements in 2D. Nodes with different numbers of DOFs can be used in one model by changing **-ndf** with the model command between node definitions.
+   #. The element tag must be unique among the elements.
+   #. Loads applied to an element, e.g. distributed loads on beam-columns or body forces on continuum elements, are given with the **eleLoad** command of a :ref:`pattern`, or by element arguments, as given on each element page.
+   #. Rayleigh damping, set with the **rayleigh** command, is included for all elements that support it; some elements, e.g. zeroLength and truss, include it only with the **-doRayleigh** option. A :ref:`damping` object may be assigned to some elements with the **-damp** option.
+   #. The responses that can be recorded with the element recorder, e.g. **force**, **localForce**, **section ...**, **material ...**, are given on each element page.
+
+Code Developed by: |fmk|

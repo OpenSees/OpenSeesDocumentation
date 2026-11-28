@@ -8,8 +8,17 @@ motion but generates no forces under compressive motion. Usage of the
 command is outlined below and the required input parameters are provided
 in Table 1. All fields are required.
 
-uniaxialMaterial Ratchet $matTag $E fTravel_pSize $InitialfTravel
-$RatType
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Ratchet $matTag $E $fTravel_pSize $InitialfTravel $RatType
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Ratchet', matTag, E, fTravel_pSize, InitialfTravel, RatType)
 
 Table 1 Ratchet material command input parameters.
 

@@ -5,7 +5,17 @@ MultipleShearSpring Element
 
 This command constructs a multiple shear spring (MSS) element consisting of identical shear springs arranged radially to represent isotropic behavior in the local y-z plane. The command name ``MSS`` is an alias for ``multipleShearSpring``.
 
-.. function:: element multipleShearSpring $eleTag $iNode $jNode $nSpring -mat $matTag <-lim $dsp> <-orient <$x1 $x2 $x3> $yp1 $yp2 $yp3> <-mass $m>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element multipleShearSpring $eleTag $iNode $jNode $nSpring -mat $matTag <-lim $dsp> <-orient <$x1 $x2 $x3> $yp1 $yp2 $yp3> <-mass $m>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('multipleShearSpring', eleTag, iNode, jNode, nSpring, '-mat', matTag, <'-lim', dsp>, <'-orient', <x1, x2, x3>, yp1, yp2, yp3>, <'-mass', m>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

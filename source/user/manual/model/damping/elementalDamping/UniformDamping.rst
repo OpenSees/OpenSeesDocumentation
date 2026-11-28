@@ -2,23 +2,33 @@
 .. _UniformDamping:
 
 Uniform Damping
-^^^^^^^^^^^^^^^
+***************
 
-This command is used to construct a uniform damping model.
+This command is used to construct a uniform damping model, which gives a nearly constant damping ratio over a range of frequencies [1]_ [2]_ [3]_.
 
-.. function:: damping Uniform $dampingTag $dampingRatio $freql $freq2 <-activateTime $Ta> <-deactivateTime $Td> <-fact $tsTagScaleFactorVsTime>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: damping Uniform $dampingTag $dampingRatio $freq1 $freq2 <-activateTime $Ta> <-deactivateTime $Td> <-fact $tsTag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.damping('Uniform', dampingTag, dampingRatio, freq1, freq2, '-activateTime', Ta, '-deactivateTime', Td, '-factor', tsTag)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $dampingTag, |integer|, integer tag identifying damping
+   $dampingTag, |integer|, unique tag among damping objects
    $dampingRatio, |float|, target equivalent viscous damping ratio
-   $freql, |float|, lower bound of the frequency range (in units of T^−1)
-   $freq2, |float|, upper bound of the frequency range (in units of T^−1)
-   $Ta, |float|, time when the damping is activated
-   $Td, |float|, time when the damping is deactivated
-   $tsTagScaleFactorVsTime, |integer|, time series tag identifying the scale factor of the damping versus time
+   $freq1, |float|, "lower bound of the frequency range, in cycles per unit time (e.g. Hz)"
+   $freq2, |float|, "upper bound of the frequency range, in cycles per unit time (e.g. Hz)"
+   $Ta, |float|, time at which the damping starts to act (optional: default = 0.0)
+   $Td, |float|, time at which the damping stops acting (optional: default = no end)
+   $tsTag, |integer|, "tag of a time series whose value scales the damping over time (optional). In Python the option is **-factor**; in Tcl **-fact** or **-factor**"
 
 
 .. figure:: UniformDamping.png
@@ -28,16 +38,26 @@ This command is used to construct a uniform damping model.
 
 	Uniform Damping
 
-.. admonition:: Example 
+.. admonition:: Example:
 
-   The following is used to construct a uniform damping with damping ratio of **0.05** in the frequency range of **1.0** ~ **100** Hz.
+   The following example creates a uniform damping with a damping ratio of **0.05** in the frequency range of **1.0** to **100.0** Hz.
 
-   .. code-block:: tcl
+   .. tabs::
 
-      damping Uniform 1 0.05 1.0 100.0 
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            damping Uniform 1 0.05 1.0 100.0
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.damping('Uniform', 1, 0.05, 1.0, 100.0)
 
 
-   The following is an example for an SDOF system.
+   The following is a complete Tcl example for an SDOF system.
 
    .. literalinclude:: UniformDamping.tcl
       :language: tcl

@@ -1,35 +1,57 @@
+.. _systemSuperLU:
+
 SuperLU System
---------------
+**************
 
-This command is used to construct a SparseGEN linear system of equation object. As the name implies, this class is used for sparse matrix systems. The solution of the sparse matrix is carried out using .. `SuperLU <https://portal.nersc.gov/project/sparse/superlu/>`_. To following command is used to construct such a system:
+.. tabs::
 
-.. function:: system SuperLU
+   .. tab:: Tcl
+
+      .. function:: system SuperLU <-permSpec $permSpec> <-symm>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.system('SuperLU', '-permSpec', permSpec, '-symm')
+
+.. csv-table:: 
+   :header: "Argument", "Type", "Description"
+   :widths: 10, 10, 40
+
+   $permSpec, |integer|, "how SuperLU reorders the columns of the matrix: **0** none (the numbering of the :ref:`numberer` is used), **1** minimum degree ordering of :math:`A^T A`, **2** minimum degree ordering of :math:`A^T + A`, **3** approximate minimum degree column ordering (COLAMD) (optional: default = 1)"
+   -symm, |string|, "the matrix is known to be symmetric, which SuperLU uses to choose its pivots (optional)"
+
+
+.. rubric:: Discussion
+
+This command is used to construct a SparseGEN linear system of equations, for sparse matrices that need not be symmetric, which is solved using the `SuperLU <https://portal.nersc.gov/project/sparse/superlu/>`_ library [1]_.
 
 .. note::
 
-  1. When using the SuperLU system, the software will renumber the equations to ensure a fast solve. As a consequence it is a waste of time specifying anything but a Plain numberer.
-  2. The original and still working command was ``system SparseGEN``
+   #. The command can also be given as **SparseGEN** or **SparseGeneral**.
+   #. SuperLU reorders the equations itself (**permSpec** = 1 by default), so there is little point in using any numberer but **Plain**.
+   #. In the Tcl interpreter of versions up to 3.8.0, **-permSpec** and **-symm** are not available and SuperLU does not reorder the equations (**permSpec** = 0), so a numberer that reduces fill-in, e.g. **RCM**, should be used.
+   #. As the matrix does not need to be symmetric or positive definite, this system can be used with any element, material and constraint handler.
 
-.. admonition:: Example 
+.. admonition:: Example:
 
-   The following example shows how to construct a SuperLU system
+   The following example creates a **SuperLU** system.
 
-   1. **Tcl Code**
+   .. tabs::
 
-   .. code-block:: tcl
+      .. tab:: Tcl
 
-      system SuperLU
+         .. code-block:: tcl
 
-   2. **Python Code**
+            system SuperLU
 
-   .. code-block:: python
+      .. tab:: Python
 
-      system('SuperLU')
+         .. code-block:: python
 
+            ops.system('SuperLU')
 
-Code developed by: |fmk|
+Code Developed by: |fmk|
 
-.. [REFERENCES]
-
-   James W. Demmel and Stanley C. Eisenstat and John R. Gilbert and Xiaoye S. Li and Joseph W. H. Liu, "A supernodal approach to sparse partial pivoting", SIAM J. Matrix Analysis and Applications, 20(3), 720-755, 1999.
-
+.. [1] James W. Demmel, Stanley C. Eisenstat, John R. Gilbert, Xiaoye S. Li and Joseph W. H. Liu, "A supernodal approach to sparse partial pivoting", SIAM J. Matrix Analysis and Applications, 20(3), 720-755, 1999.

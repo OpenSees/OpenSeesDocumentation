@@ -5,7 +5,17 @@ Elastic Multi-Linear Material
 
 This command constructs a multi-linear elastic uniaxial material defined by strain-stress points.
 
-.. function:: uniaxialMaterial ElasticMultiLinear $matTag <$eta> -strain $strainPoints -stress $stressPoints
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial ElasticMultiLinear $matTag <$eta> -strain $strainPoints -stress $stressPoints
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('ElasticMultiLinear', matTag, <eta>, '-strain', *strainPoints, '-stress', *stressPoints)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -26,6 +36,11 @@ The material is path-independent: unloading and reloading follow the same multi-
    :name: fig-ElasticMultiLinear-response
 
    ElasticMultiLinear material stress-strain behavior.
+
+.. note::
+
+   #. Loading and unloading follow the same curve, so no energy is dissipated.
+   #. Beyond the last point in each direction, the curve continues with the slope of the last segment.
 
 .. admonition:: Example
 

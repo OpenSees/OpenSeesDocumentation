@@ -5,7 +5,17 @@ KikuchiBearing Element
 
 This command constructs a three-dimensional elastomeric bearing element with multiple normal springs parallel to the local x-axis and multiple shear springs distributed in the local y-z plane. Use with ``-ndm 3 -ndf 6``.
 
-.. function:: element KikuchiBearing $eleTag $iNode $jNode -shape $shape -size $size $totalRubber <-totalHeight $totalHeight> -nMSS $nMSS -matMSS $matMSSTag <-limDisp $limDisp> -nMNS $nMNS -matMNS $matMNSTag <-lambda $lambda> <-orient <$x1 $x2 $x3> $yp1 $yp2 $yp3> <-mass $m> <-noPDInput> <-noTilt> <-adjustPDOutput $ci $cj> <-doBalance $limFo $limFi $nIter>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element KikuchiBearing $eleTag $iNode $jNode -shape $shape -size $size $totalRubber <-totalHeight $totalHeight> -nMSS $nMSS -matMSS $matMSSTag <-limDisp $limDisp> -nMNS $nMNS -matMNS $matMNSTag <-lambda $lambda> <-orient <$x1 $x2 $x3> $yp1 $yp2 $yp3> <-mass $m> <-noPDInput> <-noTilt> <-adjustPDOutput $ci $cj> <-doBalance $limFo $limFi $nIter>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('KikuchiBearing', eleTag, iNode, jNode, '-shape', shape, '-size', size, totalRubber, <'-totalHeight', totalHeight>, '-nMSS', nMSS, '-matMSS', matMSSTag, <'-limDisp', limDisp>, '-nMNS', nMNS, '-matMNS', matMNSTag, <'-lambda', lambda>, <'-orient', <x1, x2, x3>, yp1, yp2, yp3>, <'-mass', m>, <'-noPDInput'>, <'-noTilt'>, <'-adjustPDOutput', ci, cj>, <'-doBalance', limFo, limFi, nIter>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

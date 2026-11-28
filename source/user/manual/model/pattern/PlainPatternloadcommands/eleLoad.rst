@@ -1,104 +1,115 @@
 .. _eleLoad:
 
 eleLoad Command
-"""""""""""""""
+***************
 
-The eleLoad command is used to construct an ElementalLoad object and add it to the enclosing LoadPattern.
+This command is used to construct ElementalLoad objects, loads that act along or within elements, and add them to the enclosing load pattern. One load is created for each element listed.
 
-.. function:: eleLoad $eleLoad $arg1 $arg2 $arg3 ....
+.. tabs::
 
-The beam column elements all accept eleLoad commands of the following form.
+   .. tab:: Tcl
 
-**Uniform (full span)** – NDM=2:
+      .. function:: eleLoad -ele $eleTag1 <$eleTag2 ...> -type $loadType $arg1 $arg2 ...
 
-.. code::
+      or, for a range of element tags:
 
-   eleLoad -ele $eleTag1 <$eleTag2 ....> -type -beamUniform $Wy <$Wx>
+      .. function:: eleLoad -range $eleTag1 $eleTag2 -type $loadType $arg1 $arg2 ...
 
-**Trapezoidal (partial span, 2D)** – Load varies linearly between *a/L* and *b/L* (normalized, 0 to 1). Transverse and axial intensity at start (*Wy*, *Wx*) and at end (*Wyb*, *Wxb*). Supported by 2D ``elasticBeamColumn`` and ``forceBeamColumn``:
+   .. tab:: Python
 
-.. code::
+      .. code-block:: python
 
-   eleLoad -ele $eleTag1 <$eleTag2 ....> -type -beamUniform $Wya $Wxa $aOverL $bOverL $Wyb $Wxb
+         ops.eleLoad('-ele', *eleTags, '-type', loadType, *args)
 
-**Point load** – NDM=2:
+         # or, for a range of element tags
+         ops.eleLoad('-range', eleTag1, eleTag2, '-type', loadType, *args)
 
-.. code::
+The load types and their arguments are:
 
-   eleLoad -range $eleTag1 $eleTag2 -type -beamPoint $Py $xL <$Px>
+.. tabs::
 
-When NDM=3, the beam column elements accept:
+   .. tab:: Tcl
 
-.. code::
+      .. code-block:: tcl
 
-   eleLoad -ele $eleTag1 <$eleTag2 ....> -type -beamUniform $Wy $Wz <$Wx>
+         # beam-column elements, 2d (ndm = 2)
+         -type -beamUniform $Wy <$Wx <$aOverL $bOverL <$Wyb $Wxb>>>
+         -type -beamPoint   $Py $xL <$Px>
 
-For trapezoidal loads in 3D, use *Wy* *Wz* *Wx* *aOverL* *bOverL* *Wyb* *Wzb* *Wxb*. The 3D ``elasticBeamColumn`` implementation may be triangular rather than trapezoidal; you can combine two element loads (e.g. one uniform, one triangular) to obtain a trapezoid.
+         # beam-column elements, 3d (ndm = 3)
+         -type -beamUniform $Wy $Wz <$Wx <$aOverL $bOverL <$Wyb $Wzb $Wxb>>>
+         -type -beamPoint   $Py $Pz $xL <$Px>
 
-.. code::
+         # continuum and shell elements
+         -type -selfWeight $xFactor $yFactor <$zFactor>
 
-   eleLoad -range $eleTag1 $eleTag2 -type -beamPoint $Py $Pz $xL <$Px>
+   .. tab:: Python
+
+      .. code-block:: python
+
+         # beam-column elements, 2d (ndm = 2)
+         '-type', '-beamUniform', Wy, Wx, aOverL, bOverL, Wyb, Wxb
+         '-type', '-beamPoint',   Py, xL, Px
+
+         # beam-column elements, 3d (ndm = 3)
+         '-type', '-beamUniform', Wy, Wz, Wx, aOverL, bOverL, Wyb, Wzb, Wxb
+         '-type', '-beamPoint',   Py, Pz, xL, Px
+
+         # continuum and shell elements
+         '-type', '-selfWeight', xFactor, yFactor, zFactor
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $eleTags, |intList|,  tags of previously defined elements
-   $Wy $Wx, |float|,    (uniform) distributed load in local y and x (force/length)
-   $Wya $Wxa, |float|,  (trapezoidal) load intensity at start (a) in local y and x
-   $aOverL $bOverL, |float|,  (trapezoidal) start and end of segment, fraction of length (0–1)
-   $Wyb $Wxb, |float|,  (trapezoidal) load intensity at end (b) in local y and x
-   $Wz, |float|,        (3D) distributed load in local z
-   $Py $Pz $Px, |float|,  (point) ref load in local y, z, x
-   $xL, |float|,        location of point load as fraction of element length from node I
+   $eleTag1 $eleTag2 ..., |listInt|, tags of previously defined elements
+   $Wy $Wz $Wx, |float|, "(-beamUniform) distributed load in the local y, z and x directions, per unit length (Wx and Wz optional, default = 0.0)"
+   $aOverL $bOverL, |float|, "(-beamUniform) start and end of the loaded segment, as fractions of the element length (optional: default = 0.0 and 1.0, the full length)"
+   $Wyb $Wzb $Wxb, |float|, "(-beamUniform) load at the end of the segment, for a load that varies linearly along it (optional: default = Wy, Wz and Wx, a uniform load)"
+   $Py $Pz $Px, |float|, "(-beamPoint) point load in the local y, z and x directions (Px optional, default = 0.0)"
+   $xL, |float|, "(-beamPoint) location of the point load, as a fraction of the element length from node I"
+   $xFactor $yFactor $zFactor, |float|, "(-selfWeight) factors applied to the element's body forces in the global x, y and z directions (zFactor optional, default = 0.0)"
 
 .. note::
 
-   The load values are reference loads values, it is the time sereries that provides the load factor. The load factor times the reference values is the load that is actually applied to the node.
-
+   #. The load values are **reference** values. The load actually applied at time :math:`t` is the reference value times the load factor :math:`\lambda(t)` from the pattern's :ref:`timeSeries`.
+   #. The beam loads are in the **local** coordinate system of the element, defined by its geometric transformation (see :ref:`geomTransf`). The local x axis runs from node I to node J.
+   #. With **-beamUniform**, giving only **Wy** (and **Wx**, and in 3d **Wz**) creates a uniform load over the whole element. Giving **aOverL** and **bOverL** loads only that segment. Also giving the end values (**Wyb** ...) makes the load vary linearly along the segment, e.g. a triangular or trapezoidal load. A load over the whole element that varies linearly is given with **aOverL** = 0.0 and **bOverL** = 1.0. However, in Tcl for 3d models the end values are then ignored and a uniform load is applied; use a **bOverL** slightly less than 1.0, e.g. 0.9999999999, to get the varying load.
+   #. **-selfWeight** applies the body forces given when the element was created (e.g. the **b1 b2** arguments of a quad element), multiplied by the factors. It is supported by the continuum (quad, brick, tetrahedral, u-p) elements and some shell elements.
+   #. In Python the load type may also be given without the leading dash, e.g. ``'beamUniform'``.
+   #. Other load types exist for specific elements, e.g. **-beamThermal** and **-shellThermal** for thermal loads, **-surfaceLoad** and **-BrickW**, and, in Python, **-beamUniformMoment**. See the documentation of the elements that use them.
 
 .. warning::
 
-   At the moment, eleLoads do not work with 3D beam-column elements if Corotational geometric transformation is used.
+   At the moment, eleLoads do not work with 3d beam-column elements if the Corotational geometric transformation is used.
 
-.. seealso::
+.. admonition:: Example:
 
-   Trapezoidal beam loads
+   The following example, for a 2d model, applies a uniform load of **-200.0** per unit length (in the local y direction) to element **3**, and a trapezoidal load to element **4** that acts between **0.2** and **0.8** of its length, varying from **-0.5** to **-1.0** per unit length.
 
-.. admonition:: Example
+   .. tabs::
 
-   Uniform distributed load; trapezoidal load on segment from 0.2*L* to 0.8*L* (2D).
+      .. tab:: Tcl
 
-   1. **Tcl Code**
+         .. code-block:: tcl
 
-   .. code-block:: tcl
+            set W 4000.0
+            set width 20.0
+            timeSeries Linear 1
+            pattern Plain 1 1 {
+                eleLoad -ele 3 -type -beamUniform [expr -$W/$width]
+                eleLoad -ele 4 -type -beamUniform -0.5 0.0 0.2 0.8 -1.0 0.0
+            }
 
-      set width 20.0
-      set W 4000.0
-      set wya -0.5
-      set wxa 0.0
-      set aOverL 0.2
-      set bOverL 0.8
-      set wyb -1.0
-      set wxb 0.0
-      timeSeries Linear 1
-      pattern Plain 1 1 {
-          eleLoad -ele 3 -type -beamUniform [expr -$W/$width]
-          eleLoad -ele 4 -type -beamUniform $wya $wxa $aOverL $bOverL $wyb $wxb
-      }
+      .. tab:: Python
 
-   2. **Python Code**
+         .. code-block:: python
 
-   .. code-block:: python
-
-      width = 20.0
-      W = 4000.0
-      wya, wxa = -0.5, 0.0
-      aOverL, bOverL = 0.2, 0.8
-      wyb, wxb = -1.0, 0.0
-      ops.timeSeries('Linear', 1)
-      ops.pattern('Plain', 1, 1)
-      ops.eleLoad('-ele', 3, '-type', 'beamUniform', -W/width)
-      ops.eleLoad('-ele', 4, '-type', 'beamUniform', wya, wxa, aOverL, bOverL, wyb, wxb)
+            W = 4000.0
+            width = 20.0
+            ops.timeSeries('Linear', 1)
+            ops.pattern('Plain', 1, 1)
+            ops.eleLoad('-ele', 3, '-type', '-beamUniform', -W/width)
+            ops.eleLoad('-ele', 4, '-type', '-beamUniform', -0.5, 0.0, 0.2, 0.8, -1.0, 0.0)
 
 Code Developed by: |fmk|

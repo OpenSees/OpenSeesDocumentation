@@ -1,10 +1,20 @@
 .. _Concrete02 :
 
 Concrete02 Material -- Linear Tension Softening
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This command is used to construct a uniaxial concrete material as described in [Yassin1994]_
-.. function:: uniaxialMaterial Concrete02 $matTag $fpc $epsc0 $fpcu $epsU $lambda $ft $Ets 
+This command is used to construct a uniaxial concrete material as described in [#Yassin1994]_
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Concrete02 $matTag $fpc $epsc0 $fpcu $epsU $lambda $ft $Ets
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Concrete02', matTag, fpc, epsc0, fpcu, epsU, lambda, ft, Ets)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -36,6 +46,6 @@ Comparison with Concrete01
   :figclass: align-center
 
 Code Developed by: Filip Filippou, UC Berkeley
-Images Developed by Silvia Mazzoni
+Images Developed by |silvia|
 
-.. [Yassin1994]  Mohd Hisham Mohd Yassin, "Nonlinear Analysis of Prestressed Concrete Structures under Monotonic and Cycling Loads", PhD dissertation, University of California, Berkeley, 1994. 
+.. [#Yassin1994]  Mohd Hisham Mohd Yassin, "Nonlinear Analysis of Prestressed Concrete Structures under Monotonic and Cycling Loads", PhD dissertation, University of California, Berkeley, 1994. 

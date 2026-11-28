@@ -3,7 +3,17 @@ FrictionSpringDamper Material
 
 This command is used to construct a FrictionSpringDamper uniaxial material object. The material models the force-deformation response of a self-centering friction spring damper. The model is based on the behavior described by Wang et al. (2019) in series with an elastic stiffness.
 
-.. function:: uniaxialMaterial FrictionSpringDamper $matTag $Ke $K $Kp $preload <-initialStrain $initStrain>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial FrictionSpringDamper $matTag $Ke $K $Kp $preload <-initialStrain $initStrain>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('FrictionSpringDamper', matTag, Ke, K, Kp, preload, <'-initialStrain', initStrain>)
 
 .. list-table::
 	:header-rows: 1

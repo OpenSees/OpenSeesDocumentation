@@ -1,7 +1,7 @@
 .. _TripleFrictionPendulumX:
 
 TripleFrictionPendulumX Element
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct the TripleFrictionPendulumX element [KimConstantinou2022]_ [KimConstantinou2023]_ [KimConstantinou2024]_ object, which is an extension of the TripleFrictionPendulum element [DaoEtAl2013]_ with added capability for accounting for heating effects on the frictional behavior of triple friction pendulum isolators. The horizontal behavior of the element is achieved by the series model, which consists of properly combined hysteretic/frictional and multidirectional gap elements.  
 
@@ -53,9 +53,17 @@ For more information about the element formulation, please refer to the referenc
 
    **Figure 3. Geometry of Triple FP bearing in accordance with OpenSees Commands**
   
-.. admonition:: Command
+.. tabs::
 
-   **element TripleFrictionPendulumX $eleTag $iNode $jNode $Tag1 $Tag2 $vertMatTag $rotZMatTag $rotXMatTag $rotYMatTag $kpFactor $kTFactor $kvFactor $Mu1 $Mu2 $Mu3 $L1 $L2 $L3 $d1_star $d2_star $d3_star $b1 $b2 $b3 $t2 $t3 $W $uy $kvt $minFv $Tol $refPressure1 $refPressure2 $refPressure3 $Diffusivity $Conductivity $Temperature0 $rateParameter $kTmodels $unit**
+   .. tab:: Tcl
+
+      .. function:: element TripleFrictionPendulumX $eleTag $iNode $jNode $Tag1 $Tag2 $vertMatTag $rotZMatTag $rotXMatTag $rotYMatTag $kpFactor $kTFactor $kvFactor $Mu1 $Mu2 $Mu3 $L1 $L2 $L3 $d1_star $d2_star $d3_star $b1 $b2 $b3 $t2 $t3 $W $uy $kvt $minFv $Tol $refPressure1 $refPressure2 $refPressure3 $Diffusivity $Conductivity $Temperature0 $rateParameter $kTmodels $unit
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('TripleFrictionPendulumX', eleTag, iNode, jNode, Tag1, Tag2, vertMatTag, rotZMatTag, rotXMatTag, rotYMatTag, kpFactor, kTFactor, kvFactor, Mu1, Mu2, Mu3, L1, L2, L3, d1_star, d2_star, d3_star, b1, b2, b3, t2, t3, W, uy, kvt, minFv, Tol, refPressure1, refPressure2, refPressure3, Diffusivity, Conductivity, Temperature0, rateParameter, kTmodels, unit)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"

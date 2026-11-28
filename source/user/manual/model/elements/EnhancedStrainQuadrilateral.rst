@@ -5,7 +5,17 @@ Enhanced Strain Quadrilateral Element
 
 This command constructs a four-node quadrilateral element using a bilinear isoparametric formulation with enhanced strain modes. The command name in OpenSees is ``enhancedQuad``. Use with ``-ndm 2 -ndf 2``.
 
-.. function:: element enhancedQuad $eleTag $iNode $jNode $kNode $lNode $thick $type $matTag
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element enhancedQuad $eleTag $iNode $jNode $kNode $lNode $thick $type $matTag
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('enhancedQuad', eleTag, iNode, jNode, kNode, lNode, thick, type, matTag)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

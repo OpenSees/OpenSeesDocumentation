@@ -2,21 +2,31 @@
 .. _SecStifDamping:
 
 Secant Stiffness-Proportional Damping
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+*************************************
 
-This command is used to construct a secant stiffness-proportional damping model.
+This command is used to construct a secant stiffness-proportional damping model [1]_.
 
-.. function:: damping SecStiff $dampingTag $dampingFactor <-activateTime $Ta> <-deactivateTime $Td> <-fact $tsTagScaleFactorVsTime>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: damping SecStiff $dampingTag $dampingFactor <-activateTime $Ta> <-deactivateTime $Td> <-fact $tsTag>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.damping('SecStiff', dampingTag, dampingFactor, '-activateTime', Ta, '-deactivateTime', Td, '-factor', tsTag)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $dampingTag, |integer|, integer tag identifying damping
-   $dampingFactor, |float|, coefficient used in the secant stiffness-proportional damping 
-   $Ta, |float|, time when the damping is activated
-   $Td, |float|, time when the damping is deactivated
-   $tsTagScaleFactorVsTime, |integer|, time series tag identifying the scale factor of the damping versus time
+   $dampingTag, |integer|, unique tag among damping objects
+   $dampingFactor, |float|, coefficient of the secant stiffness-proportional damping
+   $Ta, |float|, time at which the damping starts to act (optional: default = 0.0)
+   $Td, |float|, time at which the damping stops acting (optional: default = no end)
+   $tsTag, |integer|, "tag of a time series whose value scales the damping over time (optional). In Python the option is **-factor**; in Tcl **-fact** or **-factor**"
 
 
 .. figure:: SecStifDamping.png
@@ -26,16 +36,26 @@ This command is used to construct a secant stiffness-proportional damping model.
 
 	Secant Stiffness-Proportional Damping
 
-.. admonition:: Example 
+.. admonition:: Example:
 
-   The following is used to construct a secant stiffness-proportional damping with damping factor of **0.05**.
+   The following example creates a secant stiffness-proportional damping with a damping factor of **0.05**.
 
-   .. code-block:: tcl
+   .. tabs::
 
-      damping SecStiff 1 0.05
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            damping SecStiff 1 0.05
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.damping('SecStiff', 1, 0.05)
 
 
-   The following is an example for an SDOF system.
+   The following is a complete Tcl example for an SDOF system.
 
    .. literalinclude:: SecStifDamping.tcl
       :language: tcl

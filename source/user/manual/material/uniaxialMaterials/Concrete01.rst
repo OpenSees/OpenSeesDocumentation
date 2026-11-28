@@ -1,11 +1,21 @@
 .. _Concrete01 :
 
 Concrete01 Material -- Zero Tensile Strength
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This command is used to construct a uniaxial Kent-Scott-Park concrete material object with degraded linear unloading/reloading stiffness according to the work of Karsan-Jirsa and no tensile strength. (REF: Fedeas). 
 
-.. function:: uniaxialMaterial Concrete01  $matTag $fpc $epsc0 $fpcu $epsu
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial Concrete01 $matTag $fpc $epsc0 $fpcu $epsu
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('Concrete01', matTag, fpc, epsc0, fpcu, epsu)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -27,12 +37,24 @@ Typical Hysteretic Stress-Strain Relation for material
   :align: center
   :figclass: align-center
 
-.. Example::
-  .. code-bloc::
-    uniaxialMaterial Concrete01 1 -4.0 -0.002 0.0 -0.005; 
+.. admonition:: Example:
 
-  The code above would create a Concrete01 uniaxial material with tag 1 with compression strength of 4.0 at strain 0.002 and reaches ultimate strength of 0.0 at strain of 0.005
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            uniaxialMaterial Concrete01 1 -4.0 -0.002 0.0 -0.005
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.uniaxialMaterial('Concrete01', 1, -4.0, -0.002, 0.0, -0.005)
+
+   The code above would create a Concrete01 uniaxial material with tag 1 with compression strength of 4.0 at strain 0.002 and reaches ultimate strength of 0.0 at strain of 0.005
 
 Code Developed by: Filip Filippou, UC Berkeley
-Images Developed by Silvia Mazzoni
+Images Developed by |silvia|
 

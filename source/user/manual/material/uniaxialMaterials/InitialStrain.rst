@@ -5,7 +5,17 @@ InitStrain Material Wrapper
 
 This command is used to construct an InitStrain (or InitialStrain) uniaxial material wrapper. The wrapper imposes an initial strain on the wrapped material so that the effective strain seen by the wrapped material is the applied strain plus the initial strain. After the constructor, no special state is maintained.
 
-.. function:: uniaxialMaterial InitStrain $matTag $otherTag $eps0
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: uniaxialMaterial InitStrain $matTag $otherTag $eps0
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.uniaxialMaterial('InitStrain', matTag, otherTag, eps0)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"

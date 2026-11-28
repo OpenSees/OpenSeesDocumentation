@@ -12,7 +12,17 @@ It constrains the displacements of the constrained node (NC) to be the **weighte
 
 The constrained node should be inside (or on the boundary of) the domain defined by the retained nodes.
 
-.. function:: element ASDEmbeddedNodeElement $eleTag $Cnode $Rnode1 $Rnode2 $Rnode3 <$Rnode4> <-rot> <-p> <-K $K> <-KP $KP>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element ASDEmbeddedNodeElement $eleTag $Cnode $Rnode1 $Rnode2 $Rnode3 <$Rnode4> <-rot> <-p> <-K $K> <-KP $KP>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('ASDEmbeddedNodeElement', eleTag, Cnode, Rnode1, Rnode2, Rnode3, <Rnode4>, <'-rot'>, <'-p'>, <'-K', K>, <'-KP', KP>)
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"

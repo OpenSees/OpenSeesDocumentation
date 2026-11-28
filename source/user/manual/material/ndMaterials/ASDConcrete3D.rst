@@ -13,15 +13,18 @@ ASDConcrete3D Material
 | To improve robustness and convergence of the simulation in case of strain-softening, this model optionally allows to use the IMPL-EX integration scheme (a mixed IMPLicit EXplicit integration scheme).
 
 
-.. function::
-   nDMaterial ASDConcrete3D $tag $E $v <-rho $rho>
-   <-fc $fc> <-ft $ft>
-   <-Te $Te -Ts $Ts <-Td $Td>>
-   <-Ce $Ce -Cs $Cs <-Cd $Cd>>
-   <-implex> <-implexControl $implexErrorTolerance $implexTimeReductionLimit> <-implexAlpha $alpha>
-   <-crackPlanes $nct $ncc $smoothingAngle>
-   <-eta $eta> <-tangent> <-autoRegularization $lch_ref> <-Kc $Kc>
-   <-cdf $cdf>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: nDMaterial ASDConcrete3D $tag $E $v <-rho $rho> <-fc $fc> <-ft $ft> <-Te $Te -Ts $Ts <-Td $Td>> <-Ce $Ce -Cs $Cs <-Cd $Cd>> <-implex> <-implexControl $implexErrorTolerance $implexTimeReductionLimit> <-implexAlpha $alpha> <-crackPlanes $nct $ncc $smoothingAngle> <-eta $eta> <-tangent> <-autoRegularization $lch_ref> <-Kc $Kc> <-cdf $cdf>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.nDMaterial('ASDConcrete3D', tag, E, v, <'-rho', rho>, <'-fc', fc>, <'-ft', ft>, <'-Te', Te, '-Ts', Ts, <'-Td', Td>>, <'-Ce', Ce, '-Cs', Cs, <'-Cd', Cd>>, <'-implex'>, <'-implexControl', implexErrorTolerance, implexTimeReductionLimit>, <'-implexAlpha', alpha>, <'-crackPlanes', nct, ncc, smoothingAngle>, <'-eta', eta>, <'-tangent'>, <'-autoRegularization', lch_ref>, <'-Kc', Kc>, <'-cdf', cdf>)
+
 
 .. csv-table:: 
    :header: "Argument", "Type", "Description"
@@ -47,6 +50,7 @@ ASDConcrete3D Material
    -autoRegularization $lch_ref, |string| + |float|, "Optional. If defined, and if the tensile and/or the compressive hardening-softening law has strain-softening, the area under the hardening-softening law is assumed to be a real fracture energy (:math:`G_f` with dimension = :math:`F/L`), and the specific fracture energy :math:`g_f` (with dimension = :math:`F/L^2`) is automatically computed as :math:`g_f=G_f/l_{ch}`, where :math:`l_{ch}` is the characteristic length of the Finite Element. In this case $lch_ref is 1. If, instead, the area is a specific fracture energy (:math:`g_{f,ref}` with dimension = :math:`F/L^2`), $lch_ref should be set equal to the experimental size used to obtain the strain from the displacement jump. In this case, the regularization will be performed as :math:`g_f=G_f/l_{ch} = g_{f,ref}*l_{ch,ref}/l_{ch}`"
    -Kc $Kc, |string| + |float|, "
    | Optional. **-Kc**: A keyword that precedes the float. **$Kc**: A coefficient that defines the shape of the failure surface in triaxial compression. It must be :math:`1/2 < K_c <= 1`, default = :math:`2/3`. The lower :math:`K_c`, the stronger is the material in triaxial compression:
+
    .. figure:: ASDConcrete3D_Kc.png
       :align: center
       :figclass: align-center
@@ -143,8 +147,8 @@ Usage Notes
 References
 """"""""""
 
-.. [Petracca2022] Petracca, M., Camata, G., Spacone, E., & Pelà, L. (2022). "Efficient Constitutive Model for Continuous Micro-Modeling of Masonry Structures" International Journal of Architectural Heritage, 1-13 (`Link to article <https://www.researchgate.net/profile/Luca-Pela/publication/363656245_Efficient_Constitutive_Model_for_Continuous_Micro-Modeling_of_Masonry_Structures/links/6332e7f1165ca22787785134/Efficient-Constitutive-Model-for-Continuous-Micro-Modeling-of-Masonry-Structures.pdf>`_)
+* Petracca, M., Camata, G., Spacone, E., & Pelà, L. (2022). "Efficient Constitutive Model for Continuous Micro-Modeling of Masonry Structures" International Journal of Architectural Heritage, 1-13 (`Link to article <https://www.researchgate.net/profile/Luca-Pela/publication/363656245_Efficient_Constitutive_Model_for_Continuous_Micro-Modeling_of_Masonry_Structures/links/6332e7f1165ca22787785134/Efficient-Constitutive-Model-for-Continuous-Micro-Modeling-of-Masonry-Structures.pdf>`__)
 
-.. [Oliver2008] Oliver, J., Huespe, A. E., & Cante, J. C. (2008). "An implicit/explicit integration scheme to increase computability of non-linear material and contact/friction problems" Computer Methods in Applied Mechanics and Engineering, 197(21-24), 1865-1889 (`Link to article <https://core.ac.uk/download/pdf/325948712.pdf>`_)
+* Oliver, J., Huespe, A. E., & Cante, J. C. (2008). "An implicit/explicit integration scheme to increase computability of non-linear material and contact/friction problems" Computer Methods in Applied Mechanics and Engineering, 197(21-24), 1865-1889 (`Link to article <https://core.ac.uk/download/pdf/325948712.pdf>`__)
 
 Code Developed by: **Massimo Petracca** at ASDEA Software, Italy.

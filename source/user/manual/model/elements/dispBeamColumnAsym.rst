@@ -1,16 +1,26 @@
 .. _dispBeamColumnAsym:
 
 Displacement-Based Beam Element (Asymmetric Sections)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 This command is used to construct a **DispBeamColumnAsym3d** element object, which is suitable for modeling flexural, flexural-torsionl and torsional buckling of members with asymmetric section such as angles and tees. It can also be used to model members with doublely-symmetric sections. The corotational total Lagrangian method is used to capture the axial-flexural-torsional interaction behavior, while the fiber section method is used for modeling material nonlinearity. The fibers and coordinates of the shear center should be defined with respect to the principal axes of the section. Note that warping is not considered in this element.
 
 For more information about the element formulation, please refer to the references at the end of this page.
 
-**TCL ELEMENT COMMAND**
-
 For 3D problems:
 
-.. function:: element dispBeamColumnAsym $eleTag $iNode $jNode $numIntgrPts $secTag $transfTag <-shearCenter $y0 $z0> <-integration integrType>
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. function:: element dispBeamColumnAsym $eleTag $iNode $jNode $numIntgrPts $secTag $transfTag <-shearCenter $y0 $z0> <-integration $integrType> <-mass $massDens> <-cMass>
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.element('dispBeamColumnAsym', eleTag, iNode, jNode, transfTag, integrTag, <'-shearCenter', y0, z0>, <'-mass', massDens>, <'-cMass'>)
+
+**Tcl arguments**
 
 The required arguments are:
 
@@ -34,6 +44,9 @@ The optional arguments are:
    "", $y0  $z0,	|float|,  coordinates of the shear center S w.r.t. the centroid C and the principal axes (Fig. 1) (default y0=z0=0.0)
    -integration, "", "",	  used to select integration type
    "", integrType,	|string|, "numerical integration type, options are Lobatto, Legendre, Radau, NewtonCotes, Trapzoidal (default = Lobatto)"
+   -mass, "", "",	  "element mass per unit length (optional: default = 0.0)"
+   "", $massDens,	|float|,  mass per unit length
+   -cMass, "", "",	  "form a consistent mass matrix (optional: default = lumped)"
 
 .. figure:: dispBeamColumnAsym_Fig1.jpg
 	:align: center
@@ -42,11 +55,7 @@ The optional arguments are:
 
 	Fig. 1: Coordinate systems for members with asymmetric sections (CC': centroidal axis, SS': shear center axis)
 
-**PYTHON ELEMENT COMMAND**
-
-For 3D problems:
-
-.. function:: element  ('dispBeamColumnAsym', $eleTag, $iNode, $jNode, $transfTag, $integrTag, '-shearCenter', $y0, $z0)
+**Python arguments**
 
 The required arguments are:
 
@@ -271,4 +280,4 @@ NOTES:
 
 #. Du, X., & Hajjar, J. (2021). Three-dimensional nonlinear displacement-based beam element for members with angle and tee sections. Engineering Structures, 239, 112239.
 
-Code developed by: `Xinlong Du <https://github.com/dxl9838/>`_ |dxl| (Northeastern University).
+Code developed by: `Xinlong Du <https://github.com/dxl9838/>`__ (Northeastern University).

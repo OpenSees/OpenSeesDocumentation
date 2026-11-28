@@ -1,29 +1,50 @@
+.. _systemFullGeneral:
+
 FullGeneral System
-------------------
+******************
 
-This command is used to construct a Full General linear system of equation object. As the name implies, the class utilizes NO space saving techniques to cut down on the amount of memory used. If the matrix is of size, nxn, then storage for an nxn array is sought from memory when the program runs. When a solution is required, the Lapack routines DGESV and DGETRS are used. The following command is used to construct such a system:
+.. tabs::
 
-.. function:: system FullGeneral
+   .. tab:: Tcl
+
+      .. function:: system FullGeneral
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         ops.system('FullGeneral')
+
+
+.. rubric:: Discussion
+
+This command is used to construct a FullGeneral linear system of equations. The whole n×n matrix is stored, with no attempt to save space, and the equations are solved using the LAPACK routines DGESV and DGETRS.
 
 .. warning::
-   1. This type of system should almost never be used in production! This is because it requires a lot more memory than every other solver and takes more time in the actual solving operation than any other solver. 
-   2. It is required if the user is interested in looking at the global system matrix, using the **printA** command
 
-.. admonition:: Example 
+   This system should almost never be used in production. It needs far more memory than the other systems, as the storage grows with the square of the number of equations, and it takes much longer to solve.
 
-   The following example shows how to construct a FullGeneral system
+.. note::
 
-   1. **Tcl Code**
+   #. It is needed to print or return the whole matrix of the system with the :ref:`printA` command.
+   #. As all the terms of the matrix are stored, it is the only system to which the full modal damping matrix of the :ref:`modalDamping` command is added.
 
-   .. code-block:: tcl
+.. admonition:: Example:
 
-      system FullGeneral
+   The following example creates a **FullGeneral** system.
 
+   .. tabs::
 
-   2. **Python Code**
+      .. tab:: Tcl
 
-   .. code-block:: python
+         .. code-block:: tcl
 
-      system('FullGeneral')
+            system FullGeneral
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.system('FullGeneral')
 
 Code Developed by: |fmk|

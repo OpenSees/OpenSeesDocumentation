@@ -1,38 +1,60 @@
+.. _systemUmfpack:
+
 Umfpack System
---------------
+**************
 
-This command is used to construct a sparse system of equations which uses the `UmfPack <https://people.sc.fsu.edu/~jburkardt/cpp_src/umfpack/umfpack.html>`_  solver. The following command is used to construct such a system:
+.. tabs::
 
-.. function:: system Umfpack <-lvalueFact $LVALUE>
+   .. tab:: Tcl
 
-(LVALUE*the number of nonzero entries) is the amount of additional memory set aside for fill in during the matrix solution, by default the LVALUE factor is 10. You only need to experiment with this if you get error messages back about LVALUE being too small.
+      .. function:: system Umfpack <-useLongIndices>
 
-.. admonition:: Example 
+   .. tab:: Python
 
-   The following example shows how to construct a SuperLU system
+      .. code-block:: python
 
-   1. **Tcl Code**
+         ops.system('Umfpack', '-useLongIndices')
 
-   .. code-block:: tcl
+.. csv-table:: 
+   :header: "Argument", "Type", "Description"
+   :widths: 10, 10, 40
 
-      system Umfpack
-
-   2. **Python Code**
-
-   .. code-block:: python
-
-      system('Umfpack')
+   -useLongIndices, |string|, "use 64-bit (long) integer indices, needed for very large systems (optional)"
 
 
-Code developed by: |fmk|
+.. rubric:: Discussion
 
-.. [REFERNCES]
+This command is used to construct a sparse linear system of equations, for matrices that need not be symmetric, which is solved using the `UMFPACK <https://people.engr.tamu.edu/davis/suitesparse.html>`_ library [1]_ [2]_ [3]_ [4]_.
 
-   1. A column pre-ordering strategy for the unsymmetric-pattern multifrontal method, T. A. Davis, ACM Transactions on Mathematical Software, vol 30, no. 2, June 2004, pp. 165-195.
+.. note::
 
-   2. Algorithm 832: UMFPACK, an unsymmetric-pattern multifrontal method, T. A. Davis, ACM Transactions on Mathematical Software, vol 30, no. 2, June 2004, pp. 196-199.
+   #. The command can also be given as **UmfPack**.
+   #. UMFPACK reorders the equations itself to reduce fill-in, so there is little point in using any numberer but **Plain**.
+   #. As the matrix does not need to be symmetric or positive definite, this system can be used with any element, material and constraint handler. It is a good general-purpose choice for large models.
+   #. Options ``-lvalueFact``, ``-factorOnce`` and ``-printTime`` given in older scripts are accepted by Tcl but have no effect.
+   #. In the Tcl interpreter of versions up to 3.8.0, **-useLongIndices** is not available.
 
-   3. A combined unifrontal/multifrontal method for unsymmetric sparse matrices, T. A. Davis and I. S. Duff, ACM Transactions on Mathematical Software, vol. 25, no. 1, pp. 1-19, March 1999.
-   
-   4. An unsymmetric-pattern multifrontal method for sparse LU factorization, T. A. Davis and I. S. Duff, SIAM Journal on Matrix Analysis and Applications, vol 18, no. 1, pp. 140-158, Jan. 1997.
-   
+.. admonition:: Example:
+
+   The following example creates an **Umfpack** system.
+
+   .. tabs::
+
+      .. tab:: Tcl
+
+         .. code-block:: tcl
+
+            system Umfpack
+
+      .. tab:: Python
+
+         .. code-block:: python
+
+            ops.system('Umfpack')
+
+Code Developed by: |fmk|
+
+.. [1] T. A. Davis, "A column pre-ordering strategy for the unsymmetric-pattern multifrontal method", ACM Transactions on Mathematical Software, 30(2), 165-195, 2004.
+.. [2] T. A. Davis, "Algorithm 832: UMFPACK, an unsymmetric-pattern multifrontal method", ACM Transactions on Mathematical Software, 30(2), 196-199, 2004.
+.. [3] T. A. Davis and I. S. Duff, "A combined unifrontal/multifrontal method for unsymmetric sparse matrices", ACM Transactions on Mathematical Software, 25(1), 1-19, 1999.
+.. [4] T. A. Davis and I. S. Duff, "An unsymmetric-pattern multifrontal method for sparse LU factorization", SIAM Journal on Matrix Analysis and Applications, 18(1), 140-158, 1997.
