@@ -1,7 +1,7 @@
 .. _PlasticFlowType:
 
 Plastic Flow Directions
-^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 Specifies the direction of plastic flow :math:`\mathbf{m}` used to define evolution of the plastic strain (see :ref:`ASDPlasticTheory`). The plastic flow direction determines how plastic strain components develop and influences both volumetric and deviatoric plastic deformation.
 
@@ -14,6 +14,7 @@ Available functions:
 
 
 .. _`VonMises_PF`:
+
 VonMises_PF
 """""""""""
 Defines a plastic flow direction derived from the `Von Mises Yield Criterion <https://en.wikipedia.org/wiki/Von_Mises_yield_criterion>`_. Its definition. It is the stress-derivative of the :ref:`VonMises_YF`.
@@ -50,6 +51,7 @@ Defines a plastic flow direction derived from the `Von Mises Yield Criterion <ht
 
 
 .. _`DruckerPrager_PF`:
+
 DruckerPrager_PF
 """"""""""""""""
 Defines a plastic flow direction derived from the `Drucker-Prager Yield Criterion <https://en.wikipedia.org/wiki/Drucker%E2%80%93Prager_yield_criterion>`_.  It is the stress-derivative of the :ref:`DruckerPrager_YF`.
@@ -89,6 +91,7 @@ Defines a plastic flow direction derived from the `Drucker-Prager Yield Criterio
 
 
 .. _`ConstantDilatancy_PF`:
+
 ConstantDilatancy_PF
 """"""""""""""""""""
 

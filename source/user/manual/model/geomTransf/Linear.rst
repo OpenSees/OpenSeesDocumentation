@@ -28,7 +28,7 @@ This command constructs a linear coordinate transformation (LinearCrdTransf) obj
    :widths: 10, 10, 40
 
    $transfTag, |integer|, integer tag identifying the transformation
-   $vecxzX $vecxzY $vecxzZ, |float|, "components, in global coordinates, of vecxz: a vector lying in the local x-z plane of the element. Required in 3D only. See :ref:`previous <geomTransf>`.""
+   $vecxzX $vecxzY $vecxzZ, |float|, "components, in global coordinates, of vecxz: a vector lying in the local x-z plane of the element. Required in 3D only. See :ref:`previous <geomTransf>`."
    $dXi $dYi $dZi, |float|, "rigid joint offset from node i to element end i, in global coordinates (optional)"
    $dXj $dYj $dZj, |float|, "rigid joint offset from node j to element end j, in global coordinates (optional)"
 
@@ -84,5 +84,5 @@ For the two elements in the figures above (global Y vertical):
          ops.geomTransf('Linear', 3, 0, 0, -1, '-jntOffset', 0.0, 0.0, 0.0, 0.0, -offset, 0.0)
 
 
-| Code Developed by: Remo Magalhaes de Souza
+| Code Developed by: |rms|
 

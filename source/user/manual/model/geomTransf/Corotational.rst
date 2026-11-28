@@ -227,4 +227,4 @@ References
 #. Mattiasson, K. (1981). "Numerical results from large deflection beam and frame problems analysed by means of elliptic integrals." *International Journal for Numerical Methods in Engineering*, 17(1), 145-153.
 
 
-| Code Developed by: Remo Magalhaes de Souza
+| Code Developed by: |rms|

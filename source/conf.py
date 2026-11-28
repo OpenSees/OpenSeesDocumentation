@@ -62,6 +62,8 @@ rst_prolog = """
 .. |silvia| replace:: `Silvia Mazzoni`_ (Silvia's Brainery)
 .. _`Silvia Mazzoni`: https://www.silviasbrainery.com/
 .. |csasj| replace:: **csasj**
+.. |rms| replace:: **Remo Magalhaes de Souza**
+.. |cmp| replace:: **Claudio M. Perez**
 """	
 
 # Add any Sphinx extension module names here, as strings. They can be

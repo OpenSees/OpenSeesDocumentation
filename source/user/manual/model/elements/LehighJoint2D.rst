@@ -52,7 +52,7 @@ where:
 .. figure:: figures/LehighJoint2D/LehighJoint2D_def_modes.png
 	:align: center
 	:figclass: align-center
-	:name: LehighJoint2D
+	:name: LehighJoint2D_def_modes
 	:scale: 70%
 	
 	LehighJoint2D Element: The deformation modes in the panel zone.

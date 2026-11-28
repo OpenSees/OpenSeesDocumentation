@@ -128,6 +128,7 @@ In addition to using recorders, it is possible to specify output using the print
 Results
 **********
 When you run this script, you should see the following printed to the screen: 
+
 .. figure:: figures/TrussRun.png
     :align: center
     :figclass: align-center

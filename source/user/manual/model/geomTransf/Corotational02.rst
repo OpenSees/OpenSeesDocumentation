@@ -1,3 +1,5 @@
+:orphan:
+
 .. _CorotTR02:
 
 Corotational02
@@ -135,5 +137,5 @@ References
 
 .. [2] De Souza, R. M. "Force-based finite element for large displacement inelastic analysis of frames" University of California, Berkeley (2000)
 
-Code Developed by: |rms|, |cmp|
+| Code Developed by: |rms|, |cmp|
 

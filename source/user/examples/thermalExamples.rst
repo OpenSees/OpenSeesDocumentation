@@ -1,8 +1,8 @@
 .. _lblThermalExamples:
 
-===============
+================
 Thermal Examples
-===============
+================
 
 
 .. toctree::

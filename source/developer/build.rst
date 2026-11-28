@@ -6,7 +6,7 @@ Building OpenSees
 
 This chapter explains how to build the OpenSees applications and the OpenSeesPy Python module from source. The build uses `CMake <https://cmake.org/>`_ to configure and compile the code, and `Conan <https://conan.io/>`_ (version 2) to download and build the third-party libraries OpenSees needs (Tcl, HDF5, Eigen and zlib).
 
-The OpenSees repository has a build script for each operating system that runs all the steps for you:
+The OpenSees repository has a build script for each operating system. You can use to build OpenSees application(s) for you after you have installed all the requirements.
 
 .. list-table::
    :header-rows: 1
@@ -27,26 +27,7 @@ Each script builds and installs:
 * ``opensees.so`` (``opensees.pyd`` on Windows) - the OpenSeesPy Python module.
 * ``OpenSeesSP`` and ``OpenSeesMP`` - the parallel interpreters. These are only built if MPI is installed and you pass the location of a MUMPS build to the script with ``--mumps``.
 
-The steps are: obtain the source code, install the requirements for your operating system, then run the script.
-
-Obtaining the Source Code
-*************************
-
-The source code is obtained with `Git <https://git-scm.com/>`_. From a terminal, **cd** to the folder you want to place OpenSees in and type:
-
-.. code-block:: bash
-
-   git clone https://github.com/OpenSees/OpenSees.git
-
-This creates a folder named ``OpenSees``. To get later updates, type ``git pull`` from inside that folder.
-
-If you plan on contributing code to OpenSees, first fork the repository on GitHub and then clone your fork instead, replacing ``YOUR_USER_NAME`` with your GitHub user name:
-
-.. code-block:: bash
-
-   git clone https://github.com/YOUR_USER_NAME/OpenSees.git
-
-See :ref:`contribute` for how to keep your fork up to date and submit changes.
+The steps are: install the requirements for your operating system, create a folder to build in, optionally build MUMPS, obtain the OpenSees source code, then run the script.
 
 .. note::
 
@@ -65,9 +46,9 @@ Select your operating system.
 
       Install the following, in this order:
 
-      #. **Microsoft Visual Studio.** The free `Community Edition <https://visualstudio.microsoft.com/vs/>`_ works. In the Visual Studio Installer, select the **Desktop development with C++** workload. This provides the C/C++ compiler, CMake and Ninja.
+      a. **Microsoft Visual Studio.** The free `Community Edition <https://visualstudio.microsoft.com/vs/>`_ works. In the Visual Studio Installer, select the **Desktop development with C++** workload. This provides the C/C++ compiler, CMake and Ninja.
 
-      #. **Intel oneAPI toolkits.** From Intel's `oneAPI <https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html>`_ page install:
+      b. **Intel oneAPI toolkits.** From Intel's `oneAPI <https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html>`_ page install:
 
          * the `Base Toolkit <https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html>`_, for the **Math Kernel Library (MKL)**.
          * the `HPC Toolkit <https://www.intel.com/content/www/us/en/developer/tools/oneapi/hpc-toolkit-download.html>`_, for the **Fortran compiler** (``ifx``) and **Intel MPI**.
@@ -80,11 +61,11 @@ Select your operating system.
 
             You do not need an Intel account. After pressing Download, choose **Continue as Guest**.
 
-      #. **Git**, from `<https://gitforwindows.org/>`_.
+      c. **Git**, from `<https://gitforwindows.org/>`_.
 
-      #. **Python**, from `<https://www.python.org/downloads/windows/>`_.
+      d. **Python**, from `<https://www.python.org/downloads/windows/>`_.
 
-      #. **A Python virtual environment.** We strongly recommend installing Conan, and building OpenSeesPy, inside a Python virtual environment. A virtual environment is a private copy of Python with its own packages. Installing Conan into your main Python can change packages that other Python software relies on; inside a virtual environment it cannot. Using one for each project is good practice. Keep them together in a folder such as ``%USERPROFILE%\python_env``. To create one named ``opensees``:
+      e. **A Python virtual environment.** We strongly recommend installing Conan, and building OpenSeesPy, inside a Python virtual environment. A virtual environment is a private copy of Python with its own packages. Installing Conan into your main Python can change packages that other Python software relies on; inside a virtual environment it cannot. Using one for each project is good practice. Keep them together in a folder such as ``%USERPROFILE%\python_env``. To create one named ``opensees``:
 
          .. code-block:: bat
 
@@ -103,15 +84,27 @@ Select your operating system.
 
             OpenSeesPy is built against the Python that is active when the build script runs, so use this same virtual environment when you run OpenSeesPy.
 
-      #. **Conan 2**, the package manager, installed with pip into the active virtual environment:
+      f. **Conan 2**, the package manager, installed with pip into the active virtual environment:
 
          .. code-block:: bat
 
             python -m pip install conan
 
-      **2. Optional: build MUMPS (for OpenSeesSP and OpenSeesMP)**
+      **2. Create a folder to build in**
 
-      MUMPS is the parallel solver used by OpenSeesSP and OpenSeesMP. Skip this step if you only need ``OpenSees`` and OpenSeesPy. Clone and build it next to the ``OpenSees`` folder:
+      Open a new Command Prompt, activate your virtual environment, and create and move into a folder that will hold OpenSees and the libraries it depends on. Any folder will do; here it is ``%USERPROFILE%\opensees_build``:
+
+      .. code-block:: bat
+
+         %USERPROFILE%\python_env\opensees\Scripts\activate.bat
+         mkdir %USERPROFILE%\opensees_build
+         cd %USERPROFILE%\opensees_build
+
+      Type the remaining commands in this Command Prompt.
+
+      **3. Optional: build MUMPS (for OpenSeesSP and OpenSeesMP)**
+
+      MUMPS is the parallel solver used by OpenSeesSP and OpenSeesMP. Skip this step if you only need ``OpenSees`` and OpenSeesPy. From the build folder, clone and build it:
 
       .. code-block:: bat
 
@@ -122,12 +115,29 @@ Select your operating system.
          cmake --build build --parallel
          cd ..
 
-      **3. Build OpenSees**
+      **4. Obtain the OpenSees source code**
 
-      From the ``OpenSees`` folder type:
+      From the build folder, clone the OpenSees repository with Git:
 
       .. code-block:: bat
 
+         git clone https://github.com/OpenSees/OpenSees.git
+
+      This creates a folder named ``OpenSees`` next to ``mumps``. To get later updates, type ``git pull`` from inside that folder.
+
+      If you plan on contributing code to OpenSees, first fork the repository on GitHub and clone your fork instead, replacing ``YOUR_USER_NAME`` with your GitHub user name. See :ref:`contribute` for how to keep your fork up to date and submit changes.
+
+      .. code-block:: bat
+
+         git clone https://github.com/YOUR_USER_NAME/OpenSees.git
+
+      **5. Build OpenSees**
+
+      Move into the ``OpenSees`` folder and run the build script:
+
+      .. code-block:: bat
+
+         cd OpenSees
          makeWIN.bat
 
       or, to also build OpenSeesSP and OpenSeesMP:
@@ -144,7 +154,7 @@ Select your operating system.
 
       **1. Install the requirements**
 
-      #. **Xcode Command Line Tools.** These provide the C/C++ compiler (AppleClang) and Git:
+      a. **Xcode Command Line Tools.** These provide the C/C++ compiler (AppleClang) and Git:
 
          .. code-block:: bash
 
@@ -157,21 +167,21 @@ Select your operating system.
             sudo rm -rf /Library/Developer/CommandLineTools
             sudo xcode-select --install
 
-      #. **Homebrew**, the macOS package manager, from `<https://brew.sh>`_:
+      b. **Homebrew**, the macOS package manager, from `<https://brew.sh>`_:
 
          .. code-block:: bash
 
             /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-      #. **CMake, the Fortran compiler and the OpenMP library**, from Homebrew. The ``gcc`` package provides ``gfortran``:
+      c. **CMake, the Fortran compiler and the OpenMP library**, from Homebrew. The ``gcc`` package provides ``gfortran``:
 
          .. code-block:: bash
 
             brew install cmake gcc libomp
 
-      #. **Python.** Install it from `<https://www.python.org/downloads/macos/>`_, or use the ``python3`` that comes with the Xcode Command Line Tools. Do not use Homebrew's Python.
+      d. **Python.** Install it from `<https://www.python.org/downloads/macos/>`_, or use the ``python3`` that comes with the Xcode Command Line Tools. Do not use Homebrew's Python.
 
-      #. **A Python virtual environment.** We strongly recommend installing Conan, and building OpenSeesPy, inside a Python virtual environment. A virtual environment is a private copy of Python with its own packages, so nothing you install for OpenSees can break, or be broken by, other Python software on your Mac. Using one for each project is good practice. Keep them together in a folder such as ``$HOME/python_env``. To create one named ``opensees``:
+      e. **A Python virtual environment.** We strongly recommend installing Conan, and building OpenSeesPy, inside a Python virtual environment. A virtual environment is a private copy of Python with its own packages, so nothing you install for OpenSees can break, or be broken by, other Python software on your Mac. Using one for each project is good practice. Keep them together in a folder such as ``$HOME/python_env``. To create one named ``opensees``:
 
          .. code-block:: bash
 
@@ -190,15 +200,27 @@ Select your operating system.
 
             OpenSeesPy is built against the Python that is active when the build script runs, so use this same virtual environment when you run OpenSeesPy.
 
-      #. **Conan 2**, the package manager, installed with pip into the active virtual environment:
+      f. **Conan 2**, the package manager, installed with pip into the active virtual environment:
 
          .. code-block:: bash
 
             python3 -m pip install conan
 
-      **2. Optional: build MUMPS (for OpenSeesSP and OpenSeesMP)**
+      **2. Create a folder to build in**
 
-      MUMPS is the parallel solver used by OpenSeesSP and OpenSeesMP. Skip this step if you only need ``OpenSees`` and OpenSeesPy. Install MPI and ScaLAPACK, then clone and build MUMPS next to the ``OpenSees`` folder:
+      Open a new Terminal, activate your virtual environment, and create and move into a folder that will hold OpenSees and the libraries it depends on. Any folder will do; here it is ``$HOME/opensees_build``:
+
+      .. code-block:: bash
+
+         source $HOME/python_env/opensees/bin/activate
+         mkdir -p $HOME/opensees_build
+         cd $HOME/opensees_build
+
+      Type the remaining commands in this Terminal.
+
+      **3. Optional: build MUMPS (for OpenSeesSP and OpenSeesMP)**
+
+      MUMPS is the parallel solver used by OpenSeesSP and OpenSeesMP. Skip this step if you only need ``OpenSees`` and OpenSeesPy. From the build folder, install MPI and ScaLAPACK, then clone and build MUMPS:
 
       .. code-block:: bash
 
@@ -209,12 +231,29 @@ Select your operating system.
          cmake --build build --parallel
          cd ..
 
-      **3. Build OpenSees**
+      **4. Obtain the OpenSees source code**
 
-      From the ``OpenSees`` folder type:
+      From the build folder, clone the OpenSees repository with Git:
 
       .. code-block:: bash
 
+         git clone https://github.com/OpenSees/OpenSees.git
+
+      This creates a folder named ``OpenSees`` next to ``mumps``. To get later updates, type ``git pull`` from inside that folder.
+
+      If you plan on contributing code to OpenSees, first fork the repository on GitHub and clone your fork instead, replacing ``YOUR_USER_NAME`` with your GitHub user name. See :ref:`contribute` for how to keep your fork up to date and submit changes.
+
+      .. code-block:: bash
+
+         git clone https://github.com/YOUR_USER_NAME/OpenSees.git
+
+      **5. Build OpenSees**
+
+      Move into the ``OpenSees`` folder and run the build script:
+
+      .. code-block:: bash
+
+         cd OpenSees
          ./makeMac.sh
 
       or, to also build OpenSeesSP and OpenSeesMP:
@@ -256,14 +295,14 @@ Select your operating system.
 
       **1. Install the requirements**
 
-      #. **Compilers, CMake, Python and LAPACK**, from apt:
+      a. **Compilers, CMake, Python and LAPACK**, from apt:
 
          .. code-block:: bash
 
             sudo apt update
             sudo apt install -y git cmake gcc g++ gfortran python3-dev python3-venv liblapack-dev
 
-      #. **A Python virtual environment.** We strongly recommend installing Conan, and building OpenSeesPy, inside a Python virtual environment. A virtual environment is a private copy of Python with its own packages. Installing Conan into the system Python can change packages that Ubuntu and other Python software rely on; inside a virtual environment it cannot. Using one for each project is good practice. Keep them together in a folder such as ``$HOME/python_env``. To create one named ``opensees``:
+      b. **A Python virtual environment.** We strongly recommend installing Conan, and building OpenSeesPy, inside a Python virtual environment. A virtual environment is a private copy of Python with its own packages. Installing Conan into the system Python can change packages that Ubuntu and other Python software rely on; inside a virtual environment it cannot. Using one for each project is good practice. Keep them together in a folder such as ``$HOME/python_env``. To create one named ``opensees``:
 
          .. code-block:: bash
 
@@ -282,15 +321,27 @@ Select your operating system.
 
             OpenSeesPy is built against the Python that is active when the build script runs, so use this same virtual environment when you run OpenSeesPy.
 
-      #. **Conan 2**, the package manager, installed with pip into the active virtual environment:
+      c. **Conan 2**, the package manager, installed with pip into the active virtual environment:
 
          .. code-block:: bash
 
             python3 -m pip install conan
 
-      **2. Optional: build MUMPS (for OpenSeesSP and OpenSeesMP)**
+      **2. Create a folder to build in**
 
-      MUMPS is the parallel solver used by OpenSeesSP and OpenSeesMP. Skip this step if you only need ``OpenSees`` and OpenSeesPy. Install MPI and ScaLAPACK, then clone and build MUMPS next to the ``OpenSees`` folder:
+      Open a new terminal, activate your virtual environment, and create and move into a folder that will hold OpenSees and the libraries it depends on. Any folder will do; here it is ``$HOME/opensees_build``:
+
+      .. code-block:: bash
+
+         source $HOME/python_env/opensees/bin/activate
+         mkdir -p $HOME/opensees_build
+         cd $HOME/opensees_build
+
+      Type the remaining commands in this terminal.
+
+      **3. Optional: build MUMPS (for OpenSeesSP and OpenSeesMP)**
+
+      MUMPS is the parallel solver used by OpenSeesSP and OpenSeesMP. Skip this step if you only need ``OpenSees`` and OpenSeesPy. From the build folder, install MPI and ScaLAPACK, then clone and build MUMPS:
 
       .. code-block:: bash
 
@@ -301,12 +352,29 @@ Select your operating system.
          cmake --build build --parallel
          cd ..
 
-      **3. Build OpenSees**
+      **4. Obtain the OpenSees source code**
 
-      From the ``OpenSees`` folder type:
+      From the build folder, clone the OpenSees repository with Git:
 
       .. code-block:: bash
 
+         git clone https://github.com/OpenSees/OpenSees.git
+
+      This creates a folder named ``OpenSees`` next to ``mumps``. To get later updates, type ``git pull`` from inside that folder.
+
+      If you plan on contributing code to OpenSees, first fork the repository on GitHub and clone your fork instead, replacing ``YOUR_USER_NAME`` with your GitHub user name. See :ref:`contribute` for how to keep your fork up to date and submit changes.
+
+      .. code-block:: bash
+
+         git clone https://github.com/YOUR_USER_NAME/OpenSees.git
+
+      **5. Build OpenSees**
+
+      Move into the ``OpenSees`` folder and run the build script:
+
+      .. code-block:: bash
+
+         cd OpenSees
          ./makeUbuntu.sh
 
       or, to also build OpenSeesSP and OpenSeesMP:
@@ -335,7 +403,7 @@ All three scripts take the same options:
    * - ``--jobs <n>``
      - The number of files to compile at the same time. The default is the number of cores on your computer.
    * - ``--no-clean``
-     - Keep the existing build folder. By default it is deleted and everything is rebuilt. Use this option after changing source code to recompile only what changed.
+     - Keep the existing build folder. By default it is deleted and everything is rebuilt. Use this option after changing source code to recompile only what changed. The build folder is the ``build`` subfolder inside the ``OpenSees`` folder (``build\Release`` on Windows), not the folder holding ``mumps`` and ``OpenSees`` (``$HOME/opensees_build`` in the instructions above).
    * - ``--arch <arm64|x86_64>``
      - macOS only. Build for the given architecture (see the macOS tab).
    * - ``-h``, ``--help``

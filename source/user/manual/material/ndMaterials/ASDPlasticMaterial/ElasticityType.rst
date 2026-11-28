@@ -1,12 +1,14 @@
 .. _ElasticityType:
 
 Elasticity Types
-^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
 
 These components define the stress-strain relationship for the linear part of the model (see :ref:`ASDPlasticTheory`). 
+
 .. math::
    \newcommand{\vec}[1]{\boldsymbol{#1}}
    \vec{\sigma} = \vec{E} \vec{\epsilon}
+
 Where the operator :math:`\vec{E}` may depend on the material state, parameters, etc. 
 
 .. note::
@@ -14,6 +16,7 @@ Where the operator :math:`\vec{E}` may depend on the material state, parameters,
 
 
 .. _LinearIsotropic3D_EL:
+
 LinearIsotropic3D_EL
 """"""""""""""""""""
 
@@ -30,7 +33,7 @@ A classic!
       :widths: 10, 10, 10, 70
 
        ``YoungsModulus``, scalar, :math:`E`, Young's modulus (Pa or psi)
-       ``PoissonsRatio``, scalar, :math:`\nu`, Poisson's ratio (dimensionless, typically 0.0-0.5)
+       ``PoissonsRatio``, scalar, :math:`\nu`, "Poisson's ratio (dimensionless, typically 0.0-0.5)"
 
 .. admonition:: Usage in ASDPlasticMaterial3D
 
@@ -49,6 +52,7 @@ A classic!
        setParameter 1 PoissonsRatio 0.2
 
 .. _DuncanChang_EL:
+
 DuncanChang_EL
 """"""""""""""
 

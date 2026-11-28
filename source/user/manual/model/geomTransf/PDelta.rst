@@ -266,5 +266,5 @@ Notes
 * Initial displacements present at the nodes when the element is created are treated as stress free.
 
 
-| Code Developed by: Remo Magalhaes de Souza
+| Code Developed by: |rms|
 

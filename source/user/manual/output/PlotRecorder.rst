@@ -18,7 +18,7 @@ The Plot recorder opens a graphical window and plots columns from a text file as
    $xPixels $yPixels, |integer|, width and height of the plot window (pixels)
    $xCol $yCol, |integer|, column indices for the x and y axes (1-based)
    $deltaT, |float|, minimum time between plot updates (optional)
-   $rTol, |float|, relative tolerance on $deltaT (optional, default 0.00001)
+   $rTol, |float|, "relative tolerance on $deltaT (optional, default 0.00001)"
 
 .. note::
 

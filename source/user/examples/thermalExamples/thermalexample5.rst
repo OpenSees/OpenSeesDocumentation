@@ -211,7 +211,7 @@ Thermal Analysis
 
 Thermal loading is applied in 1000 steps, with a load factor of 0.001.
 Each step is a 0.001 increment of the maximum temperature specified in
-the thermal loading step: $T. The analysis is a static analysis and the contraints of the beam are plain. 1000 increments was also used during thermal analysis to allow for easy correlation between the input temperatures and the recorded output. Each step is an 0.001 increment of the maximum temperature specified in the thermal loading step: `\ T.
+the thermal loading step: $T. The analysis is a static analysis and the contraints of the beam are plain. 1000 increments was also used during thermal analysis to allow for easy correlation between the input temperatures and the recorded output. Each step is an 0.001 increment of the maximum temperature specified in the thermal loading step: $T.
 
 A variety of load factors were examined and the solution converged when
 a load factor of 0.001 was used. OpenSees is sensitive to the load

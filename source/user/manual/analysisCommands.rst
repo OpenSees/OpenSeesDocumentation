@@ -46,24 +46,24 @@ The components are defined first. The ``analysis`` command then assembles them i
          algorithm Newton
          integrator LoadControl 0.1
          analysis Static
-	 set ok 0; set step 0
-	 set numSteps 10
-	 while {$ok == 0 && $step < $numSteps} }
-	     set ok [analyze 1]
-	     if {$ok != 0} {
-	        algorithm NewtonLineSearch 0.8
-		set ok [analyze 1]
-		algorithm Newton
-	     }
-	     incr step
-	 }
-	 
-	 if {$ok == 0} {
-             puts("Analysis completed successfully.")
-	 } else {
-	     puts("Analysis terminated early at step: $step."
-	 }
-	     
+         set ok 0
+         set step 0
+         set numSteps 10
+         while {$ok == 0 && $step < $numSteps} {
+             set ok [analyze 1]
+             if {$ok != 0} {
+                 algorithm NewtonLineSearch 0.8
+                 set ok [analyze 1]
+                 algorithm Newton
+             }
+             incr step
+         }
+
+         if {$ok == 0} {
+             puts "Analysis completed successfully."
+         } else {
+             puts "Analysis terminated early at step: $step."
+         }
 
    .. tab:: Python
 
@@ -76,21 +76,21 @@ The components are defined first. The ``analysis`` command then assembles them i
          algorithm('Newton')
          integrator('LoadControl', 0.1)
          analysis('Static')
-	 ok = 0
-	 step = 0
-	 numStep = 10
-	 while step < numStep and ok == 0:
-	       ok = analyze(1)
-	       if ok != 0:
-	            algorithm("NewtonLineSearch", 0.8)
-	            ok = analyze(1, dt)
-	            algorithm("Newton")
-	       step = step + 1
-	       
-	if ok == 0:
-	       print("Analysis completed successfully.")
-	else:
-	       print(f"Analysis terminated early at step: {step}."
+         ok = 0
+         step = 0
+         numSteps = 10
+         while ok == 0 and step < numSteps:
+             ok = analyze(1)
+             if ok != 0:
+                 algorithm('NewtonLineSearch', 0.8)
+                 ok = analyze(1)
+                 algorithm('Newton')
+             step += 1
+
+         if ok == 0:
+             print('Analysis completed successfully.')
+         else:
+             print(f'Analysis terminated early at step: {step}.')
 
 The figure shows the components of an analysis as a class diagram (see the :doc:`Model Commands <modelCommands>` page for how to read it). Each component is a general category, and the commands above choose one of its types.
 
