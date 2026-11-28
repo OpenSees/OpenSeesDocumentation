@@ -3,7 +3,7 @@
 KikuchiBearing Element
 ^^^^^^^^^^^^^^^^^^^^^^
 
-This command constructs a three-dimensional elastomeric bearing element with multiple normal springs parallel to the local x-axis and multiple shear springs distributed in the local y-z plane. Use with ``-ndm 3 -ndf 6``.
+This command is used to construct a KikuchiBearing element object, which is defined by two nodes. This element consists of a multiple shear spring model (MSS) and a multiple normal spring model (MNS) [KikuchiEtAl2012]_. The MSS represents the shear behavior of the bearing in the local y-z plane (see :ref:`MultipleShearSpring`) and the MNS represents the axial and rotational behavior.
 
 .. tabs::
 
@@ -21,41 +21,61 @@ This command constructs a three-dimensional elastomeric bearing element with mul
    :header: "Argument", "Type", "Description"
    :widths: 10, 10, 40
 
-   $eleTag, |integer|, unique element tag
-   $iNode $jNode, |integer|, end nodes
-   $shape, |string|, bearing cross section: ``round`` or ``square`` (``-shape``)
-   $size, |float|, characteristic size of cross section (``-size``)
-   $totalRubber, |float|, total rubber thickness (``-size``)
-   $totalHeight, |float|, total bearing height (optional; default is distance between nodes)
-   $nMSS, |integer|, number of multiple shear springs (``-nMSS``)
-   $matMSSTag, |integer|, uniaxial material tag for shear springs (``-matMSS``)
-   $limDisp, |float|, limit displacement for MSS equivalent coefficient (optional)
-   $nMNS, |integer|, number of multiple normal springs (``-nMNS``)
-   $matMNSTag, |integer|, uniaxial material tag for normal springs (``-matMNS``)
-   $lambda, |float|, normal spring distribution parameter (optional)
+   $eleTag, |integer|, unique element object tag
+   $iNode $jNode, 2 |integer|, end nodes
+   $shape, |string|, shape of the bearing: ``round`` or ``square``
+   $size, |float|, diameter (round shape) or length of edge (square shape)
+   $totalRubber, |float|, total thickness of the rubber layers
+   $totalHeight, |float|, total height of the bearing (optional: default = distance between iNode and jNode)
+   $nMSS, |integer|, number of springs in the MSS
+   $matMSSTag, |integer|, tag of the UniaxialMaterial for the springs of the MSS
+   $limDisp, |float|, minimum deformation to calculate the equivalent coefficient of the MSS (optional; see note 1)
+   $nMNS, |integer|, number of springs in the MNS along one side; the MNS has ``$nMNS`` x ``$nMNS`` springs for both the round and square shapes
+   $matMNSTag, |integer|, tag of the UniaxialMaterial for the springs of the MNS
+   $lambda, |float|, parameter to calculate the compression modulus distribution on the MNS (optional; see note 2)
+   $x1 $x2 $x3, |listFloat|, vector components in global coordinates defining the local x-axis
+   $yp1 $yp2 $yp3, |listFloat|, vector components in global coordinates defining a vector that lies in the local x-y plane of the element
    $m, |float|, element mass (optional)
-   $ci $cj, |float|, P-Delta output adjustment coefficients (``-adjustPDOutput``)
-   $limFo $limFi $nIter, |float| |float| |integer|, force-balance iteration controls (``-doBalance``)
+   -noPDInput, |string|, do not consider the P-Delta moment
+   -noTilt, |string|, do not consider the tilt of the rigid link
+   $ci $cj, 2 |float|, factors to adjust the P-Delta moment for the reaction forces at iNode and jNode (optional: default = 0.5 0.5)
+   $limFo, |float|, tolerance of the external unbalanced force
+   $limFi, |float|, tolerance of the internal unbalanced force
+   $nIter, |integer|, number of iterations to remove the internal unbalanced force
+
+.. figure:: figures/KikuchiBearing/KikuchiBearing_Model.png
+   :align: center
+   :width: 600px
+   :figclass: align-center
+
+   KikuchiBearing element model
 
 .. note::
 
-   1. Flags ``-noPDInput`` and ``-noTilt`` disable P-Delta input and tilt effects respectively.
+   #. If ``$limDisp`` is positive and the shear deformation of the MSS exceeds ``$limDisp``, the element calculates an equivalent coefficient to adjust the force and stiffness of the MSS. The adjusted force and stiffness of the MSS reproduce the behavior of the previously defined uniaxial material under monotonic loading in every direction.
 
-   2. Valid :ref:`elementRecorder` queries include ``globalForce``, ``localForce``, ``basicForce``, ``localDisplacement``, and ``basicDeformation``.
+   #. The recommended value of ``$lambda`` is :math:`\lambda = \frac{D}{t} \sqrt{\frac{3G}{K}}`, where :math:`D` is the size of the bearing (diameter or edge length), :math:`t` is the thickness of a rubber layer, and :math:`G` and :math:`K` are the shear and bulk moduli of the rubber. If ``$lambda`` is not given, the compression modulus is uniformly distributed on the MNS.
+
+   #. The element requires ``-ndm 3 -ndf 6``.
+
+   #. Valid queries to the KikuchiBearing element when creating an :ref:`elementRecorder` are ``force`` (or ``globalForce``), ``localForce``, ``basicForce``, ``localDisplacement``, and ``basicDeformation`` (or ``basicDisplacement``).
 
 .. admonition:: Example
+
+   KikuchiBearing element for a round bearing of diameter 1.016 with a total rubber thickness of 0.320, 8 springs in the MSS using material 1, and 30 x 30 springs in the MNS using material 2. To ignore the P-Delta effect add ``-noPDInput -noTilt``; to use a non-uniform compression modulus distribution add ``-lambda $lambda``.
 
    1. **Tcl Code**
 
    .. code-block:: tcl
 
-      element KikuchiBearing 1 1 2 -shape round -size 0.5 0.2 -nMSS 16 -matMSS 1 -nMNS 4 -matMNS 2
+      element KikuchiBearing 1 1 2 -shape round -size 1.016 0.320 -nMSS 8 -matMSS 1 -nMNS 30 -matMNS 2
 
    2. **Python Code**
 
    .. code-block:: python
 
-      element('KikuchiBearing', 1, 1, 2, '-shape', 'round', '-size', 0.5, 0.2,
-              '-nMSS', 16, '-matMSS', 1, '-nMNS', 4, '-matMNS', 2)
+      ops.element('KikuchiBearing', 1, 1, 2, '-shape', 'round', '-size', 1.016, 0.320, '-nMSS', 8, '-matMSS', 1, '-nMNS', 30, '-matMNS', 2)
 
-Code developed by: Ken Ishii and Masaru Kikuchi
+Code Developed by: Ken Ishii and Masaru Kikuchi.
+
+.. [KikuchiEtAl2012] Kikuchi, M., Aiken, I.D., and Kasalanati, A. (2012). "Simulation analysis for the ultimate behavior of full-scale lead-rubber seismic isolation bearings." 15th World Conference on Earthquake Engineering, Lisbon, Portugal, Paper No. 1688.
