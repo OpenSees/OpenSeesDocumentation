@@ -61,15 +61,15 @@ The initial stiffness (used e.g. by ``algorithm Newton -initial`` or ``ModifiedN
 Consistent Tangent (-consistent)
 ================================
 
-The geometric stiffness above is the derivative of the shears :math:`\pm N\Delta/L` with respect to :math:`\Delta` at constant :math:`N`. But :math:`N` itself changes with the element deformation, so the exact derivative has a second part,
+The resisting force always includes the P-Δ shears :math:`\pm N\Delta/L`, so the converged results are correct with or without this option. The option changes only the **tangent**, that is, how those shears change during an iteration. They change in two ways:
 
 .. math::
 
-   \frac{\partial}{\partial u}\left(\frac{N\Delta}{L}\right) = \frac{N}{L}\frac{\partial \Delta}{\partial u} + \frac{\Delta}{L}\frac{\partial N}{\partial u}
+   d\left(\frac{N\Delta}{L}\right) = \underbrace{\frac{N}{L}\,d\Delta}_{\text{drift changes}} + \underbrace{\frac{\Delta}{L}\,dN}_{\text{axial force changes}}
 
-By default the second term is omitted, as it always has been in OpenSees. The tangent is then symmetric but only approximate: it is exact in the undeformed state, and the error grows with :math:`\Delta/L` (about 2% of the stiffness for a drift of 1-2%). Newton-Raphson converges to the same solution, but only linearly, so it needs more iterations, and with large drift it can fail to converge.
+The first part is the geometric stiffness shown above, which is always included. The second part (the change in the P-Δ shear caused by a change in the axial force) is left out by default, as it always has been in OpenSees and in other analysis programs. This follows the classical P-Δ approach, in which the axial forces are treated as constant when the geometric stiffness is formed (e.g. Wilson and Habibullah, 1987). The tangent is then symmetric but only approximate: it is exact in the undeformed state (:math:`\Delta = 0`), and the error grows with :math:`\Delta/L` (about 2% of the stiffness for a drift of 1-2%). Newton-Raphson converges to the same solution, but only linearly, so it needs more iterations, and with large drift it can fail to converge.
 
-With ``-consistent`` the second term is included, using the axial row of the element's basic stiffness (so it is also correct for sections with axial-bending coupling, such as fiber sections, and with joint offsets). The tangent is then exact and Newton-Raphson converges quadratically. The converged results are the same with and without the option.
+With ``-consistent`` the second part is included, using the axial row of the element's basic stiffness (so it is also correct for sections with axial-bending coupling, such as fiber sections, and with joint offsets). The tangent is then exact and Newton-Raphson converges quadratically. The converged results are the same with and without the option.
 
 The extra term makes the tangent **nonsymmetric**: rows of the transverse forces are coupled to the axial displacements, but not the reverse. Use a nonsymmetric solver (``system BandGeneral``, ``UmfPack``, ``SparseGeneral`` or ``Mumps``). The symmetric solvers (the default ``ProfileSPD``, ``BandSPD``, ``SparseSPD``) use only one triangle of the matrix and therefore a wrong tangent.
 
@@ -264,6 +264,12 @@ Notes
 * Joint offsets are supported in 2D and 3D.
 * Element loads (``eleLoad``) are applied in the initial local frame.
 * Initial displacements present at the nodes when the element is created are treated as stress free.
+
+
+References
+==========
+
+#. Wilson, E.L. and Habibullah, A. (1987). "Static and dynamic analysis of multi-story buildings, including P-Delta effects." *Earthquake Spectra*, 3(2), 289-298. https://doi.org/10.1193/1.1585429
 
 
 | Code Developed by: |rms|

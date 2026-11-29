@@ -28,6 +28,7 @@ These are commands added to the interpreter that do not fit into one of the othe
 
    misc/loadConst
    misc/setTime
+   misc/updateMaterialStage
    misc/reactions
    misc/remove
    misc/wipe
