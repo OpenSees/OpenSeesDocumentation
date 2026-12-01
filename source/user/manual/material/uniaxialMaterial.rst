@@ -68,6 +68,7 @@ The following subsections contain information about each material type and its a
       uniaxialMaterials/TDConcreteEXP
       uniaxialMaterials/TDConcreteMC10
       uniaxialMaterials/TDConcreteMC10NL
+      uniaxialMaterials/ConcreteZBH
 
 
 3. Some Standard Uniaxial Materials
