@@ -1,6 +1,6 @@
-**************
+********
 Examples
-**************
+********
 
 .. note::
 
@@ -20,4 +20,6 @@ Examples
    :maxdepth: 1
 
    examples/basicExamples
+   examples/structuralExamples   
+   examples/geotechnicalExamples
    examples/thermalExamples

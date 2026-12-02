@@ -1,5 +1,7 @@
-Elastic Frame Example
----------------------
+.. _elasticFramePushoverExample:
+
+Elastic Frame Pushover Example
+------------------------------
 
 Introduction
 *************
@@ -8,9 +10,9 @@ Introduction
   :align: center
   :figclass: align-center
 
-This example is of a three story, three bay elastic frame structure, as shown in the figure, subject to static gravity and lateral loads. The model consists of sixteen nodes, twenty one elastic beam-column elements, two load patterns (one with distributed gravity loads on the beams and one with lateral nodal loads), and constraints that totally fix the nodes at the base of the building. Once the static analyses are complete, an eigenvalue analysis is performed to determine the periods of the structure.
+This example is of a three story, three bay elastic frame structure, as shown in the figure, subject to static gravity and lateral loads. The model consists of sixteen nodes, twenty one elastic beam-column elements, two load patterns (one with distributed gravity loads on the beams and one with lateral nodal loads), and constraints that totally fix the nodes at the base of the building.
 
-The complete scripts are available here: :download:`ElasticFrame.tcl <exampleScripts/ElasticFrame.tcl>` **(Tcl)** and :download:`ElasticFrame.py <exampleScripts/ElasticFrame.py>` **(Python)**.
+The complete scripts are available here: :download:`ElasticFramePushover.tcl <exampleScripts/ElasticFramePushover.tcl>` **(Tcl)** and :download:`ElasticFramePushover.py <exampleScripts/ElasticFramePushover.py>` **(Python)**.
 
 .. note::
    #. All lines that begin with **#** are comments. They are ignored by the interpreter but are useful for documenting the code. When creating your own input scripts you are **highly encouraged** to use comments.
@@ -20,7 +22,7 @@ The complete scripts are available here: :download:`ElasticFrame.tcl <exampleScr
 Parameters
 **********
 
-Before we build the model we set some parameters using variables and expression evaluation. We set variables for PI, the gravitational constant g, the floor loads, and from these the floor masses and the distributed beam loads. In Tcl we use the **set** and **expr** commands; in Python these are ordinary variable assignments.
+Before we build the model we set some parameters using variables and expression evaluation. We set variables for the gravitational constant g, the floor loads, and from these the floor masses and the distributed beam loads. In Tcl we use the **set** and **expr** commands; in Python these are ordinary variable assignments.
 
 .. tabs::
 
@@ -30,7 +32,6 @@ Before we build the model we set some parameters using variables and expression 
 
          # Units: kips, in, sec
 
-         set PI  [expr 2.0 * asin(1.0)]
          set g   386.4
          set ft  12.0
          set Load1 1185.0
@@ -51,12 +52,10 @@ Before we build the model we set some parameters using variables and expression 
 
       .. code-block:: python
 
-         import math
          import openseespy.opensees as ops
 
          # Units: kips, in, sec
 
-         PI = 2.0 * math.asin(1.0)
          g = 386.4
          ft = 12.0
          Load1 = 1185.0
@@ -483,53 +482,6 @@ Print Information to Screen to Check Results
          # print ele information for columns at base
          ops.printModel('-ele', 1, 4, 7, 10)
 
-Eigenvalue Analysis
-********************
-
-After the lateral load analysis has completed we look at the periods of the structure. To do this we use the **eigen** command to obtain the eigenvalues. These are returned in a list. From the list we obtain the eigenvalue for each mode (using **lindex** in Tcl) and determine the period, :math:`T = 2 \pi / \sqrt{\lambda}`. Finally we create a recorder for the mode shapes at all the free nodes and invoke **record** to write it to the file.
-
-.. tabs::
-
-   .. tab:: Tcl
-
-      .. code-block:: tcl
-
-         set eigenValues [eigen 5]
-
-         puts "\nEigenvalues:"
-         set eigenValue [lindex $eigenValues 0]
-         puts "T[expr 0+1] = [expr 2*$PI/sqrt($eigenValue)]"
-         set eigenValue [lindex $eigenValues 1]
-         puts "T[expr 1+1] = [expr 2*$PI/sqrt($eigenValue)]"
-         set eigenValue [lindex $eigenValues 2]
-         puts "T[expr 2+1] = [expr 2*$PI/sqrt($eigenValue)]"
-         set eigenValue [lindex $eigenValues 3]
-         puts "T[expr 3+1] = [expr 2*$PI/sqrt($eigenValue)]"
-         set eigenValue [lindex $eigenValues 4]
-         puts "T[expr 4+1] = [expr 2*$PI/sqrt($eigenValue)]"
-
-         # create a recorder to record the eigenvectors at all free nodes (one line per mode)
-         recorder Node -file eigenvector.out -nodeRange 5 16 -dof 1 2 3 eigen 0
-
-         # record the results into the file
-         record
-
-   .. tab:: Python
-
-      .. code-block:: python
-
-         eigenValues = ops.eigen(5)
-
-         print('\nEigenvalues:')
-         for i, eigenValue in enumerate(eigenValues):
-             print(f'T{i+1} = {2*PI/math.sqrt(eigenValue)}')
-
-         # create a recorder to record the eigenvectors at all free nodes (one line per mode)
-         ops.recorder('Node', '-file', 'eigenvector.out', '-nodeRange', 5, 16, '-dof', 1, 2, 3, 'eigen')
-
-         # record the results into the file
-         ops.record()
-
 Results
 **********
 
@@ -593,13 +545,6 @@ When you run the script, you should see the following printed to the screen:
                  End 1 Forces (P V M): 656.494 136.088 12620.2
                  End 2 Forces (P V M): -656.494 -136.088 9426.02
 
-         Eigenvalues:
-         T1 = 1.0401120938612853
-         T2 = 0.3526488583606463
-         T3 = 0.19304096423504763
-         T4 = 0.15628823050715793
-         T5 = 0.13080166151268394
-
    .. tab:: Python
 
       .. code-block:: none
@@ -643,10 +588,3 @@ When you run the script, you should see the following printed to the screen:
                  release code:  0
                  End 1 Forces (P V M): 656.494 136.088 12620.2
                  End 2 Forces (P V M): -656.494 -136.088 9426.02
-
-         Eigenvalues:
-         T1 = 1.0401120938612853
-         T2 = 0.3526488583606463
-         T3 = 0.19304096423504763
-         T4 = 0.15628823050715793
-         T5 = 0.13080166151268394

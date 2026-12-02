@@ -5,25 +5,26 @@
 # Basic Elastic Frame
 # ----------------------
 #  2d Elastic Beam Column Elements
-#  Distributed Load & Pushover Analysis
-# 
-# Example Objectives
-# -----------------
-#  Simple Introduction to OpenSees
-# 
+#  Dynamic Analysis given elCentro data using UniformExcitation
+
 # Units: kips, in, sec
 # Written: fmk
 # Date: January 2011
 
 #
-# set some parameter
+# set some parameters
 #
+
 set PI  [expr 2.0 * asin(1.0)]
 set g   386.4
 set ft  12.0
-set Load1 1185.0; 
-set Load2 1185.0; 
-set Load3  970.0;
+set Load1 1185.0
+set Load2 1185.0
+set Load3  970.0
+set record IELC180;  # ElCentro Motion
+set zeta 0.02;       # 2% damping
+set modeI 1;         # first mode damping pinned to (mode 1)
+set modeJ 3;         # second mode damping pinned to (mode 3)
 
 # set floor masses
 set m1  [expr $Load1/(4*$g)]; # 4 nodes per floor
@@ -42,18 +43,18 @@ set w3  [expr $Load3/(90*$ft)]
 # Remove existing model
 wipe
 
-# Create ModelBuilder (with two-dimensions and 2 DOF/node)
+# Create ModelBuilder (with two-dimensions and 3 DOF/node)
 model BasicBuilder -ndm 2 -ndf 3
 
 # Create nodes
 # ------------
 
 # Create nodes & add to Domain - command: node nodeId xCrd yCrd <-mass $massX $massY $massRz>
-# NOTE: mass in optional
-node 1     0.0   0.0 
-node 2   360.0   0.0 
-node 3   720.0   0.0 
-node 4  1080.0   0.0 
+# NOTE: mass is optional
+node 1     0.0   0.0
+node 2   360.0   0.0
+node 3   720.0   0.0
+node 4  1080.0   0.0
 node 5    0.0  162.0 -mass $m1 $m1 0.0
 node 6  360.0  162.0 -mass $m1 $m1 0.0
 node 7  720.0  162.0 -mass $m1 $m1 0.0
@@ -67,7 +68,7 @@ node 14  360.0 486.0 -mass $m3 $m3 0.0
 node 15  720.0 486.0 -mass $m3 $m3 0.0
 node 16 1080.0 486.0 -mass $m3 $m3 0.0
 
-# Set the boundary conditions - command: fix nodeID xResrnt? yRestrnt? rZRestrnt?
+# Set the boundary conditions - command: fix nodeID xRestrnt? yRestrnt? rZRestrnt?
 fix 1 1 1 1
 fix 2 1 1 1
 fix 3 1 1 1
@@ -105,14 +106,13 @@ element elasticBeamColumn 19 13 14 20.1 29000.0 1830.0 1; # W24X68
 element elasticBeamColumn 20 14 15 20.1 29000.0 1830.0 1; # W24X68
 element elasticBeamColumn 21 15 16 20.1 29000.0 1830.0 1; # W24X68
 
-
 # Define loads for Gravity Analysis
 # ---------------------------------
 
-#create a Linear TimeSeries (load factor varies linearly with time): command timeSeries Linear $tag
+# Create a Linear TimeSeries (load factor varies linearly with time): command timeSeries Linear $tag
 timeSeries Linear 1
 
-# Create a Plain load pattern with a linear TimeSeries: 
+# Create a Plain load pattern with a linear TimeSeries:
 #  command pattern Plain $tag $timeSeriesTag { $loads }
 pattern Plain 1 1 {
     eleLoad -ele 13 14 15 -type -beamUniform -$w1
@@ -136,15 +136,12 @@ constraints Plain
 # Create the integration scheme, the LoadControl scheme using steps of 1.0
 integrator LoadControl 1.0
 
-# Create the solution algorithm, a Linear algorithm is created
+# Create the convergence test and the solution algorithm, a Newton algorithm
 test NormDispIncr 1.0e-10 6
 algorithm Newton
 
-
-
-# create the analysis object 
-analysis Static 
-
+# create the analysis object
+analysis Static
 
 # ---------------------------------
 # Perform Gravity Analysis
@@ -152,93 +149,90 @@ analysis Static
 
 analyze 1
 
-# ---------------------------------
-# Check Equilibrium
-# ---------------------------------
+# ----------------------------------------------------
+# set gravity loads constant and time in domain to 0.0
+# ----------------------------------------------------
 
-# invoke command to determine nodal reactions 
-reactions
-
-set node1Rxn [nodeReaction 1]; # nodeReaction command returns nodal reactions for specified node in a list
-set node2Rxn [nodeReaction 2]
-set node3Rxn [nodeReaction 3]
-set node4Rxn [nodeReaction 4]
-
-set inputedFy  [expr -$Load1-$Load2-$Load3]; # loads added negative Fy diren to ele
-set computedFx [expr [lindex $node1Rxn 0]+[lindex $node2Rxn 0]+[lindex $node3Rxn 0]+[lindex $node4Rxn 0]]
-set computedFy [expr [lindex $node1Rxn 1]+[lindex $node2Rxn 1]+[lindex $node3Rxn 1]+[lindex $node4Rxn 1]]
-
-puts "\nEqilibrium Check After Gravity:"
-puts "SumX: Inputed: 0.0 + Computed: $computedFx = [expr 0.0+$computedFx]"
-puts "SumY: Inputed: $inputedFy + Computed: $computedFy = [expr $inputedFy+$computedFy]"
-
-# ---------------------------------
-# Lateral Load
-# ---------------------------------
-
-# set gravity loads constant and time in domain to e 0.0
 loadConst -time 0.0
 
-timeSeries Linear 2
-pattern Plain 2 2 {
-    load 13 220.0 0.0 0.0
-    load  9 180.0 0.0 0.0
-    load  5  90.0 0.0 0.0
-}
-
-# ---------------------------------
-# Create Recorder
-# ---------------------------------
-
-recorder Element -file EleForces.out -ele 1 4 7 10 forces
-
-# ---------------------------------
-# Perform Lateral Analysis
-# ---------------------------------
-
-analyze 1
-
-# ---------------------------------
-# Check Equilibrium
-# ---------------------------------
-
-reactions
-
-set node1Rxn [nodeReaction 1]; # nodeReaction command returns nodal reactions for specified node in a list
-set node2Rxn [nodeReaction 2]
-set node3Rxn [nodeReaction 3]
-set node4Rxn [nodeReaction 4]
-
-set inputedFx  [expr 220.0+180.0+90.0] 
-set computedFx [expr [lindex $node1Rxn 0]+[lindex $node2Rxn 0]+[lindex $node3Rxn 0]+[lindex $node4Rxn 0]]
-set computedFy [expr [lindex $node1Rxn 1]+[lindex $node2Rxn 1]+[lindex $node3Rxn 1]+[lindex $node4Rxn 1]]
-
-puts "\nEqilibrium Check After Lateral Loads:"
-puts "SumX: Inputed: $inputedFx + Computed: $computedFx = [expr $inputedFx+$computedFx]"
-puts "SumY: Inputed: $inputedFy + Computed: $computedFy = [expr $inputedFy+$computedFy]"
-
-# print ele information for columns at base
-print ele 1 4 7 10
-
-# ---------------------------------
-# Check Eigenvalues
-# ---------------------------------
+# ----------------------------------
+# Determine Rayleigh Damping Factors
+# ----------------------------------
 
 set eigenValues [eigen 5]
+set lambdaI [lindex $eigenValues [expr {$modeI - 1}]]
+set lambdaJ [lindex $eigenValues [expr {$modeJ - 1}]]
+set wI [expr {sqrt($lambdaI)}]
+set wJ [expr {sqrt($lambdaJ)}]
+set denom [expr {$wI + $wJ}]
+set alphaM [expr {$zeta * 2.0 * $wI * $wJ / $denom}]
+set betaK  [expr {$zeta * 2.0 / $denom}]
+rayleigh $alphaM 0.0 0.0 $betaK
 
 puts "\nEigenvalues:"
-set eigenValue [lindex $eigenValues 0]
-puts "T[expr 0+1] = [expr 2*$PI/sqrt($eigenValue)]"
-set eigenValue [lindex $eigenValues 1]
-puts "T[expr 1+1] = [expr 2*$PI/sqrt($eigenValue)]"
-set eigenValue [lindex $eigenValues 2]
-puts "T[expr 2+1] = [expr 2*$PI/sqrt($eigenValue)]"
-set eigenValue [lindex $eigenValues 3]
-puts "T[expr 3+1] = [expr 2*$PI/sqrt($eigenValue)]"
-set eigenValue [lindex $eigenValues 4]
-puts "T[expr 4+1] = [expr 2*$PI/sqrt($eigenValue)]"
+set eigenValue1 [lindex $eigenValues 0]
+puts "T[expr 0+1] = [expr 2*$PI/sqrt($eigenValue1)]"
+set eigenValue2 [lindex $eigenValues 1]
+puts "T[expr 1+1] = [expr 2*$PI/sqrt($eigenValue2)]"
+set eigenValue3 [lindex $eigenValues 2]
+puts "T[expr 2+1] = [expr 2*$PI/sqrt($eigenValue3)]"
+set eigenValue4 [lindex $eigenValues 3]
+puts "T[expr 3+1] = [expr 2*$PI/sqrt($eigenValue4)]"
+set eigenValue5 [lindex $eigenValues 4]
+puts "T[expr 4+1] = [expr 2*$PI/sqrt($eigenValue5)]"
 
-recorder Node -file eigenvector.out -nodeRange 5 16 -dof 1 2 3 eigen 0
-record
+#
+# Define Dynamic Loads - Uniform Excitation
+#
 
-exit
+source ReadRecord.tcl
+ReadRecord $record.AT2  $record.acc dT nPts
+
+# the record is in units of g, so it is scaled by g to get in/sec^2
+timeSeries Path 2 -filePath $record.acc -dt $dT -factor $g
+pattern UniformExcitation  2 1 -accel 2
+
+
+#
+# create a recorder
+#
+
+recorder Node -time -file disp.out -node 13 9 5 1 -dof 1 2 3 disp
+recorder Node -time -file relAccel.out -node 13 9 5 1 -dof 1 accel
+recorder Node -time -file totalAccel.out -timeSeries 2 -node 13 9 5 1 -dof 1 accel
+
+#
+# Create the transient Analysis
+#
+
+# wipeAnalysis first as moving from static to transient
+wipeAnalysis
+
+system BandGeneral
+constraints Plain
+test NormUnbalance 1.0e-6  10
+algorithm Newton
+numberer RCM
+integrator Newmark  0.5  0.25;  # Newmark average acceleration
+analysis Transient
+
+#
+# Perform the Transient Analysis
+#
+
+# analyze one step at a time, keeping track of the peak roof displacement
+set maxDisp 0.0
+for {set i 0} {$i < $nPts} {incr i} {
+    if {[analyze 1 $dT] != 0} {
+        puts "analysis failed at time [getTime]"
+        break
+    }
+    set u [expr {abs([nodeDisp 13 1])}]
+    if {$u > $maxDisp} {
+        set maxDisp $u
+        set tMax [getTime]
+    }
+}
+
+puts "\nPeak roof displacement: $maxDisp at time $tMax"
+

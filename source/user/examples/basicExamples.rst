@@ -22,6 +22,8 @@ The examples are provided in increasing comp[lexity, starting with simple elasti
 
    basicExamples/basicTruss
    basicExamples/elasticFrame
+   basicExamples/elasticFrameDynamic
+   basicExamples/momentCurvature
 
 
 

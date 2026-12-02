@@ -15,13 +15,11 @@
 # Written: fmk
 # Date: January 2011 (Python version 2026)
 
-import math
 import openseespy.opensees as ops
 
 #
 # set some parameters
 #
-PI = 2.0 * math.asin(1.0)
 g = 386.4
 ft = 12.0
 Load1 = 1185.0
@@ -211,21 +209,5 @@ print(f'SumY: Inputed: {inputedFy} + Computed: {computedFy} = {inputedFy + compu
 
 # print ele information for columns at base
 ops.printModel('-ele', 1, 4, 7, 10)
-
-# ---------------------------------
-# Check Eigenvalues
-# ---------------------------------
-
-eigenValues = ops.eigen(5)
-
-print('\nEigenvalues:')
-for i, eigenValue in enumerate(eigenValues):
-    print(f'T{i+1} = {2*PI/math.sqrt(eigenValue)}')
-
-# create a recorder to record the eigenvectors at all free nodes (one line per mode)
-ops.recorder('Node', '-file', 'eigenvector.out', '-nodeRange', 5, 16, '-dof', 1, 2, 3, 'eigen')
-
-# record the results into the file
-ops.record()
 
 ops.wipe()
