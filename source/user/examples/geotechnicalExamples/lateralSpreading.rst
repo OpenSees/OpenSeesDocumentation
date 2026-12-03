@@ -1,5 +1,5 @@
-Lateral Spreading
------------------
+Deep Foundation Lateral Spreading
+---------------------------------
 
 Example prepared by: |chris| and |pedro|, University of Washington
 

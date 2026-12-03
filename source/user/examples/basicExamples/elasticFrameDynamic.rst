@@ -6,11 +6,11 @@ Elastic Frame Dynamic Example
 Introduction
 *************
 
-.. figure:: figures/ElasticFrame.png
+.. figure:: figures/ElasticFrameDynamic.png
   :align: center
   :figclass: align-center
 
-This example uses the same three story, three bay elastic frame as the :ref:`Elastic Frame Pushover Example <elasticFramePushoverExample>`. Instead of applying static lateral loads, the frame, after the gravity loads have been applied, is subjected to a ground motion: the 1940 Imperial Valley (El Centro, 180 component) record, applied at the base with a uniform excitation pattern. An eigenvalue analysis is used to determine the periods of the structure and the coefficients for Rayleigh damping, and a transient analysis is then performed using the Newmark method.
+This example uses the same three story, three bay elastic frame, with the same gravity column, as the :ref:`Elastic Frame Pushover Example <elasticFramePushoverExample>`. The force-based beam-column elements of the frame now use fiber sections, made of an elastic material, in place of the elastic sections. Instead of applying static lateral loads, the frame, after the gravity loads have been applied, is subjected to a ground motion: the 1940 Imperial Valley (El Centro, 180 component) record, applied at the base with a uniform excitation pattern. An eigenvalue analysis is used to determine the periods of the structure and the coefficients for Rayleigh damping, and a transient analysis is then performed using the Newmark method.
 
 The complete scripts are available here: :download:`ElasticFrameTransient.tcl <exampleScripts/ElasticFrameTransient.tcl>` **(Tcl)** and :download:`ElasticFrameTransient.py <exampleScripts/ElasticFrameTransient.py>` **(Python)**. They need the ground motion record :download:`IELC180.AT2 <exampleScripts/IELC180.AT2>` and, for Tcl, the procedure :download:`ReadRecord.tcl <exampleScripts/ReadRecord.tcl>`, placed in the same folder as the script.
 
@@ -22,7 +22,7 @@ The complete scripts are available here: :download:`ElasticFrameTransient.tcl <e
 Parameters
 **********
 
-Before we build the model we set some parameters using variables and expression evaluation: PI, the gravitational constant g, the floor loads, and from these the floor masses and the distributed beam loads. For the dynamic analysis we also set the name of the ground motion record, the damping ratio, and the two modes in which this damping ratio is specified (see :ref:`Rayleigh Damping <elasticFrameDynamic-rayleigh>` below). In Tcl we use the **set** and **expr** commands; in Python these are ordinary variable assignments, and the **math** module and the OpenSees module are imported first.
+Before we build the model we set some parameters using variables and expression evaluation: PI, the gravitational constant g, the floor loads, and the number of bays in the orthogonal direction, **numOrthogBays**. From these we compute the floor masses, the distributed loads on the frame beams, and the loads on the gravity column. The loads are split between the frame beams and the gravity column as in the :ref:`Elastic Frame Pushover Example <elasticFramePushoverExample>`. As the frame is one of the two frames resisting the lateral load, it carries half the mass of each floor, which is divided equally between the four nodes of the floor. For the dynamic analysis we also set the name of the ground motion record, the damping ratio, and the two modes in which this damping ratio is specified (see :ref:`Rayleigh Damping <elasticFrameDynamic-rayleigh>` below). In Tcl we use the **set** and **expr** commands; in Python these are ordinary variable assignments, and the **math** module and the OpenSees module are imported first.
 
 .. tabs::
 
@@ -40,20 +40,29 @@ Before we build the model we set some parameters using variables and expression 
          set Load1 1185.0
          set Load2 1185.0
          set Load3  970.0
+         set numOrthogBays 4; # bays in orthogonal direction, the frame is on the building perimeter
          set record IELC180;  # ElCentro Motion
          set zeta 0.02;       # 2% damping
          set modeI 1;         # first mode damping pinned to (mode 1)
          set modeJ 3;         # second mode damping pinned to (mode 3)
 
-         # set floor masses
-         set m1  [expr $Load1/(4*$g)]; # 4 nodes per floor
-         set m2  [expr $Load2/(4*$g)]
-         set m3  [expr $Load3/(4*$g)]
+         # set floor masses: frame is 1 of 2 lateral frames so carries half the floor mass
+         set m1  [expr 0.5*$Load1/(4*$g)]; # 4 nodes per floor
+         set m2  [expr 0.5*$Load2/(4*$g)]
+         set m3  [expr 0.5*$Load3/(4*$g)]
 
-         # set floor distributed loads
-         set w1  [expr $Load1/(90*$ft)];   # frame 90 ft long
-         set w2  [expr $Load2/(90*$ft)]
-         set w3  [expr $Load3/(90*$ft)]
+         # set distributed loads on frame beams: perimeter frame carries half an orthogonal bay
+         set frameFrac [expr 1.0/(2*$numOrthogBays)]
+         set w1  [expr $frameFrac*$Load1/(90*$ft)];   # frame 90 ft long
+         set w2  [expr $frameFrac*$Load2/(90*$ft)]
+         set w3  [expr $frameFrac*$Load3/(90*$ft)]
+
+         # set gravity column loads: frame is 1 of 2 lateral frames so is responsible for half the
+         # floor load for PDelta, the part not on the frame beams goes on the gravity column (3/8 for 4 bays)
+         set gravFrac [expr 0.5 - $frameFrac]
+         set P1  [expr $gravFrac*$Load1]
+         set P2  [expr $gravFrac*$Load2]
+         set P3  [expr $gravFrac*$Load3]
 
    .. tab:: Python
 
@@ -72,32 +81,34 @@ Before we build the model we set some parameters using variables and expression 
          Load1 = 1185.0
          Load2 = 1185.0
          Load3 = 970.0
+         numOrthogBays = 4   # bays in orthogonal direction, the frame is on the building perimeter
          record = 'IELC180'  # ElCentro Motion
          zeta = 0.02         # 2% damping
          modeI = 1           # first mode damping pinned to (mode 1)
          modeJ = 3           # second mode damping pinned to (mode 3)
 
-         # set floor masses
-         m1 = Load1 / (4 * g)  # 4 nodes per floor
-         m2 = Load2 / (4 * g)
-         m3 = Load3 / (4 * g)
+         # set floor masses: frame is 1 of 2 lateral frames so carries half the floor mass
+         m1 = 0.5 * Load1 / (4 * g)  # 4 nodes per floor
+         m2 = 0.5 * Load2 / (4 * g)
+         m3 = 0.5 * Load3 / (4 * g)
 
-         # set floor distributed loads
-         w1 = Load1 / (90 * ft)  # frame 90 ft long
-         w2 = Load2 / (90 * ft)
-         w3 = Load3 / (90 * ft)
+         # set distributed loads on frame beams: perimeter frame carries half an orthogonal bay
+         frameFrac = 1.0 / (2 * numOrthogBays)
+         w1 = frameFrac * Load1 / (90 * ft)  # frame 90 ft long
+         w2 = frameFrac * Load2 / (90 * ft)
+         w3 = frameFrac * Load3 / (90 * ft)
 
-Model and Gravity Analysis
-**************************
+         # set gravity column loads: frame is 1 of 2 lateral frames so is responsible for half the
+         # floor load for PDelta, the part not on the frame beams goes on the gravity column (3/8 for 4 bays)
+         gravFrac = 0.5 - frameFrac
+         P1 = gravFrac * Load1
+         P2 = gravFrac * Load2
+         P3 = gravFrac * Load3
 
-The model, the gravity loads and the gravity analysis are taken from the previous example, the :ref:`Elastic Frame Pushover Example <elasticFramePushoverExample>`, where they are explained in more detail. In summary:
+Model
+*****
 
-* The nodes are created, with the floor masses assigned to the nodes of each floor. The masses are needed for the eigenvalue and the dynamic analysis.
-* The nodes at the base are fixed.
-* The columns are elastic beam-column elements with a PDelta transformation, and the beams elastic beam-column elements with a Linear transformation.
-* A load pattern with the distributed gravity loads on the beams is created.
-* The gravity analysis is performed in one step, using a Newton algorithm (the PDelta transformation makes the response geometrically nonlinear).
-* The gravity loads are then held constant with **loadConst**, which also resets the time in the domain to 0.0, so that the ground motion starts at time 0.0 with the gravity loads in place.
+The nodes are created, with the floor masses assigned to the nodes of each floor. The masses are needed for the eigenvalue and the dynamic analysis. The nodes at the base are fixed, and the geometric transformations are defined: PDelta for the columns and Linear for the beams.
 
 .. note::
     Because the model is planar and is comprised of beam-column elements, the spatial dimension of the mesh (``ndm``) is specified as **2** and the nodes are specified to have **3** degrees-of-freedom (two translations and a rotation).
@@ -118,20 +129,17 @@ The model, the gravity loads and the gravity analysis are taken from the previou
          # Create ModelBuilder (with two-dimensions and 3 DOF/node)
          model BasicBuilder -ndm 2 -ndf 3
 
-         # Create nodes
-         # ------------
-
          # Create nodes & add to Domain - command: node nodeId xCrd yCrd <-mass $massX $massY $massRz>
          # NOTE: mass is optional
-         node 1     0.0   0.0
-         node 2   360.0   0.0
-         node 3   720.0   0.0
-         node 4  1080.0   0.0
-         node 5    0.0  162.0 -mass $m1 $m1 0.0
-         node 6  360.0  162.0 -mass $m1 $m1 0.0
-         node 7  720.0  162.0 -mass $m1 $m1 0.0
-         node 8 1080.0  162.0 -mass $m1 $m1 0.0
-         node 9     0.0 324.0 -mass $m2 $m2 0.0
+         node  1    0.0   0.0
+         node  2  360.0   0.0
+         node  3  720.0   0.0
+         node  4 1080.0   0.0
+         node  5    0.0 162.0 -mass $m1 $m1 0.0
+         node  6  360.0 162.0 -mass $m1 $m1 0.0
+         node  7  720.0 162.0 -mass $m1 $m1 0.0
+         node  8 1080.0 162.0 -mass $m1 $m1 0.0
+         node  9    0.0 324.0 -mass $m2 $m2 0.0
          node 10  360.0 324.0 -mass $m2 $m2 0.0
          node 11  720.0 324.0 -mass $m2 $m2 0.0
          node 12 1080.0 324.0 -mass $m2 $m2 0.0
@@ -149,83 +157,6 @@ The model, the gravity loads and the gravity analysis are taken from the previou
          # Define geometric transformations for beam-column elements
          geomTransf Linear 1; # beams
          geomTransf PDelta 2; # columns
-
-         # Define elements
-         # Create elastic beam-column - command: element elasticBeamColumn eleID node1 node2 A E Iz geomTransfTag
-
-         # Define the Columns
-         element elasticBeamColumn  1  1  5 75.6 29000.0 3400.0 2; # W14X257
-         element elasticBeamColumn  2  5  9 75.6 29000.0 3400.0 2; # W14X257
-         element elasticBeamColumn  3  9 13 75.6 29000.0 3400.0 2; # W14X257
-         element elasticBeamColumn  4  2  6 91.4 29000.0 4330.0 2; # W14X311
-         element elasticBeamColumn  5  6 10 91.4 29000.0 4330.0 2; # W14X311
-         element elasticBeamColumn  6 10 14 91.4 29000.0 4330.0 2; # W14X311
-         element elasticBeamColumn  7  3  7 91.4 29000.0 4330.0 2; # W14X311
-         element elasticBeamColumn  8  7 11 91.4 29000.0 4330.0 2; # W14X311
-         element elasticBeamColumn  9 11 15 91.4 29000.0 4330.0 2; # W14X311
-         element elasticBeamColumn 10  4  8 75.6 29000.0 3400.0 2; # W14X257
-         element elasticBeamColumn 11  8 12 75.6 29000.0 3400.0 2; # W14X257
-         element elasticBeamColumn 12 12 16 75.6 29000.0 3400.0 2; # W14X257
-
-         # Define the Beams
-         element elasticBeamColumn 13  5  6 34.7 29000.0 5900.0 1; # W33X118
-         element elasticBeamColumn 14  6  7 34.7 29000.0 5900.0 1; # W33X118
-         element elasticBeamColumn 15  7  8 34.7 29000.0 5900.0 1; # W33X118
-         element elasticBeamColumn 16  9 10 34.2 29000.0 4930.0 1; # W30X116
-         element elasticBeamColumn 17 10 11 34.2 29000.0 4930.0 1; # W30X116
-         element elasticBeamColumn 18 11 12 34.2 29000.0 4930.0 1; # W30X116
-         element elasticBeamColumn 19 13 14 20.1 29000.0 1830.0 1; # W24X68
-         element elasticBeamColumn 20 14 15 20.1 29000.0 1830.0 1; # W24X68
-         element elasticBeamColumn 21 15 16 20.1 29000.0 1830.0 1; # W24X68
-
-         # Define loads for Gravity Analysis
-         # ---------------------------------
-
-         # Create a Linear TimeSeries (load factor varies linearly with time): command timeSeries Linear $tag
-         timeSeries Linear 1
-
-         # Create a Plain load pattern with a linear TimeSeries:
-         #  command pattern Plain $tag $timeSeriesTag { $loads }
-         pattern Plain 1 1 {
-             eleLoad -ele 13 14 15 -type -beamUniform -$w1
-             eleLoad -ele 16 17 18 -type -beamUniform -$w2
-             eleLoad -ele 19 20 21 -type -beamUniform -$w3
-         }
-
-         # ---------------------------------
-         # Create Analysis for Gravity Loads
-         # ---------------------------------
-
-         # Create the system of equation, a SPD using a band storage scheme
-         system BandSPD
-
-         # Create the DOF numberer, the reverse Cuthill-McKee algorithm
-         numberer RCM
-
-         # Create the constraint handler, a Plain handler is used as homo constraints
-         constraints Plain
-
-         # Create the integration scheme, the LoadControl scheme using steps of 1.0
-         integrator LoadControl 1.0
-
-         # Create the convergence test and the solution algorithm, a Newton algorithm
-         test NormDispIncr 1.0e-10 6
-         algorithm Newton
-
-         # create the analysis object
-         analysis Static
-
-         # ---------------------------------
-         # Perform Gravity Analysis
-         # ---------------------------------
-
-         analyze 1
-
-         # ----------------------------------------------------
-         # set gravity loads constant and time in domain to 0.0
-         # ----------------------------------------------------
-
-         loadConst -time 0.0
 
    .. tab:: Python
 
@@ -270,45 +201,322 @@ The model, the gravity loads and the gravity analysis are taken from the previou
          ops.geomTransf('Linear', 1)  # beams
          ops.geomTransf('PDelta', 2)  # columns
 
+Fiber Sections
+**************
+
+In the :ref:`Elastic Frame Pushover Example <elasticFramePushoverExample>` the sections of the force-based elements were elastic sections, defined by the area and moment of inertia of each steel shape. Here they are :ref:`fiber sections <FiberSection>`. A fiber section is made up of fibers, each with a location, an area and a :ref:`uniaxial material <uniaxialMaterial>`. The section response is obtained by integrating the fiber stresses over the section. The material used here is an :ref:`Elastic uniaxial material <Elastic>`, so the frame is still elastic. Replacing it with a nonlinear material, such as :ref:`Steel02 <steel02>`, is all that is needed for the frame to yield.
+
+The fibers of a section are created with commands that follow the **section Fiber** command; in Tcl they are placed inside the braces of that command, in Python they follow the **section** command. Two of these commands are used here:
+
+* :ref:`patch <patchCommand>` **rect** creates the fibers of a rectangular region. The region is given by two opposite corners, I and J, and it is divided into ``numSubdivY`` fibers in the y direction and ``numSubdivZ`` in the z direction. It is used for each flange, with 4 fibers through the thickness of the flange.
+* :ref:`fiber <fiberCommand>` creates a single fiber at a given location with a given area. It is used for the web, which is made up of 8 fibers.
+
+As the model is two dimensional, only the y coordinates of the fibers (the y axis of the section is in the direction of the depth of the shape) affect the response, and so a single fiber is used across the width of each flange.
+
+Because the same commands are needed for each of the five steel shapes, they are placed in a procedure (Tcl) or function (Python), **WSection2D**, that creates the fiber section of a wide flange shape given its depth ``d``, flange width ``bf``, flange thickness ``tf``, web thickness ``tw``, and the numbers of flange and web fibers. The fibers of the W14X257 section are shown in panel (d) of the figure at the top of this page. As the fillets between the flanges and the web are not included, the areas and moments of inertia of the fiber sections are 0.3 to 2% smaller than the tabulated values used in the elastic sections of the pushover example.
+
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. code-block:: tcl
+
+         # Define the material - command: uniaxialMaterial Elastic matTag E
+         set E 29000.0
+         uniaxialMaterial Elastic 1 $E
+
+         # Define a procedure to create a fiber section for a wide flange (W) shape:
+         #   the flanges are created with patch rect commands, nff fibers through the thickness
+         #   the web is created with nfw individual fiber commands
+         #   the local y axis is in the direction of the depth d, z in the direction of the width bf
+         #   in 2d there is only bending about the z-z axis, so the z location of a fiber does not
+         #   matter and fibers are only needed at z = 0: one fiber across the width of each flange
+         proc WSection2D {secTag matTag d bf tf tw nff nfw} {
+             set y1 [expr $d/2.0];     # y of the outside of the flanges
+             set y2 [expr $y1 - $tf];  # y of the inside of the flanges
+             set z1 [expr $bf/2.0]
+             set hw [expr $d - 2.0*$tf]; # height of the web
+             set Aw [expr $hw*$tw/$nfw]; # area of each web fiber
+             section Fiber $secTag {
+                 # flanges - command: patch rect matTag numSubdivY numSubdivZ yI zI yJ zJ
+                 patch rect $matTag $nff 1 $y2 [expr -$z1] $y1 $z1
+                 patch rect $matTag $nff 1 [expr -$y1] [expr -$z1] [expr -$y2] $z1
+                 # web - command: fiber yLoc zLoc area matTag
+                 for {set i 0} {$i < $nfw} {incr i} {
+                     set y [expr -$y2 + ($i + 0.5)*$hw/$nfw]
+                     fiber $y 0.0 $Aw $matTag
+                 }
+             }
+         }
+
+         # Define the fiber sections - command: WSection2D secTag matTag d bf tf tw nff nfw
+         WSection2D 1 1 16.4 16.0  1.89  1.18  4 8; # W14X257
+         WSection2D 2 1 17.1 16.2  2.26  1.41  4 8; # W14X311
+         WSection2D 3 1 32.9 11.5  0.740 0.550 4 8; # W33X118
+         WSection2D 4 1 30.0 10.5  0.850 0.565 4 8; # W30X116
+         WSection2D 5 1 23.7  8.97 0.585 0.415 4 8; # W24X68
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         # Define the material - command: uniaxialMaterial('Elastic', matTag, E)
+         E = 29000.0
+         ops.uniaxialMaterial('Elastic', 1, E)
+
+
+         # Define a function to create a fiber section for a wide flange (W) shape:
+         #   the flanges are created with patch rect commands, nff fibers through the thickness
+         #   the web is created with nfw individual fiber commands
+         #   the local y axis is in the direction of the depth d, z in the direction of the width bf
+         #   in 2d there is only bending about the z-z axis, so the z location of a fiber does not
+         #   matter and fibers are only needed at z = 0: one fiber across the width of each flange
+         def WSection2D(secTag, matTag, d, bf, tf, tw, nff, nfw):
+             y1 = d / 2.0       # y of the outside of the flanges
+             y2 = y1 - tf       # y of the inside of the flanges
+             z1 = bf / 2.0
+             hw = d - 2.0 * tf  # height of the web
+             Aw = hw * tw / nfw  # area of each web fiber
+             ops.section('Fiber', secTag)
+             # flanges - command: patch('rect', matTag, numSubdivY, numSubdivZ, yI, zI, yJ, zJ)
+             ops.patch('rect', matTag, nff, 1, y2, -z1, y1, z1)
+             ops.patch('rect', matTag, nff, 1, -y1, -z1, -y2, z1)
+             # web - command: fiber(yLoc, zLoc, area, matTag)
+             for i in range(nfw):
+                 y = -y2 + (i + 0.5) * hw / nfw
+                 ops.fiber(y, 0.0, Aw, matTag)
+
+
+         # Define the fiber sections - command: WSection2D(secTag, matTag, d, bf, tf, tw, nff, nfw)
+         WSection2D(1, 1, 16.4, 16.0, 1.89, 1.18, 4, 8)     # W14X257
+         WSection2D(2, 1, 17.1, 16.2, 2.26, 1.41, 4, 8)     # W14X311
+         WSection2D(3, 1, 32.9, 11.5, 0.740, 0.550, 4, 8)   # W33X118
+         WSection2D(4, 1, 30.0, 10.5, 0.850, 0.565, 4, 8)   # W30X116
+         WSection2D(5, 1, 23.7, 8.97, 0.585, 0.415, 4, 8)   # W24X68
+
+Elements, Gravity Loads and Gravity Analysis
+********************************************
+
+The rest of the model, the gravity loads and the gravity analysis are the same as in the :ref:`Elastic Frame Pushover Example <elasticFramePushoverExample>`, where they are explained in more detail:
+
+* A Lobatto integration rule with five integration points is defined for each section, and the frame members are force-based beam-column elements.
+* The gravity column, with moments released at both ends, is tied to the frame at each floor with **equalDOF** commands.
+* A load pattern with the distributed gravity loads on the frame beams and the nodal loads on the gravity column is created.
+* The gravity analysis is performed in one step, using a Newton algorithm (the PDelta transformation makes the response geometrically nonlinear).
+* The gravity loads are then held constant with **loadConst**, which also resets the time in the domain to 0.0, so that the ground motion starts at time 0.0 with the gravity loads in place.
+
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. code-block:: tcl
+
+         # Define beam integrations - command: beamIntegration Lobatto tag secTag numIntgrPts
+         set np 5
+         beamIntegration Lobatto 1 1 $np; # W14X257
+         beamIntegration Lobatto 2 2 $np; # W14X311
+         beamIntegration Lobatto 3 3 $np; # W33X118
+         beamIntegration Lobatto 4 4 $np; # W30X116
+         beamIntegration Lobatto 5 5 $np; # W24X68
+
          # Define elements
-         # Create elastic beam-column - command: element('elasticBeamColumn', eleID, node1, node2, A, E, Iz, geomTransfTag)
+         # Create force-based beam-column elements
+         #   command: element forceBeamColumn eleID node1 node2 geomTransfTag integrationTag
 
          # Define the Columns
-         ops.element('elasticBeamColumn', 1, 1, 5, 75.6, 29000.0, 3400.0, 2)    # W14X257
-         ops.element('elasticBeamColumn', 2, 5, 9, 75.6, 29000.0, 3400.0, 2)    # W14X257
-         ops.element('elasticBeamColumn', 3, 9, 13, 75.6, 29000.0, 3400.0, 2)   # W14X257
-         ops.element('elasticBeamColumn', 4, 2, 6, 91.4, 29000.0, 4330.0, 2)    # W14X311
-         ops.element('elasticBeamColumn', 5, 6, 10, 91.4, 29000.0, 4330.0, 2)   # W14X311
-         ops.element('elasticBeamColumn', 6, 10, 14, 91.4, 29000.0, 4330.0, 2)  # W14X311
-         ops.element('elasticBeamColumn', 7, 3, 7, 91.4, 29000.0, 4330.0, 2)    # W14X311
-         ops.element('elasticBeamColumn', 8, 7, 11, 91.4, 29000.0, 4330.0, 2)   # W14X311
-         ops.element('elasticBeamColumn', 9, 11, 15, 91.4, 29000.0, 4330.0, 2)  # W14X311
-         ops.element('elasticBeamColumn', 10, 4, 8, 75.6, 29000.0, 3400.0, 2)   # W14X257
-         ops.element('elasticBeamColumn', 11, 8, 12, 75.6, 29000.0, 3400.0, 2)  # W14X257
-         ops.element('elasticBeamColumn', 12, 12, 16, 75.6, 29000.0, 3400.0, 2) # W14X257
+         element forceBeamColumn  1  1  5 2 1; # W14X257
+         element forceBeamColumn  2  5  9 2 1; # W14X257
+         element forceBeamColumn  3  9 13 2 1; # W14X257
+         element forceBeamColumn  4  2  6 2 2; # W14X311
+         element forceBeamColumn  5  6 10 2 2; # W14X311
+         element forceBeamColumn  6 10 14 2 2; # W14X311
+         element forceBeamColumn  7  3  7 2 2; # W14X311
+         element forceBeamColumn  8  7 11 2 2; # W14X311
+         element forceBeamColumn  9 11 15 2 2; # W14X311
+         element forceBeamColumn 10  4  8 2 1; # W14X257
+         element forceBeamColumn 11  8 12 2 1; # W14X257
+         element forceBeamColumn 12 12 16 2 1; # W14X257
 
          # Define the Beams
-         ops.element('elasticBeamColumn', 13, 5, 6, 34.7, 29000.0, 5900.0, 1)   # W33X118
-         ops.element('elasticBeamColumn', 14, 6, 7, 34.7, 29000.0, 5900.0, 1)   # W33X118
-         ops.element('elasticBeamColumn', 15, 7, 8, 34.7, 29000.0, 5900.0, 1)   # W33X118
-         ops.element('elasticBeamColumn', 16, 9, 10, 34.2, 29000.0, 4930.0, 1)  # W30X116
-         ops.element('elasticBeamColumn', 17, 10, 11, 34.2, 29000.0, 4930.0, 1) # W30X116
-         ops.element('elasticBeamColumn', 18, 11, 12, 34.2, 29000.0, 4930.0, 1) # W30X116
-         ops.element('elasticBeamColumn', 19, 13, 14, 20.1, 29000.0, 1830.0, 1) # W24X68
-         ops.element('elasticBeamColumn', 20, 14, 15, 20.1, 29000.0, 1830.0, 1) # W24X68
-         ops.element('elasticBeamColumn', 21, 15, 16, 20.1, 29000.0, 1830.0, 1) # W24X68
+         element forceBeamColumn 13  5  6 1 3; # W33X118
+         element forceBeamColumn 14  6  7 1 3; # W33X118
+         element forceBeamColumn 15  7  8 1 3; # W33X118
+         element forceBeamColumn 16  9 10 1 4; # W30X116
+         element forceBeamColumn 17 10 11 1 4; # W30X116
+         element forceBeamColumn 18 11 12 1 4; # W30X116
+         element forceBeamColumn 19 13 14 1 5; # W24X68
+         element forceBeamColumn 20 14 15 1 5; # W24X68
+         element forceBeamColumn 21 15 16 1 5; # W24X68
+
+         # Define the gravity column
+         #   elastic columns with moment releases at both ends (-release 3) and the PDelta
+         #   transformation of the frame columns, axial stiffness 3 times a W14X311 column
+
+         # gravity column nodes, placed one bay to the right of the frame
+         node 17 1440.0   0.0
+         node 18 1440.0 162.0
+         node 19 1440.0 324.0
+         node 20 1440.0 486.0
+
+         # fix the base; with moments released there is no rotational stiffness at the other
+         # gravity column nodes, so fix their rotation
+         fix 17 1 1 1
+         fix 18 0 0 1
+         fix 19 0 0 1
+         fix 20 0 0 1
+
+         # create the elements
+         #   command: element elasticBeamColumn eleID node1 node2 A E Iz geomTransfTag -release relCode
+         set Agc [expr 3*91.4]
+         set Igc [expr 3*4330.0]
+         element elasticBeamColumn 22 17 18 $Agc $E $Igc 2 -release 3
+         element elasticBeamColumn 23 18 19 $Agc $E $Igc 2 -release 3
+         element elasticBeamColumn 24 19 20 $Agc $E $Igc 2 -release 3
+
+         # tie gravity column to the frame - command: equalDOF retainedNode constrainedNode dof
+         equalDOF  8 18 1
+         equalDOF 12 19 1
+         equalDOF 16 20 1
 
          # Define loads for Gravity Analysis
          # ---------------------------------
 
-         # Create a Linear TimeSeries (load factor varies linearly with time): command timeSeries('Linear', tag)
+         # Create a Linear TimeSeries (load factor varies linearly with time): command timeSeries Linear $tag
+         timeSeries Linear 1
+
+         # Create a Plain load pattern with a linear TimeSeries:
+         #  command pattern Plain $tag $timeSeriesTag { $loads }
+         pattern Plain 1 1 {
+             eleLoad -ele 13 14 15 -type -beamUniform -$w1
+             eleLoad -ele 16 17 18 -type -beamUniform -$w2
+             eleLoad -ele 19 20 21 -type -beamUniform -$w3
+             load 18 0.0 -$P1 0.0
+             load 19 0.0 -$P2 0.0
+             load 20 0.0 -$P3 0.0
+         }
+
+         # ---------------------------------
+         # Create Analysis for Gravity Loads
+         # ---------------------------------
+
+         # Create the system of equation, a SPD using a band storage scheme
+         system BandSPD
+
+         # Create the DOF numberer, the reverse Cuthill-McKee algorithm
+         numberer RCM
+
+         # Create the constraint handler, a Plain handler is used as homo constraints
+         constraints Plain
+
+         # Create the integration scheme, the LoadControl scheme using steps of 1.0
+         integrator LoadControl 1.0
+
+         # Create the convergence test and the solution algorithm, a Newton algorithm
+         test NormDispIncr 1.0e-10 6
+         algorithm Newton
+
+         # create the analysis object
+         analysis Static
+
+         # ---------------------------------
+         # Perform Gravity Analysis
+         # ---------------------------------
+
+         analyze 1
+
+         # ----------------------------------------------------
+         # set gravity loads constant and time in domain to 0.0
+         # ----------------------------------------------------
+
+         loadConst -time 0.0
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         # Define beam integrations - command: beamIntegration('Lobatto', tag, secTag, numIntgrPts)
+         np = 5
+         ops.beamIntegration('Lobatto', 1, 1, np)  # W14X257
+         ops.beamIntegration('Lobatto', 2, 2, np)  # W14X311
+         ops.beamIntegration('Lobatto', 3, 3, np)  # W33X118
+         ops.beamIntegration('Lobatto', 4, 4, np)  # W30X116
+         ops.beamIntegration('Lobatto', 5, 5, np)  # W24X68
+
+         # Define elements
+         # Create force-based beam-column elements
+         #   command: element('forceBeamColumn', eleID, node1, node2, geomTransfTag, integrationTag)
+
+         # Define the Columns
+         ops.element('forceBeamColumn', 1, 1, 5, 2, 1)     # W14X257
+         ops.element('forceBeamColumn', 2, 5, 9, 2, 1)     # W14X257
+         ops.element('forceBeamColumn', 3, 9, 13, 2, 1)    # W14X257
+         ops.element('forceBeamColumn', 4, 2, 6, 2, 2)     # W14X311
+         ops.element('forceBeamColumn', 5, 6, 10, 2, 2)    # W14X311
+         ops.element('forceBeamColumn', 6, 10, 14, 2, 2)   # W14X311
+         ops.element('forceBeamColumn', 7, 3, 7, 2, 2)     # W14X311
+         ops.element('forceBeamColumn', 8, 7, 11, 2, 2)    # W14X311
+         ops.element('forceBeamColumn', 9, 11, 15, 2, 2)   # W14X311
+         ops.element('forceBeamColumn', 10, 4, 8, 2, 1)    # W14X257
+         ops.element('forceBeamColumn', 11, 8, 12, 2, 1)   # W14X257
+         ops.element('forceBeamColumn', 12, 12, 16, 2, 1)  # W14X257
+
+         # Define the Beams
+         ops.element('forceBeamColumn', 13, 5, 6, 1, 3)    # W33X118
+         ops.element('forceBeamColumn', 14, 6, 7, 1, 3)    # W33X118
+         ops.element('forceBeamColumn', 15, 7, 8, 1, 3)    # W33X118
+         ops.element('forceBeamColumn', 16, 9, 10, 1, 4)   # W30X116
+         ops.element('forceBeamColumn', 17, 10, 11, 1, 4)  # W30X116
+         ops.element('forceBeamColumn', 18, 11, 12, 1, 4)  # W30X116
+         ops.element('forceBeamColumn', 19, 13, 14, 1, 5)  # W24X68
+         ops.element('forceBeamColumn', 20, 14, 15, 1, 5)  # W24X68
+         ops.element('forceBeamColumn', 21, 15, 16, 1, 5)  # W24X68
+
+         # Define the gravity column
+         #   elastic columns with moment releases at both ends ('-release', 3) and the PDelta
+         #   transformation of the frame columns, axial stiffness 3 times a W14X311 column
+
+         # gravity column nodes, placed one bay to the right of the frame
+         ops.node(17, 1440.0, 0.0)
+         ops.node(18, 1440.0, 162.0)
+         ops.node(19, 1440.0, 324.0)
+         ops.node(20, 1440.0, 486.0)
+
+         # fix the base; with moments released there is no rotational stiffness at the other
+         # gravity column nodes, so fix their rotation
+         ops.fix(17, 1, 1, 1)
+         ops.fix(18, 0, 0, 1)
+         ops.fix(19, 0, 0, 1)
+         ops.fix(20, 0, 0, 1)
+
+         # create the elements
+         #   command: element('elasticBeamColumn', eleID, node1, node2, A, E, Iz, geomTransfTag, '-release', relCode)
+         Agc = 3 * 91.4
+         Igc = 3 * 4330.0
+         ops.element('elasticBeamColumn', 22, 17, 18, Agc, E, Igc, 2, '-release', 3)
+         ops.element('elasticBeamColumn', 23, 18, 19, Agc, E, Igc, 2, '-release', 3)
+         ops.element('elasticBeamColumn', 24, 19, 20, Agc, E, Igc, 2, '-release', 3)
+
+         # tie gravity column to the frame - command: equalDOF(retainedNode, constrainedNode, dof)
+         ops.equalDOF(8, 18, 1)
+         ops.equalDOF(12, 19, 1)
+         ops.equalDOF(16, 20, 1)
+
+         # Define loads for Gravity Analysis
+         # ---------------------------------
+
+         # Create a Linear TimeSeries (load factor varies linearly with time)
+         #   command: timeSeries('Linear', tag)
          ops.timeSeries('Linear', 1)
 
-         # Create a Plain load pattern with a linear TimeSeries: command pattern('Plain', tag, timeSeriesTag)
+         # Create a Plain load pattern with the Linear TimeSeries
+         #   command: pattern('Plain', tag, timeSeriesTag)
          ops.pattern('Plain', 1, 1)
          ops.eleLoad('-ele', 13, 14, 15, '-type', '-beamUniform', -w1)
          ops.eleLoad('-ele', 16, 17, 18, '-type', '-beamUniform', -w2)
          ops.eleLoad('-ele', 19, 20, 21, '-type', '-beamUniform', -w3)
+         ops.load(18, 0.0, -P1, 0.0)
+         ops.load(19, 0.0, -P2, 0.0)
+         ops.load(20, 0.0, -P3, 0.0)
 
          # ---------------------------------
          # Create Analysis for Gravity Loads
@@ -619,28 +827,28 @@ When you run the script, you should see the following printed to the screen:
       .. code-block:: none
 
          Eigenvalues:
-         T1 = 1.0401122027054261
-         T2 = 0.3526490332325196
-         T3 = 0.19304112147501282
-         T4 = 0.15628844064794659
-         T5 = 0.13080201959062954
+         T1 = 0.7349635966350484
+         T2 = 0.24976094772279878
+         T3 = 0.13657596702895192
+         T4 = 0.1112138736790265
+         T5 = 0.09299146165968965
 
-         Peak roof displacement: 8.346667239773774 at time 4.490000
+         Peak roof displacement: 4.264476177384333 at time 2.710000
 
    .. tab:: Python
 
       .. code-block:: none
 
          Eigenvalues:
-         T1 = 1.0401122027054261
-         T2 = 0.3526490332325196
-         T3 = 0.19304112147501282
-         T4 = 0.15628844064794659
-         T5 = 0.13080201959062954
+         T1 = 0.7349635966350545
+         T2 = 0.24976094772279903
+         T3 = 0.13657596702895197
+         T4 = 0.11121387367902655
+         T5 = 0.0929914616596897
 
-         Peak roof displacement: 8.346667239773774 at time 4.489999999999949
+         Peak roof displacement: 4.264476177384334 at time 2.709999999999986
 
-The periods are computed after the gravity loads have been applied, so they include the effect of the column axial forces on the stiffness, through the PDelta transformation of the columns. The peak roof displacement of 8.35 in is a roof drift of 1.7% of the 486 in height. The time histories of the displacements and accelerations are in the files ``disp.out``, ``relAccel.out`` and ``totalAccel.out``.
+The periods are computed after the gravity loads have been applied, so they include the effect of the axial forces in the frame columns and the gravity column on the stiffness, through the PDelta transformation of the columns. The peak roof displacement of 4.26 in is a roof drift of 0.88% of the 486 in height. The time histories of the displacements and accelerations are in the files ``disp.out``, ``relAccel.out`` and ``totalAccel.out``.
 
 The first column of ``disp.out`` is the time, and the next three columns are the displacements (dofs 1, 2 and 3) of the roof node 13. The horizontal roof displacement is therefore in the second column. It can be plotted, for example, in Python with:
 
@@ -661,4 +869,4 @@ The first column of ``disp.out`` is the time, and the next three columns are the
 
   Horizontal displacement of the roof (node 13) during the El Centro ground motion.
 
-The largest response occurs in the first few seconds of the record, during the strong shaking. The structure then continues to vibrate at about its first period (1.04 sec), with the amplitude decreasing slowly because of the 2% damping and the continuing, weaker, ground motion. The displacement does not start at zero, because the gravity loads alone already displace node 13 horizontally by 0.07 in: the beam end moments bend the exterior columns, so node 13, at the left end of the roof, moves slightly inward. The frame and the gravity loads are symmetric, and node 16, at the right end of the roof, moves by the same amount in the opposite direction, so this is not a sway of the frame.
+The largest response occurs in the first few seconds of the record, during the strong shaking. The structure then continues to vibrate at about its first period (0.73 sec), with the amplitude decreasing slowly because of the 2% damping and the continuing, weaker, ground motion. Strictly, the displacement does not start at zero, because the gravity loads alone displace node 13 horizontally by 0.009 in: the beam end moments bend the exterior columns, so node 13, at the left end of the roof, moves slightly inward. Node 16, at the right end of the roof, moves by about the same amount in the opposite direction, so this is not a sway of the frame.
