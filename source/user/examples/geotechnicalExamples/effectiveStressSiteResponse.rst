@@ -154,11 +154,13 @@ The nodes are then numbered row by row, three to a row: node 3r-2 on the left si
 
          # corner nodes (ux, uy, p)
          model BasicBuilder -ndm 2 -ndf 3
+         set cornerNodes {}
          for {set r 1} {$r <= $nRows} {incr r 2} {
              set y [lindex $rowY [expr $r-1]]
              foreach nodeTag [list [expr 3*$r-2] [expr 3*$r]] x [list 0.0 $colWidth] {
                  node $nodeTag $x $y
-                 ...
+                 lappend cornerNodes $nodeTag
+
                  # pore pressure is zero (drained) above the water table
                  if {$y >= $soilThick - $waterTable - 1.0e-6} {
                      fix $nodeTag 0 0 1
@@ -183,11 +185,13 @@ The nodes are then numbered row by row, three to a row: node 3r-2 on the left si
 
          # corner nodes (ux, uy, p)
          ops.model('BasicBuilder', '-ndm', 2, '-ndf', 3)
+         cornerNodes = []
          for r in range(1, nRows + 1, 2):
              y = rowY[r - 1]
              for nodeTag, x in ((3 * r - 2, 0.0), (3 * r, colWidth)):
                  ops.node(nodeTag, x, y)
-                 ...
+                 cornerNodes.append(nodeTag)
+
                  # pore pressure is zero (drained) above the water table
                  if y >= soilThick - waterTable - 1.0e-6:
                      ops.fix(nodeTag, 0, 0, 1)
@@ -201,7 +205,29 @@ The nodes are then numbered row by row, three to a row: node 3r-2 on the left si
                  ops.node(3 * r - 2, 0.0, y)
                  ops.node(3 * r, colWidth, y)
 
-The scripts also write the corner nodes and the elements to ``cornerNodes.out`` and ``elements.out``, which ``plotResults.py`` uses to find the depth of each recorded node and element. Because the dynamic load is applied to a corner node (which has three degrees-of-freedom), the model builder is set back to ``-ndf 3`` before the load pattern is created.
+The list ``cornerNodes`` collects the corner nodes, which are the only nodes with a pore pressure degree-of-freedom, for the recorders. After the elements are created, the coordinates of these nodes are obtained from OpenSees with ``nodeCoord`` and written to ``cornerNodes.out``, in the order in which they are recorded, so that ``plotResults.py`` can find the depth of each recorded node:
+
+.. tabs::
+
+   .. tab:: Tcl
+
+      .. code-block:: tcl
+
+         # write the coordinates of the corner nodes, in the order they are recorded, for plotResults.py
+         set f [open cornerNodes.out w]
+         foreach n $cornerNodes { puts $f "$n [nodeCoord $n]" }
+         close $f
+
+   .. tab:: Python
+
+      .. code-block:: python
+
+         # write the coordinates of the corner nodes, in the order they are recorded, for plotResults.py
+         with open('cornerNodes.out', 'w') as f:
+             for n in cornerNodes:
+                 print(n, *ops.nodeCoord(n), file=f)
+
+Because the dynamic load is applied to a corner node (which has three degrees-of-freedom), the model builder is set back to ``-ndf 3`` before the load pattern is created.
 
 Boundary Conditions
 ===================

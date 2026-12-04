@@ -81,13 +81,11 @@ puts "soil thickness: $soilThick m, $nElemT elements, [expr 3*$nRows] soil nodes
 # corner nodes (ux, uy, p)
 model BasicBuilder -ndm 2 -ndf 3
 set cornerNodes {}
-set meshFile [open cornerNodes.out w]
 for {set r 1} {$r <= $nRows} {incr r 2} {
     set y [lindex $rowY [expr $r-1]]
     foreach nodeTag [list [expr 3*$r-2] [expr 3*$r]] x [list 0.0 $colWidth] {
         node $nodeTag $x $y
         lappend cornerNodes $nodeTag
-        puts $meshFile "$nodeTag $x $y"
 
         # pore pressure is zero (drained) above the water table
         if {$y >= $soilThick - $waterTable - 1.0e-6} {
@@ -95,7 +93,6 @@ for {set r 1} {$r <= $nRows} {incr r 2} {
         }
     }
 }
-close $meshFile
 
 # remaining nodes (ux, uy)
 model BasicBuilder -ndm 2 -ndf 2
@@ -154,7 +151,6 @@ set perm  {1.0e-4 1.0e-4 1.0e-4}
 #  5. SOIL ELEMENTS
 #-----------------------------------------------------------------------------------------
 
-set meshFile [open elements.out w]
 for {set j 1} {$j <= $nElemT} {incr j 1} {
     set layer [lindex $eleLayer [expr $j-1]]
 
@@ -166,10 +162,13 @@ for {set j 1} {$j <= $nElemT} {incr j 1} {
     # permeabilities are set to 1.0 m/s for the gravity analysis and updated afterwards
     eval element 9_4_QuadUP $j $nodes 1.0 $layer [lindex $uBulk [expr $layer-1]] \
                             1.0 1.0 1.0 $xWgt $yWgt
-    puts $meshFile "$j [lindex $rowY [expr 2*$j-1]] $layer"
 }
-close $meshFile
 puts "Finished creating soil elements..."
+
+# write the coordinates of the corner nodes, in the order they are recorded, for plotResults.py
+set f [open cornerNodes.out w]
+foreach n $cornerNodes { puts $f "$n [nodeCoord $n]" }
+close $f
 
 #-----------------------------------------------------------------------------------------
 #  6. LYSMER DASHPOT AT THE BASE

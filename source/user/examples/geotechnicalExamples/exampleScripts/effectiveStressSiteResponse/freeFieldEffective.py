@@ -83,17 +83,15 @@ print(f'soil thickness: {soilThick} m, {nElemT} elements, {3 * nRows} soil nodes
 # corner nodes (ux, uy, p)
 ops.model('BasicBuilder', '-ndm', 2, '-ndf', 3)
 cornerNodes = []
-with open('cornerNodes.out', 'w') as meshFile:
-    for r in range(1, nRows + 1, 2):
-        y = rowY[r - 1]
-        for nodeTag, x in ((3 * r - 2, 0.0), (3 * r, colWidth)):
-            ops.node(nodeTag, x, y)
-            cornerNodes.append(nodeTag)
-            meshFile.write(f'{nodeTag} {x} {y}\n')
+for r in range(1, nRows + 1, 2):
+    y = rowY[r - 1]
+    for nodeTag, x in ((3 * r - 2, 0.0), (3 * r, colWidth)):
+        ops.node(nodeTag, x, y)
+        cornerNodes.append(nodeTag)
 
-            # pore pressure is zero (drained) above the water table
-            if y >= soilThick - waterTable - 1.0e-6:
-                ops.fix(nodeTag, 0, 0, 1)
+        # pore pressure is zero (drained) above the water table
+        if y >= soilThick - waterTable - 1.0e-6:
+            ops.fix(nodeTag, 0, 0, 1)
 
 # remaining nodes (ux, uy)
 ops.model('BasicBuilder', '-ndm', 2, '-ndf', 2)
@@ -149,19 +147,22 @@ perm = [1.0e-4, 1.0e-4, 1.0e-4]
 #  5. SOIL ELEMENTS
 #-----------------------------------------------------------------------------------------
 
-with open('elements.out', 'w') as meshFile:
-    for j in range(1, nElemT + 1):
-        layer = eleLayer[j - 1]
+for j in range(1, nElemT + 1):
+    layer = eleLayer[j - 1]
 
-        # node numbers: 4 corners counter-clockwise, then 4 mid-side nodes, then the center
-        n1 = 6 * j - 5
-        nodes = [n1, n1 + 2, n1 + 8, n1 + 6, n1 + 1, n1 + 5, n1 + 7, n1 + 3, n1 + 4]
+    # node numbers: 4 corners counter-clockwise, then 4 mid-side nodes, then the center
+    n1 = 6 * j - 5
+    nodes = [n1, n1 + 2, n1 + 8, n1 + 6, n1 + 1, n1 + 5, n1 + 7, n1 + 3, n1 + 4]
 
-        # permeabilities are set to 1.0 m/s for the gravity analysis and updated afterwards
-        ops.element('9_4_QuadUP', j, *nodes, 1.0, layer, uBulk[layer - 1],
-                    1.0, 1.0, 1.0, xWgt, yWgt)
-        meshFile.write(f'{j} {rowY[2 * j - 1]} {layer}\n')
+    # permeabilities are set to 1.0 m/s for the gravity analysis and updated afterwards
+    ops.element('9_4_QuadUP', j, *nodes, 1.0, layer, uBulk[layer - 1],
+                1.0, 1.0, 1.0, xWgt, yWgt)
 print('Finished creating soil elements...')
+
+# write the coordinates of the corner nodes, in the order they are recorded, for plotResults.py
+with open('cornerNodes.out', 'w') as f:
+    for n in cornerNodes:
+        print(n, *ops.nodeCoord(n), file=f)
 
 #-----------------------------------------------------------------------------------------
 #  6. LYSMER DASHPOT AT THE BASE

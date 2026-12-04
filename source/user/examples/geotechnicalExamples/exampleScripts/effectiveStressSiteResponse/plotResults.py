@@ -7,7 +7,7 @@
 # Figure 1 compares the lateral displacement of the soil column (relative to the
 # base) for every directory given. A summary figure of the stress, strain and
 # excess pore pressure response at three depths is made for each directory.
-# The mesh is read from cornerNodes.out and elements.out, written by the analysis.
+# The mesh is read from cornerNodes.out, written by the analysis.
 
 import os
 import sys
@@ -29,11 +29,13 @@ def mesh(d):
     """Return the recorder columns of the left-side corner nodes (base to surface),
     their depths, and the depths of the element centers."""
     nodes = np.loadtxt(os.path.join(d, 'cornerNodes.out'))
-    eles = np.loadtxt(os.path.join(d, 'elements.out'))
     soilThick = nodes[:, 2].max()
     left = np.where(nodes[:, 1] == 0.0)[0]
     left = left[np.argsort(nodes[left, 2])]
-    return left, soilThick - nodes[left, 2], soilThick - eles[:, 1]
+    depthNode = soilThick - nodes[left, 2]
+    # the corner nodes on one side are at the top and bottom of each element
+    depthEle = 0.5 * (depthNode[:-1] + depthNode[1:])
+    return left, depthNode, depthEle
 
 
 def label(d):

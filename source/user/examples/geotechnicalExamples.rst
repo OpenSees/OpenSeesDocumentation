@@ -20,6 +20,7 @@ The examples illustrate modeling techniques, material and element selection, bou
    geotechnicalExamples/1D_Consolidation
    geotechnicalExamples/cantileveredSheetPileWalls   
    geotechnicalExamples/effectiveStressSiteResponse
+   geotechnicalExamples/siteResponse3D
 
 Examples Set we are **Striving** to Develop:
 
