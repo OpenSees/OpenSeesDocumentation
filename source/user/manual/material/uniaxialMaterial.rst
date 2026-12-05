@@ -40,6 +40,7 @@ The following subsections contain information about each material type and its a
       uniaxialMaterials/DoddRestrepo
       uniaxialMaterials/SteelMPF
       uniaxialMaterials/UVCuniaxial
+      uniaxialMaterials/CFSTsteel
       uniaxialMaterials/SteelFractureDI
       uniaxialMaterials/DuctileFracture
 
