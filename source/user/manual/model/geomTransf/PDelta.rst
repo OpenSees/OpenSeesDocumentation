@@ -9,9 +9,17 @@ This command constructs a P-Delta coordinate transformation (PDeltaCrdTransf) ob
 
    .. tab:: Tcl
 
-      .. function:: geomTransf PDelta $transfTag <-jntOffset $dXi $dYi $dXj $dYj> <-consistent>
+      .. only:: consistent
 
-      .. function:: geomTransf PDelta $transfTag $vecxzX $vecxzY $vecxzZ <-jntOffset $dXi $dYi $dZi $dXj $dYj $dZj> <-consistent>
+         .. function:: geomTransf PDelta $transfTag <-jntOffset $dXi $dYi $dXj $dYj> <-consistent>
+
+         .. function:: geomTransf PDelta $transfTag $vecxzX $vecxzY $vecxzZ <-jntOffset $dXi $dYi $dZi $dXj $dYj $dZj> <-consistent>
+
+      .. only:: not consistent
+
+         .. function:: geomTransf PDelta $transfTag <-jntOffset $dXi $dYi $dXj $dYj>
+
+         .. function:: geomTransf PDelta $transfTag $vecxzX $vecxzY $vecxzZ <-jntOffset $dXi $dYi $dZi $dXj $dYj $dZj>
 
       (first form for 2D models, second for 3D models)
 
@@ -22,17 +30,35 @@ This command constructs a P-Delta coordinate transformation (PDeltaCrdTransf) ob
          ops.geomTransf('PDelta', transfTag)                          # 2D
          ops.geomTransf('PDelta', transfTag, vecxzX, vecxzY, vecxzZ)  # 3D
          # optional: '-jntOffset', dXi, dYi, (dZi,) dXj, dYj, (dZj)
-         # optional: '-consistent'
 
-.. csv-table::
-   :header: "Argument", "Type", "Description"
-   :widths: 10, 10, 40
+      .. only:: consistent
 
-   $transfTag, |integer|, integer tag identifying the transformation
-   $vecxzX $vecxzY $vecxzZ, |float|, "components of vecxz, a vector in the local x-z plane, in global coordinates. 3D only. See :ref:`previous <geomTransf>`."
-   $dXi $dYi $dZi, |float|, "rigid joint offset of element end i, in global coordinates (optional)"
-   $dXj $dYj $dZj, |float|, "rigid joint offset of element end j, in global coordinates (optional)"
-   -consistent, |string|, "use the consistent (exact, nonsymmetric) tangent; see :ref:`Consistent Tangent <PDeltaTR-consistent>` (optional)"
+         .. code-block:: python
+
+            # optional: '-consistent'
+
+.. only:: consistent
+
+   .. csv-table::
+      :header: "Argument", "Type", "Description"
+      :widths: 10, 10, 40
+
+      $transfTag, |integer|, integer tag identifying the transformation
+      $vecxzX $vecxzY $vecxzZ, |float|, "components of vecxz, a vector in the local x-z plane, in global coordinates. 3D only. See :ref:`previous <geomTransf>`."
+      $dXi $dYi $dZi, |float|, "rigid joint offset of element end i, in global coordinates (optional)"
+      $dXj $dYj $dZj, |float|, "rigid joint offset of element end j, in global coordinates (optional)"
+      -consistent, |string|, "use the consistent (exact, nonsymmetric) tangent; see :ref:`Consistent Tangent <PDeltaTR-consistent>` (optional)"
+
+.. only:: not consistent
+
+   .. csv-table::
+      :header: "Argument", "Type", "Description"
+      :widths: 10, 10, 40
+
+      $transfTag, |integer|, integer tag identifying the transformation
+      $vecxzX $vecxzY $vecxzZ, |float|, "components of vecxz, a vector in the local x-z plane, in global coordinates. 3D only. See :ref:`previous <geomTransf>`."
+      $dXi $dYi $dZi, |float|, "rigid joint offset of element end i, in global coordinates (optional)"
+      $dXj $dYj $dZj, |float|, "rigid joint offset of element end j, in global coordinates (optional)"
 
 .. note::
 
@@ -56,24 +82,26 @@ on the transverse degrees of freedom of the two ends.
 The initial stiffness (used e.g. by ``algorithm Newton -initial`` or ``ModifiedNewton -initial``) does not include the P-Δ term.
 
 
-.. _PDeltaTR-consistent:
+.. only:: consistent
 
-Consistent Tangent (-consistent)
-================================
+   .. _PDeltaTR-consistent:
 
-The resisting force always includes the P-Δ shears :math:`\pm N\Delta/L`, so the converged results are correct with or without this option. The option changes only the **tangent**, that is, how those shears change during an iteration. They change in two ways:
+   Consistent Tangent (-consistent)
+   ================================
 
-.. math::
+   The resisting force always includes the P-Δ shears :math:`\pm N\Delta/L`, so the converged results are correct with or without this option. The option changes only the **tangent**, that is, how those shears change during an iteration. They change in two ways:
 
-   d\left(\frac{N\Delta}{L}\right) = \underbrace{\frac{N}{L}\,d\Delta}_{\text{drift changes}} + \underbrace{\frac{\Delta}{L}\,dN}_{\text{axial force changes}}
+   .. math::
 
-The first part is the geometric stiffness shown above, which is always included. The second part (the change in the P-Δ shear caused by a change in the axial force) is left out by default, as it always has been in OpenSees and in other analysis programs. This follows the classical P-Δ approach, in which the axial forces are treated as constant when the geometric stiffness is formed (e.g. Wilson and Habibullah, 1987). The tangent is then symmetric but only approximate: it is exact in the undeformed state (:math:`\Delta = 0`), and the error grows with :math:`\Delta/L` (about 2% of the stiffness for a drift of 1-2%). Newton-Raphson converges to the same solution, but only linearly, so it needs more iterations, and with large drift it can fail to converge.
+      d\left(\frac{N\Delta}{L}\right) = \underbrace{\frac{N}{L}\,d\Delta}_{\text{drift changes}} + \underbrace{\frac{\Delta}{L}\,dN}_{\text{axial force changes}}
 
-With ``-consistent`` the second part is included, using the axial row of the element's basic stiffness (so it is also correct for sections with axial-bending coupling, such as fiber sections, and with joint offsets). The tangent is then exact and Newton-Raphson converges quadratically. The converged results are the same with and without the option.
+   The first part is the geometric stiffness shown above, which is always included. The second part (the change in the P-Δ shear caused by a change in the axial force) is left out by default, as it always has been in OpenSees and in other analysis programs. This follows the classical P-Δ approach, in which the axial forces are treated as constant when the geometric stiffness is formed (e.g. Wilson and Habibullah, 1987). The tangent is then symmetric but only approximate: it is exact in the undeformed state (:math:`\Delta = 0`), and the error grows with :math:`\Delta/L` (about 2% of the stiffness for a drift of 1-2%). Newton-Raphson converges to the same solution, but only linearly, so it needs more iterations, and with large drift it can fail to converge.
 
-The extra term makes the tangent **nonsymmetric**: rows of the transverse forces are coupled to the axial displacements, but not the reverse. Use a nonsymmetric solver (``system BandGeneral``, ``UmfPack``, ``SparseGeneral`` or ``Mumps``). The symmetric solvers (the default ``ProfileSPD``, ``BandSPD``, ``SparseSPD``) use only one triangle of the matrix and therefore a wrong tangent.
+   With ``-consistent`` the second part is included, using the axial row of the element's basic stiffness (so it is also correct for sections with axial-bending coupling, such as fiber sections, and with joint offsets). The tangent is then exact and Newton-Raphson converges quadratically. The converged results are the same with and without the option.
 
-The timing scripts ``Timing2D.tcl`` and ``Timing3D.tcl`` in ``SRC/coordTransformation/tests`` compare the two variants. For moment frames at 5% roof drift, ``-consistent`` reduced the Newton iterations per load step from 5.2 to 3.0 (2D, 2000 elements) and from 7.1 to 4.0 (3D, 2000 elements). On a taller 3D frame (5040 elements) the default ``PDelta`` failed to converge and ``-consistent`` needed 4.4 iterations per step. The cost of one iteration is unchanged.
+   The extra term makes the tangent **nonsymmetric**: rows of the transverse forces are coupled to the axial displacements, but not the reverse. Use a nonsymmetric solver (``system BandGeneral``, ``UmfPack``, ``SparseGeneral`` or ``Mumps``). The symmetric solvers (the default ``ProfileSPD``, ``BandSPD``, ``SparseSPD``) use only one triangle of the matrix and therefore a wrong tangent.
+
+   The timing scripts ``Timing2D.tcl`` and ``Timing3D.tcl`` in ``SRC/coordTransformation/tests`` compare the two variants. For moment frames at 5% roof drift, ``-consistent`` reduced the Newton iterations per load step from 5.2 to 3.0 (2D, 2000 elements) and from 7.1 to 4.0 (3D, 2000 elements). On a taller 3D frame (5040 elements) the default ``PDelta`` failed to converge and ``-consistent`` needed 4.4 iterations per step. The cost of one iteration is unchanged.
 
 
 P-Δ and P-δ
@@ -244,8 +272,15 @@ Changing the transformation from ``PDelta`` to ``Corotational`` gives essentiall
 Notes on the script:
 
 * The axial load is applied first and frozen with ``loadConst``, so the lateral load acts on the column already compressed by :math:`P`.
-* Only one load step is needed for the lateral load here, because :math:`H` is small and the response is essentially linear about the compressed state. Larger lateral loads need more steps, and then ``-consistent`` reduces the number of Newton iterations (see :ref:`Consistent Tangent <PDeltaTR-consistent>`).
-* ``system BandGeneral`` is a nonsymmetric solver, so the script also works with ``-consistent``.
+* Only one load step is needed for the lateral load here, because :math:`H` is small and the response is essentially linear about the compressed state.
+
+  .. only:: consistent
+
+     Larger lateral loads need more steps, and then ``-consistent`` reduces the number of Newton iterations (see :ref:`Consistent Tangent <PDeltaTR-consistent>`).
+
+.. only:: consistent
+
+   * ``system BandGeneral`` is a nonsymmetric solver, so the script also works with ``-consistent``.
 
 
 When to Use It

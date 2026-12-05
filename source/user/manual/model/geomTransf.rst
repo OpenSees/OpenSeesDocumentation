@@ -55,11 +55,20 @@ Practical Guidance
 ------------------
 
 * **Small displacements, code-type analysis:** use ``Linear``.
-* **Second-order (stability, P-Δ) analysis of frames:** use ``PDelta``, with at least two elements per column if member (P-δ) effects matter. Add ``-consistent`` (with a nonsymmetric solver) for fewer Newton iterations, especially at large drift.
+* **Second-order (stability, P-Δ) analysis of frames:** use ``PDelta``, with at least two elements per column if member (P-δ) effects matter.
+
+  .. only:: consistent
+
+     Add ``-consistent`` (with a nonsymmetric solver) for fewer Newton iterations, especially at large drift.
+
 * **Large displacements or rotations:** use a corotational transformation. A corotational formulation is exact for the rigid-body motion of each element but assumes that the deformation relative to the rotated element chord is small. Refine the mesh until the response converges; as a rule of thumb, a rotation of more than about 10-20 degrees between the two ends of a single element suggests the mesh is too coarse.
 * **3D large rotations:** prefer ``CorotationalBattini``. The original 3D ``Corotational`` uses an approximate (non-orthogonal) element frame and a linearization that is not fully consistent, so Newton converges more slowly and the analysis can fail when element end rotations become large.
 * Element loads (``eleLoad``) are applied in the initial local frame by all of the transformations listed here.
-* **Solver:** with a corotational transformation use a nonsymmetric solver (``system BandGeneral``, ``UmfPack``, ``SparseGeneral``, or ``Mumps`` in unsymmetric mode). The default ``ProfileSPD`` and ``BandSPD`` assume a symmetric positive-definite tangent, which corotational transformations do not provide in general (see :ref:`Tangent Symmetry and Solvers <CorotBattiniTR-solvers>`). The same applies to ``PDelta`` with the ``-consistent`` option (see :ref:`Consistent Tangent <PDeltaTR-consistent>`).
+* **Solver:** with a corotational transformation use a nonsymmetric solver (``system BandGeneral``, ``UmfPack``, ``SparseGeneral``, or ``Mumps`` in unsymmetric mode). The default ``ProfileSPD`` and ``BandSPD`` assume a symmetric positive-definite tangent, which corotational transformations do not provide in general (see :ref:`Tangent Symmetry and Solvers <CorotBattiniTR-solvers>`).
+
+  .. only:: consistent
+
+     The same applies to ``PDelta`` with the ``-consistent`` option (see :ref:`Consistent Tangent <PDeltaTR-consistent>`).
 
    
 Basic System
@@ -153,30 +162,64 @@ The tables below were produced by the scripts ``Timing2D.tcl`` and ``Timing3D.tc
 
 Each entry gives the total time in seconds, the time per iteration in ms, and the number of iterations per load step.
 
-.. csv-table:: 2D, 5000 elements
-   :header: "Transformation", "Frame: total (s)", "ms / iteration", "iterations / step", "Column: total (s)", "ms / iteration", "iterations / step"
-   :widths: 22, 13, 13, 13, 13, 13, 13
+.. only:: consistent
 
-   Linear, 0.084, 4.2, 2.0, 0.056, 1.4, 4.0
-   PDelta, 0.227, 3.8, 6.0, 0.062, 1.5, 4.0
-   PDelta -consistent, 0.155, 3.9, 4.0, 0.068, 1.5, 4.4
-   Corotational, 0.176, 4.4, 4.0, 0.240, 2.1, 11.3
+   .. csv-table:: 2D, 5000 elements
+      :header: "Transformation", "Frame: total (s)", "ms / iteration", "iterations / step", "Column: total (s)", "ms / iteration", "iterations / step"
+      :widths: 22, 13, 13, 13, 13, 13, 13
 
-.. csv-table:: 3D, 5040 (frame) and 5000 (column) elements
-   :header: "Transformation", "Frame: total (s)", "ms / iteration", "iterations / step", "Column: total (s)", "ms / iteration", "iterations / step"
-   :widths: 22, 13, 13, 13, 13, 13, 13
+      Linear, 0.084, 4.2, 2.0, 0.056, 1.4, 4.0
+      PDelta, 0.227, 3.8, 6.0, 0.062, 1.5, 4.0
+      PDelta -consistent, 0.155, 3.9, 4.0, 0.068, 1.5, 4.4
+      Corotational, 0.176, 4.4, 4.0, 0.240, 2.1, 11.3
 
-   Linear, 0.42, 20.9, 2.0, 0.162, 4.1, 4.0
-   PDelta, "did not converge", , , 0.164, 4.1, 4.0
-   PDelta -consistent, 0.93, 21.1, 4.4, 0.165, 4.1, 4.0
-   Corotational, 2.09, 29.4, 7.1, 0.822, 8.7, 9.4
-   CorotationalBattini, 2.12, 29.8, 7.1, 0.731, 7.8, 9.4
-   CorotationalBattini -jntOffset, 2.16, 30.8, 7.0, 0.826, 8.7, 9.5
+.. only:: not consistent
+
+   .. csv-table:: 2D, 5000 elements
+      :header: "Transformation", "Frame: total (s)", "ms / iteration", "iterations / step", "Column: total (s)", "ms / iteration", "iterations / step"
+      :widths: 22, 13, 13, 13, 13, 13, 13
+
+      Linear, 0.084, 4.2, 2.0, 0.056, 1.4, 4.0
+      PDelta, 0.227, 3.8, 6.0, 0.062, 1.5, 4.0
+      Corotational, 0.176, 4.4, 4.0, 0.240, 2.1, 11.3
+
+.. only:: consistent
+
+   .. csv-table:: 3D, 5040 (frame) and 5000 (column) elements
+      :header: "Transformation", "Frame: total (s)", "ms / iteration", "iterations / step", "Column: total (s)", "ms / iteration", "iterations / step"
+      :widths: 22, 13, 13, 13, 13, 13, 13
+
+      Linear, 0.42, 20.9, 2.0, 0.162, 4.1, 4.0
+      PDelta, "did not converge", , , 0.164, 4.1, 4.0
+      PDelta -consistent, 0.93, 21.1, 4.4, 0.165, 4.1, 4.0
+      Corotational, 2.09, 29.4, 7.1, 0.822, 8.7, 9.4
+      CorotationalBattini, 2.12, 29.8, 7.1, 0.731, 7.8, 9.4
+      CorotationalBattini -jntOffset, 2.16, 30.8, 7.0, 0.826, 8.7, 9.5
+
+.. only:: not consistent
+
+   .. csv-table:: 3D, 5040 (frame) and 5000 (column) elements
+      :header: "Transformation", "Frame: total (s)", "ms / iteration", "iterations / step", "Column: total (s)", "ms / iteration", "iterations / step"
+      :widths: 22, 13, 13, 13, 13, 13, 13
+
+      Linear, 0.42, 20.9, 2.0, 0.162, 4.1, 4.0
+      PDelta, "did not converge", , , 0.164, 4.1, 4.0
+      Corotational, 2.09, 29.4, 7.1, 0.822, 8.7, 9.4
+      CorotationalBattini, 2.12, 29.8, 7.1, 0.731, 7.8, 9.4
+      CorotationalBattini -jntOffset, 2.16, 30.8, 7.0, 0.826, 8.7, 9.5
 
 Observations:
 
 * **Cost per iteration.** In the frames most of the time per iteration goes into solving the equations, so all transformations cost about the same (within about 15% in 2D and 50% in 3D). The column's matrix is narrow and cheap to solve, so the transformation's own cost shows more clearly: a corotational transformation costs about 1.5 (2D) to 2 (3D) times as much per iteration as Linear. In 3D, ``CorotationalBattini`` is about 10% cheaper per iteration than ``Corotational`` with elastic elements and 20% cheaper with ``forceBeamColumn`` elements (13.1 vs 16.5 ms). Joint offsets add about 10%.
-* **Iterations.** Differences in the number of iterations matter more than differences in cost per iteration. The default ``PDelta`` tangent is not consistent (see :ref:`Consistent Tangent <PDeltaTR-consistent>`), so in the frames it needs 50% to 80% more iterations than ``PDelta -consistent``, and at 5% drift it failed to converge on the tall 3D frame. With ``-consistent`` it is the cheapest of the nonlinear options for these frames.
+
+.. only:: consistent
+
+   * **Iterations.** Differences in the number of iterations matter more than differences in cost per iteration. The default ``PDelta`` tangent is not consistent (see :ref:`Consistent Tangent <PDeltaTR-consistent>`), so in the frames it needs 50% to 80% more iterations than ``PDelta -consistent``, and at 5% drift it failed to converge on the tall 3D frame. With ``-consistent`` it is the cheapest of the nonlinear options for these frames.
+
+.. only:: not consistent
+
+   * **Iterations.** Differences in the number of iterations matter more than differences in cost per iteration. The ``PDelta`` tangent leaves out the change of the P-Δ shears caused by changes in the axial forces, so it is not exact: in the 2D frame it needed 6.0 iterations per step (Corotational 4.0), and at 5% drift it failed to converge on the tall 3D frame.
+
 * **Conditioning.** Even the linear problem (Linear) needs 2 iterations per step in the frames (one solve plus one convergence check) but 4 in the column. The condition number of the stiffness matrix is roughly the ratio of its largest stiffness (the axial stiffness :math:`EA/l` of one short element) to its smallest (the bending stiffness of the whole structure, about :math:`3EI/L^3` for a cantilever of length :math:`L = n\,l`). For the column it therefore grows like :math:`n^4`: about :math:`5\times10^{14}` for 2000 elements, close to the :math:`10^{16}` limit of double precision, so the solution keeps only a few correct digits and Newton spends iterations removing round-off. With 20000 elements the 2D column analysis does not converge at all. The frame has many members working in parallel and many supports, so it is well conditioned. Very long members divided into many short elements are therefore expensive and numerically sensitive whatever the transformation.
 * **Element length.** Very short, stocky elements (length smaller than the section depth) behave like stiff links. They make the matrix poorly conditioned and can make Newton diverge with a corotational transformation.
 
