@@ -17,7 +17,7 @@ This command constructs an elastic Timoshenko beam-column element that includes 
 
       For a three-dimensional problem (``ndm=3``, ``ndf=6``):
 
-      .. function:: element ElasticTimoshenkoBeam $eleTag $iNode $jNode $E $G $A $J $Iz $Iy $Avy $Avz $transfTag <-mass $massDens> <-cMass> <-geomNonlinear>
+      .. function:: element ElasticTimoshenkoBeam $eleTag $iNode $jNode $E $G $A $J $Iy $Iz $Avy $Avz $transfTag <-mass $massDens> <-cMass> <-geomNonlinear>
 
    .. tab:: Python
 
@@ -35,7 +35,7 @@ This command constructs an elastic Timoshenko beam-column element that includes 
 
       .. code-block:: python
 
-         ops.element('ElasticTimoshenkoBeam', eleTag, iNode, jNode, E, G, A, J, Iz, Iy, Avy, Avz, transfTag, <'-mass', massDens>, <'-cMass'>, <'-geomNonlinear'>)
+         ops.element('ElasticTimoshenkoBeam', eleTag, iNode, jNode, E, G, A, J, Iy, Iz, Avy, Avz, transfTag, <'-mass', massDens>, <'-cMass'>, <'-geomNonlinear'>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -47,7 +47,7 @@ This command constructs an elastic Timoshenko beam-column element that includes 
    $G, |float|, shear modulus
    $A, |float|, cross-sectional area
    $J, |float|, torsional moment of inertia (3D)
-   $Iz $Iy, |float|, second moments of area
+   $Iy $Iz, |float|, second moments of area about the local y and z axes (2D uses $Iz only)
    $Avy $Avz, |float|, shear areas for local y and z directions
    $secTag, |integer|, tag of a section object (alternative to explicit properties)
    $transfTag, |integer|, geometric transformation tag
