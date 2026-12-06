@@ -100,6 +100,7 @@ The following subsections contain information about each element type and its ar
 
    elements/Tri31
    elements/ShellDKGT
+   elements/ShellDKMT
    elements/ShellNLDKGT
    elements/ASDShellT3
 
