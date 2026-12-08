@@ -173,6 +173,7 @@ The following subsections contain information about each element type and its ar
    elements/TwentyEightNodeBrickUP
    elements/SSPquadUP
    elements/SSPbrickUP
+   elements/SSPTethraUP
 
 **Contact**
 
