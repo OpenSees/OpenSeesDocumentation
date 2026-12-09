@@ -45,4 +45,4 @@ OpenSees itself is a library of C++ classes: the domain, nodes, elements, materi
 
    The Tcl and Python interpreters are linked with the same OpenSees C++ library.
 
-Because both interpreters run the same compiled C++ code, the same model gives the same results whether it is written in Tcl or Python. The parallel interpreters, OpenSeesSP and OpenSeesMP, are built the same way, with the Tcl interpreter.
+Because both interpreters run the same compiled C++ code, the same model gives the same results, to within machine precision and round-off, whether it is written in Tcl or Python. The parallel interpreters, OpenSeesSP and OpenSeesMP, are built the same way, with the Tcl interpreter.
