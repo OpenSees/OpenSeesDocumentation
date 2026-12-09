@@ -7,21 +7,19 @@ In computer science, an interpreter is a computer program that directly executes
 
 The extensions add **IDENTICAL** commands, with the same arguments, to both languages; only the way a command is written differs. For example, to add node 3 at location (168.0, 0.0):
 
-.. tabs::
+**Tcl:**
 
-   .. tab:: Tcl
+.. code-block:: tcl
 
-      .. code-block:: tcl
+   node 3 168.0 0.0
 
-         node 3 168.0 0.0
+**Python:**
 
-   .. tab:: Python
+.. code-block:: python
 
-      .. code-block:: python
+   import openseespy.opensees as ops
 
-         import openseespy.opensees as ops
-
-         ops.node(3, 168.0, 0.0)
+   ops.node(3, 168.0, 0.0)
 
 In order to perform finite element analysis using either **Tcl** or **Python**, the user must understand the existing commands available in the scripting languages (and here the **Tcl** and **Python** languages will differ) and the new commands. 
 
