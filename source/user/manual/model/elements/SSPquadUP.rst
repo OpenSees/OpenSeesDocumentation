@@ -99,4 +99,21 @@ where :math:`h` is the element size, :math:`c` is the speed of elastic wave prop
 
 Code Developed by: |chris|, |pedro|, |peter| at University of Washington.
 
+Two-dimensional free-field comparison example
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The example in :doc:`user/examples/UWExamples/freeField2D_UPcomparison <../../../examples/UWExamples/freeField2D_UPcomparison/index>`
+compares the plane-strain free-field response of a soil column modeled using
+``SSPquadUP`` and :ref:`Tri31UP` elements. The comparisons cover
+gravity-response profiles and dynamic displacement and pore-water pressure
+histories at mid-column and at the ground surface.
+
+.. figure:: ../../../examples/UWExamples/freeField2D_UPcomparison/figures/freeField2D_schematic.png
+   :name: SSPquadUPFreeField2DComparison
+   :alt: Two-dimensional layered free-field soil column showing the water table, base motion input, and mid-column and ground-surface comparison locations.
+   :width: 800px
+   :align: center
+
+   Two-dimensional free-field soil column used for the element comparison.
+
 .. [ZienkiewiczShiomi1984] Zienkiewicz, O.C. and Shiomi, T. (1984). "Dynamic behavior of saturated porous media; the generalized Biot formulation and its numerical solution." International Journal for Numerical Methods in Geomechanics, 8, 71-96.

@@ -95,3 +95,21 @@ where :math:`h` is the element size, and :math:`K_s` and :math:`G_s` are the bul
    The pore pressure is recorded with the ``vel`` response because the u-p formulation in OpenSees stores the pore pressure at dof 4 in the nodal velocity vector.
 
 Code Developed by: |chris|, |pedro|, |peter| at University of Washington.
+
+Three-dimensional free-field comparison example
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The example in :doc:`user/examples/UWExamples/freeField3D_UPcomparison <../../../examples/UWExamples/freeField3D_UPcomparison/index>` compares
+the free-field response of a three-dimensional soil column modeled using
+``SSPbrickUP``, :ref:`brickUP <BrickUP>`, :ref:`TenNodeTetrahedronUP`, and
+:ref:`SSPtetUP` elements. A mixed ``SSPbrickUP`` / ``SSPtetUP`` mesh is also
+included. The comparisons cover gravity-response profiles and dynamic
+displacement and pore-water pressure histories.
+
+.. figure:: ../../../examples/UWExamples/freeField3D_UPcomparison/figures/freeField3D_schematic.png
+   :name: SSPbrickUPFreeField3DComparison
+   :alt: Three-dimensional layered free-field soil column showing the water table, base motion input, and mid-column and ground-surface comparison locations.
+   :width: 800px
+   :align: center
+
+   Three-dimensional free-field soil column used for the element comparison.
