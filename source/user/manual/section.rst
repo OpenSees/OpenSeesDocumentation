@@ -36,6 +36,7 @@ The following subsections contain information about each section type and its ar
    section/RCCircularSection
    section/ParallelSection
    section/SectionAggregator
+   section/FatigueSection
    section/UniaxialSection
    section/ElasticMembranePlateSection
    section/PlateFiberSection
