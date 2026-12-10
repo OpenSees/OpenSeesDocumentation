@@ -23,16 +23,12 @@ The extensions add **IDENTICAL** commands, with the same arguments, to both lang
 
 In order to perform finite element analysis using either **Tcl** or **Python**, the user must understand the existing commands available in the scripting languages (and here the **Tcl** and **Python** languages will differ) and the new commands. 
 
-.. warning::
-
-   To **know and use** the commands in a programming language in order to develop an application (**coding**) is one thing. To **program** in a language is something different. **Programming** involves creativity and thinking at a higher level, thinking in terms of problem solving, what are the abstractions and algorithms that can be employed to solve the problem. Programmers finally use code to express their thoughts of how to solve the problem. All programmers are coders. Most coders are **NOT** programmers. To utilize the OpenSees interpreters effectively **YOU WANT TO BECOME A PROGRAMMER**.
-
 How the Interpreters are Built
 ==============================
 
 OpenSees itself is a library of C++ classes: the domain, nodes, elements, materials, solvers, analysis algorithms and recorders that do the finite element work. The interpreters are not separate implementations of OpenSees. Each consists of a small amount of interpreter-specific code, which reads the commands in a script and passes their arguments on to the C++ classes, compiled and linked with the same OpenSees C++ library (:numref:`fig-OpenSeesInterpreters`):
 
-* **OpenSees** is an executable program containing the Tcl interpreter. A Tcl script is run with ``OpenSees model.tcl``.
+* **OpenSees** is an executable program containing the Tcl interpreter. A Tcl script is run with ``OpenSees myScript.tcl``.
 * **OpenSeesPy** is a module loaded into the Python interpreter. A Python script uses it after ``import openseespy.opensees as ops``.
 
 .. _fig-OpenSeesInterpreters:
@@ -41,6 +37,11 @@ OpenSees itself is a library of C++ classes: the domain, nodes, elements, materi
    :align: center
    :width: 70%
 
-   The Tcl and Python interpreters are linked with the same OpenSees C++ library.
+   The Tcl and Python Interpreters are Linked with the same OpenSees C++ library.
 
 Because both interpreters run the same compiled C++ code, the same model gives the same results, to within machine precision and round-off, whether it is written in Tcl or Python. The parallel interpreters, OpenSeesSP and OpenSeesMP, are built the same way, with the Tcl interpreter.
+
+.. warning::
+
+   To **know and use** the commands in a programming language in order to develop an application (**coding**) is one thing. To **program** in a language is something different. **Programming** involves creativity and thinking at a higher level, thinking in terms of problem solving, what are the abstractions and algorithms that can be employed to solve the problem. Programmers finally use code to express their thoughts of how to solve the problem. All programmers are coders. Most coders are **NOT** programmers. To utilize the OpenSees interpreters effectively **YOU WANT TO BECOME A PROGRAMMER**.
+

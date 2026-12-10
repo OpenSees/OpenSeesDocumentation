@@ -17,10 +17,10 @@
 
   <!-- user scripts -->
   <rect class="script" x="70"  y="20" width="200" height="44" rx="6"/>
-  <text class="file" x="170" y="48">model.tcl</text>
+  <text class="file" x="170" y="48">myScript.tcl</text>
 
   <rect class="script" x="370" y="20" width="200" height="44" rx="6"/>
-  <text class="file" x="470" y="48">model.py</text>
+  <text class="file" x="470" y="48">myScript.py</text>
 
   <line class="link" x1="170" y1="64" x2="170" y2="98" marker-end="url(#arrow)"/>
   <line class="link" x1="470" y1="64" x2="470" y2="98" marker-end="url(#arrow)"/>
