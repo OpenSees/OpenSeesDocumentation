@@ -34,6 +34,7 @@ The following subsections contain information about each material type and its a
 
       uniaxialMaterials/Steel01
       uniaxialMaterials/Steel02
+      uniaxialMaterials/Steel02M
       uniaxialMaterials/Steel4
       uniaxialMaterials/ASDSteel1D
       uniaxialMaterials/ReinforcingSteel
