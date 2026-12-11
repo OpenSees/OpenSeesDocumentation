@@ -104,6 +104,7 @@ The following subsections contain information about each material type and its a
       :maxdepth: 1
 
       uniaxialMaterials/Fatigue
+      uniaxialMaterials/FatigueMember
       uniaxialMaterials/Parallel
       uniaxialMaterials/Series
       uniaxialMaterials/TensionOnly
