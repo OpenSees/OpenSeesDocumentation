@@ -48,6 +48,7 @@ The type of recorder created, and the additional arguments required, depend on *
    PVDRecorder
    MPCORecorder
    GmshRecorder
+   VTKHDFRecorder
 
 .. note::
 
