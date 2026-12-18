@@ -32,6 +32,7 @@ The following subsections contain information about each material type and its a
 
    ndMaterials/ElasticIsotropic
    ndMaterials/ElasticOrthotropic
+   ndMaterials/TimberHoffman3D
    ndMaterials/J2Plasticity
    ndMaterials/DruckerPrager
    ndMaterials/Orthotropic
