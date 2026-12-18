@@ -3,14 +3,14 @@
 FatigueSection
 ^^^^^^^^^^^^^^
 
-This command is used to construct a FatigueSection wrapper. It wraps an existing section and fails selected response components (dofs) of that section. Once failed, each failed dof keeps a residual of 1e-8 times the current force and 1e-8 times the initial stiffness of the wrapped section, as in the :ref:`Fatigue` wrapper; the other dofs are not reduced. The section can be failed in two ways, both driven from the analysis script:
+This command is used to construct a FatigueSection wrapper. It wraps an existing section and, once failed, fails every response of that section at once. Each response keeps a residual of 1e-8 times the current force and 1e-8 times the initial stiffness of the wrapped section, as in the :ref:`Fatigue` wrapper; the mass is kept. The section can be failed in two ways, both driven from the analysis script:
 
 #. **Default (Coffin-Manson)**: the section accumulates low-cycle fatigue damage with a modified rainflow cycle-counting algorithm, Miner's rule and the Coffin-Manson relationship, as in the :ref:`Fatigue` wrapper, from a deformation that the script passes after each converged step, e.g. the normalized axial deformation of a brace computed from its end nodes (Seki and Simpson 2025).
 #. **Manual** (``-manual``): there is no damage counting; the script fails the section directly.
 
-.. function:: section Fatigue $secTag $otherTag <$dof1 $dof2 ...> <-E0 $E0> <-m $m> <-Dmax $Dmax> <-min $min> <-max $max>
+.. function:: section Fatigue $secTag $otherTag <-E0 $E0> <-m $m> <-Dmax $Dmax> <-min $min> <-max $max>
 
-.. function:: section Fatigue $secTag $otherTag <$dof1 $dof2 ...> -manual
+.. function:: section Fatigue $secTag $otherTag -manual
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -18,7 +18,6 @@ This command is used to construct a FatigueSection wrapper. It wraps an existing
 
    $secTag,      |integer|, unique section tag
    $otherTag,    |integer|, tag of a previously-defined section that is wrapped
-   $dof1 ...,    |string|,  "(optional) response dofs that fail: ``P``, ``Mz``, ``Vy``, ``My``, ``Vz``, ``T``; each must be a response of the wrapped section; default: all responses of the wrapped section"
    $E0,          |float|,   (optional) normalized deformation range at which one cycle causes failure; default 0.0307
    $m,           |float|,   (optional) slope of the Coffin-Manson curve in log-log space; default -0.481
    $Dmax,        |float|,   "(optional) damage index at failure, between 0 and 1; default 1.0"
@@ -43,7 +42,7 @@ where :math:`L` and :math:`L_0` are the current and initial chord length between
 
 The section fails when the damage index reaches ``$Dmax`` at a peak of the deformation history. Between peaks (pseudo peak), it fails only while the axial force ``P`` of the wrapped section is positive (tension); this mode therefore needs a wrapped section with a ``P`` response. The section also fails as soon as the deformation reaches ``$min`` or ``$max``.
 
-The parameter must be updated exactly once after each converged step: updating it twice, or skipping a step, changes the counted history. Do not update it after a step that did not converge.
+Update the parameter once after each converged step. A second update before the next converged step (for example after a step that did not converge) is ignored with a warning. Skipping a step changes the counted history.
 
 **Manual mode.** With ``-manual``, the script decides when the section fails, e.g. from the distance between two nodes, and sets the parameter ``fail`` to 1 (``True`` in Python). The failure takes effect from the next step.
 
@@ -56,8 +55,9 @@ In both modes the failure is one-way: setting ``fail`` to 0 does not restore the
 
 .. note::
 
-   * In a force-based element (``forceBeamColumn``), one failed integration point removes the axial force of the whole element; a failed ``Mz`` at one integration point acts as a hinge. In a displacement-based element (``dispBeamColumn``), a failed integration point only loses its integration weight, so all integration points must fail.
-   * With no dofs given, every response of the wrapped section fails, including ``T`` of a 3D section. To keep the elastic torsion (``-GJ``) of a 3D fiber section, list ``P Mz My``.
+   * In a force-based element (``forceBeamColumn``), one failed integration point removes the axial force of the whole element and acts as a hinge in bending. In a displacement-based element (``dispBeamColumn``), a failed integration point only loses its integration weight, so all integration points must fail.
+   * Every response of the wrapped section fails, including ``T`` of a 3D section.
+   * DDM sensitivities are passed to the wrapped section (scaled by 1e-8 once failed); the damage itself is not differentiated.
    * The fiber-level :ref:`Fatigue` wrapper checks the stress of each fiber before failing between peaks, so fibers can fail in different steps. FatigueSection checks the axial force of the section and fails the whole section at once. In a buckling brace this can delay the failure by part of a cycle.
 
 Calibrated parameters from Seki and Simpson (2025), for :math:`\bar{\delta}` as defined above:
@@ -109,7 +109,7 @@ Valid queries to the section are ``damage`` (damage index, default mode), ``fail
          patch rect 1 4 1 -2.625  2.625  2.625  3.0
          patch rect 1 4 1 -3.0   -3.0   -2.625  3.0
       }
-      # no dofs: P and Mz of section 1 fail
+      # all responses (P, Mz) of section 1 fail
       section Fatigue 2 1 -E0 0.0294 -m -0.461
 
       beamIntegration Lobatto 1 1 5
@@ -148,7 +148,7 @@ Valid queries to the section are ``damage`` (damage index, default mode), ``fail
       ops.patch('rect', 1, 4, 1, -2.625, -3.0,    2.625, -2.625)
       ops.patch('rect', 1, 4, 1, -2.625,  2.625,  2.625,  3.0)
       ops.patch('rect', 1, 4, 1, -3.0,   -3.0,   -2.625,  3.0)
-      # no dofs: P and Mz of section 1 fail
+      # all responses (P, Mz) of section 1 fail
       ops.section('Fatigue', 2, 1, '-E0', 0.0294, '-m', -0.461)
 
       ops.beamIntegration('Lobatto', 1, 1, 5)
@@ -177,12 +177,12 @@ Valid queries to the section are ``damage`` (damage index, default mode), ``fail
 
    .. code-block:: python
 
-      ops.section('Fatigue', 2, 1, 'P', 'Mz', '-manual')
+      ops.section('Fatigue', 2, 1, '-manual')
       ops.parameter(2, 'element', 2, 'fail')
       # ... after a converged step, when the script's criterion is met:
       ops.updateParameter(2, True)
 
-   In 3D, use a fiber section with ``-GJ`` and the 3D distance between the end nodes; list ``P Mz My`` to keep the torsion after failure.
+   In 3D, use a 3D section (e.g. a fiber section with ``-GJ``) and the 3D distance between the end nodes.
 
 References
 """"""""""
