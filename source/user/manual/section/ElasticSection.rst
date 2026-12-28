@@ -9,14 +9,14 @@ Elastic Section
 
       .. function:: section Elastic $secTag $E $A $Iz <$G $alphaY>
 
-      .. function:: section Elastic $secTag $E $A $Iz $Iy $G $J <$alphaY $alphaZ>
+      .. function:: section Elastic $secTag $E $A $Iz $Iy $G $J <-Izy $Izy> <$alphaY $alphaZ>
 
    .. tab:: Python
 
       .. code-block:: python
 
          ops.section('Elastic', secTag, E, A, Iz, <G, alphaY>)
-         ops.section('Elastic', secTag, E, A, Iz, Iy, G, J, <alphaY, alphaZ>)
+         ops.section('Elastic', secTag, E, A, Iz, Iy, G, J, <'-Izy', Izy>, <alphaY, alphaZ>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -29,6 +29,7 @@ Elastic Section
    $Iy, |float|, "second moment of area about the local y axis (3D)"
    $G, |float|, "shear modulus (required in 3D; optional in 2D, with $alphaY)"
    $J, |float|, "torsional moment of inertia (3D)"
+   $Izy, |float|, "product of inertia (3D, optional)"
    $alphaY $alphaZ, |float|, "shear shape factors along the local y and z axes (optional)"
 
 
@@ -39,6 +40,8 @@ This command is used to construct an elastic section. The first form is for 2D m
 .. math::
 
    P = EA \, \varepsilon, \quad M_z = EI_z \, \kappa_z, \quad M_y = EI_y \, \kappa_y, \quad T = GJ \, \theta
+
+When the product of inertia is specified, the section computed bending moment :math:`M_z = E I_z \kappa_z + E I_zy \kappa_y` and :math:`M_y = E I_y \kappa_y + E I_zy \kappa_z`.
 
 When the shear shape factors are given, the section also includes shear deformation, with shear stiffnesses :math:`\alpha_y G A` and :math:`\alpha_z G A`, e.g. for use with Timoshenko beam elements.
 
