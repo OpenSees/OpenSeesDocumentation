@@ -17,6 +17,7 @@ Analysis Commands
    analysis/eigen
    analysis/modalProperties
    analysis/responseSpectrumAnalysis
+   analysis/modalResponse
 
 .. rubric:: Background
 
@@ -101,4 +102,4 @@ The figure shows the components of an analysis as a class diagram (see the :doc:
 
    Class diagram of an OpenSees analysis
 
-The ``eigen``, ``modalProperties`` and ``responseSpectrumAnalysis`` commands perform other kinds of analysis on the same model: they compute the natural frequencies and mode shapes (``eigen``), modal properties such as participation factors and effective masses (``modalProperties``), and the response of each mode to a response spectrum (``responseSpectrumAnalysis``), which the user then combines, e.g. with the SRSS or CQC rule.
+The ``eigen``, ``modalProperties`` and ``responseSpectrumAnalysis`` commands perform other kinds of analysis on the same model: they compute the natural frequencies and mode shapes (``eigen``), modal properties such as participation factors and effective masses (``modalProperties``), and the response of each mode to a response spectrum (``responseSpectrumAnalysis``), which the user then combines, e.g. with the SRSS or CQC rule. The ``modalResponse`` command returns the response of an element to a mode shape alone, without changing the state of the model.
