@@ -9,14 +9,14 @@ Elastic Section
 
       .. function:: section Elastic $secTag $E $A $Iz <$G $alphaY>
 
-      .. function:: section Elastic $secTag $E $A $Iz $Iy $G $J <-Izy $Izy> <$alphaY $alphaZ>
+      .. function:: section Elastic $secTag $E $A $Iz $Iy $G $J <$alphaY $alphaZ> <-Izy $Izy>
 
    .. tab:: Python
 
       .. code-block:: python
 
          ops.section('Elastic', secTag, E, A, Iz, <G, alphaY>)
-         ops.section('Elastic', secTag, E, A, Iz, Iy, G, J, <'-Izy', Izy>, <alphaY, alphaZ>)
+         ops.section('Elastic', secTag, E, A, Iz, Iy, G, J, <alphaY, alphaZ>, <'-Izy', Izy>)
 
 .. csv-table::
    :header: "Argument", "Type", "Description"
@@ -29,8 +29,8 @@ Elastic Section
    $Iy, |float|, "second moment of area about the local y axis (3D)"
    $G, |float|, "shear modulus (required in 3D; optional in 2D, with $alphaY)"
    $J, |float|, "torsional moment of inertia (3D)"
-   $Izy, |float|, "product of inertia (3D, optional)"
    $alphaY $alphaZ, |float|, "shear shape factors along the local y and z axes (optional)"
+   $Izy, |float|, "product of inertia (3D, optional)"
 
 
 .. rubric:: Discussion
