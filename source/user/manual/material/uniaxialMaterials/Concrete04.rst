@@ -94,10 +94,12 @@ With ``-cyclic MartinezRueda`` the material follows the unloading and reloading 
   Confined concrete in tension, $fct = 2.2 MPa: (a) sudden drop and softening; (b) tension after compression.
 
 .. note::
-  * $Ec must be larger than $fc/$ec.
+  * $Ec must be larger than $fc/$ec, and all values must be finite.
+  * If $Ec is close to $fc/$ec, the envelope is steep after the peak and :math:`f_{new}` of the paper is small. After complete unloading from the peak, the first reloading reaches 0.90 $fc for $Ec = 2 $fc/$ec, 0.84 $fc for $Ec = 1.11 $fc/$ec, but only 0.19 $fc for $Ec = 1.02 $fc/$ec. The loss is larger at strains beyond the peak.
   * Misprints in equations (30), (31), (32) and (41) of the paper are corrected.
   * After a partial unloading, the loss of strength and the distance :math:`\varepsilon_{re}-\varepsilon_{un}` are multiplied by :math:`((\varepsilon_{un}-\varepsilon_{ro})/(\varepsilon_{un}-\varepsilon_{pl}))^2`. After complete unloading this is the rule of the paper. Without this factor, reloading after a small unloading would have a negative stiffness.
   * :math:`\varepsilon_{pl}` never decreases and is always computed from the envelope stress. The line that returns to the envelope does not exceed the envelope.
+  * The factor for partial unloading is not calibrated with tests, and the response has not been compared with measured cyclic stress-strain curves.
 
 .. figure:: figures/Concrete04/cyclic_white_noise.svg
   :align: center
