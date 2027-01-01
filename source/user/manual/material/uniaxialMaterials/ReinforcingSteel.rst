@@ -60,12 +60,12 @@ Values outside these limits, and values that are not finite numbers, are rejecte
 Description
 -----------
 
-This command is used to construct a ReinforcingSteel material, based on the uniaxial steel model of Chang and Mander [1]_ and described by Kunnath et al. [6]_, for reinforcing bars in reinforced concrete fiber sections. It has additional reversal memory, so that the cycle counting matches rainflow counting.
+This command is used to construct a ReinforcingSteel material, based on the uniaxial steel model of Chang and Mander [1]_ and described by Kunnath et al. [6]_, for reinforcing bars in reinforced concrete fiber sections. It remembers up to 9 nested reversals. Within this limit the cycle counting matches rainflow counting (see `Notes`_).
 
 * **Backbone:** the backbone is defined in natural (true) stress and strain, so one curve describes both tension and compression, which differ in engineering stress and strain [2]_. Softening beyond :math:`\varepsilon_{ult}` (necking) is not modeled.
 * **Buckling:** either the model of Gomes and Appleton [3]_ or that of Dhakal and Maekawa [4]_ can be used, both based on the slenderness ratio :math:`l_{sr}` of the bar. Buckling is measured from the strain at which the stress is zero after unloading from tension.
-* **Fatigue and degradation:** the Coffin-Manson relation is used for the plastic strain amplitude, and the damage is accumulated with Miner's rule. The strength is degraded linearly with the damage. When the damage exceeds 1.0, the strength drops to zero within a further damage of 0.04, and a warning with the material tag is printed once. A larger :math:`C_f` increases the number of cycles to failure; a larger :math:`C_d` reduces the strength degradation.
-* **Isotropic hardening:** modeled by shortening the yield plateau as a function of the accumulated plastic strain. The length is updated when an envelope is left, so small cycles within an unloading or reloading branch do not change the next envelope.
+* **Fatigue and degradation:** the Coffin-Manson relation is used for the plastic strain of each half cycle, from one reversal to the next, and the damage is accumulated with Miner's rule. The strength is degraded linearly with the damage. When the damage exceeds 1.0, the strength drops to zero within a further damage of 0.04, and a warning with the material tag is printed once. A larger :math:`C_f` increases the number of cycles to failure; a larger :math:`C_d` reduces the strength degradation.
+* **Isotropic hardening:** modeled by shortening the yield plateau as a function of the accumulated plastic strain. A sub-loop that returns to the branch that it left does not change the next envelope.
 
 .. figure:: figures/ReinforcingSteel/ReinfSteel2430.png
    :align: center
@@ -141,6 +141,8 @@ For a strain :math:`\varepsilon' > 0` the backbone has four parts. In compressio
 
      \sigma'_1 = \varepsilon' \left[ E'_{yp} + \frac{E'_s - E'_{yp}}{(1 + x^{10})^{1/10}} \right], \qquad x = \frac{(E'_s - E'_{yp})\,\varepsilon'}{f'_0}
 
+  The yielding is therefore gradual. For the steel in the figures below the stress is 392 MPa at :math:`f_y/E_s` and 419 MPa at a strain of 0.3 %, for :math:`f_y = 420` MPa.
+
 * **Strain hardening,** up to :math:`\varepsilon'_u`: the height of the hardening curve :math:`\sigma'_2` above the line of the plateau is added to the first curve:
 
   .. math::
@@ -203,7 +205,7 @@ With ``-IsoHard`` the strain at the start of hardening decreases, in tension and
 
    \varepsilon_{sh,1} = \varepsilon_y + \max\big(limit,\; 1 - a_1\,\varepsilon_p\big)\,(\varepsilon_{sh} - \varepsilon_y), \qquad \varepsilon_y = f_y/E_s
 
-where :math:`\varepsilon_p` is the plastic strain summed over all half cycles, without the plastic strain that was used on the envelope itself.
+where :math:`\varepsilon_p` is the plastic strain summed over all half cycles, less the largest plastic strain reached on an envelope. It also includes, in advance, an estimate of the half cycle up to the target point of the new branch, so the plateau is shorter already after the first reversal. The length is calculated at a reversal from an envelope or from a branch that leads to one. If a sub-loop returns to the branch that it left, the previous length is used again.
 
 Buckling
 ^^^^^^^^
@@ -223,7 +225,7 @@ Both models change the stress :math:`\sigma'` of the curves above and use the st
    \eta &= \min(f_b, 1)\;s\;(1 - r) + r, & f_b &= \frac{\beta}{3 \pi\,l_{sr}} \sqrt{\frac{32}{-e}}
    \end{aligned}
 
-where :math:`s = 1 - 0.1\,\max\left(0,\; 1 - 4\,|f_b - 1|\right)` rounds the corner at :math:`f_b = 1`. With :math:`r = 1` the curve without buckling is obtained.
+where :math:`s = 1 - 0.1\,\max\left(0,\; 1 - 4\,|f_b - 1|\right)` rounds the corner at :math:`f_b = 1`. The reduction starts at :math:`f_b = 1.25`, which is :math:`e \approx -0.23\,(\beta/l_{sr})^2`, for example -0.23 % for :math:`l_{sr} = 10` and :math:`\beta = 1`. With :math:`r = 1` the curve without buckling is obtained.
 
 **Dhakal and Maekawa** (``-DMBuck``), for compressive stress and :math:`e < -\varepsilon'_y`:
 
@@ -245,14 +247,14 @@ where :math:`\sigma'_{env}` is the backbone, and
    f^*_L &= \sigma'_{env}(\varepsilon^*), & f^* &= \min\left( -0.2\,f'_y,\; f^*_L\,\min\left( 1,\; \alpha\,(1.1 - 0.016\,\lambda) \right) \right)
    \end{aligned}
 
-For :math:`E_s = 200` GPa, :math:`\lambda` is practically equal to the parameter :math:`l_{sr}\sqrt{f_y/100}` of the paper, with :math:`f_y` in MPa. In monotonic compression the stress follows equations (2) and (3) of the paper, including the residual stress of :math:`0.2\,f_y`.
+For :math:`E_s = 200` GPa, :math:`\lambda` is practically equal to the parameter :math:`l_{sr}\sqrt{f_y/100}` of the paper, with :math:`f_y` in MPa. In monotonic compression the stress follows equations (2) and (3) of the paper, including the residual stress of :math:`0.2\,f_y`. For the steel in the figures, a bar with :math:`l_{sr} \le 4` loses almost no strength up to a strain of 2.5 %, and from :math:`l_{sr} = 10` on the compressive strength is about equal to the yield stress.
 
 Both models use the backbone with the full yield plateau, also with ``-IsoHard``.
 
 Fatigue and strength degradation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The damage is calculated from the plastic strain amplitude :math:`\Delta\varepsilon_p` of each half cycle with the Coffin-Manson relation and Miner's rule. The plastic strain is the strain less the elastic part, :math:`\varepsilon_p = \varepsilon_t - \sigma_t/E_s`, in natural values:
+The damage is calculated from the plastic strain :math:`\Delta\varepsilon_p` of each half cycle with the Coffin-Manson relation and Miner's rule. :math:`\Delta\varepsilon_p` is the whole range from one reversal to the next, not half of it, and :math:`C_f` and :math:`C_d` must be given for this range. The plastic strain is the strain less the elastic part, :math:`\varepsilon_p = \varepsilon_t - \sigma_t/E_s`, in natural values:
 
 .. math::
 
@@ -270,7 +272,9 @@ The stress is multiplied by
 
    s_f = \max\left( 0,\; 1 - \phi_{SR} - \frac{\max(0,\; D - 1)}{0.04} \right)
 
-With :math:`C_d = 0`, :math:`\phi_{SR} = 0`. The half cycle of an envelope continues when a sub-loop returns to it. Fracture is decided in the trial state and becomes permanent only when the step is committed, so an iteration with a large strain that is abandoned cannot break the bar.
+With :math:`C_d = 0`, :math:`\phi_{SR} = 0`. With :math:`C_f = 0.26`, :math:`\alpha = 0.506` and :math:`C_d = 0`, the steel in the figures breaks in half cycle 58 for strains of ±2 %, 25 for ±3 % and 14 for ±4 %.
+
+The half cycle of an envelope continues when a sub-loop returns to it. Fracture is decided in the trial state and becomes permanent only when the step is committed, so an iteration with a large strain that is abandoned cannot break the bar.
 
 Stress and tangent
 ^^^^^^^^^^^^^^^^^^
@@ -388,10 +392,11 @@ The slope of the curve changes suddenly where buckling starts, at :math:`\vareps
 Notes
 -----
 
-#. Suggested starting values for the fatigue parameters, from tests on bars with a slenderness ratio of 6 [5]_, are :math:`a = 0.506`, :math:`C_f = 0.26` and :math:`C_d = 0.389`; see also [7]_. The data are limited, and the parameters should be calibrated for bars embedded in concrete.
+#. Suggested starting values for the fatigue parameters, from tests on bars with a slenderness ratio of 6 [5]_, are :math:`a = 0.506`, :math:`C_f = 0.26` and :math:`C_d = 0.389`; see also [7]_. The data are limited, and the parameters should be calibrated for bars embedded in concrete. Values from other sources can refer to the strain amplitude, which is half of the range used here, or to full cycles, and must be converted.
 #. This material can be computationally expensive, which can affect the performance of large models.
 #. With ``-CMFatigue``, the plastic strain of a half cycle is measured from the largest strain reached so far. If an envelope is left at a smaller strain, the damage, and with it the stress, changes suddenly at the reversal. The change is usually below 1 MPa (up to 9 MPa in the tests), but if the damage is close to 1.0 the bar can fracture at the reversal.
-#. The material remembers 9 nested reversals. In deeper sub-loops the two innermost loops are dropped, which can change the stress slightly when the loops are closed. The number is set by ``LastRule_RS`` in ``ReinforcingSteel.h``.
+#. The material remembers 9 nested reversals, as in earlier versions. In deeper sub-loops, which occur when the amplitude decreases slowly, the two innermost loops are dropped, and the stress is different until the loops are closed. This was compared with a deeper memory in 200 random strain histories of 120 half cycles, with amplitudes that first increase and then decrease: the difference was above 10 MPa in about 10 % of the steps and at most 149 MPa, and the dissipated energy differed by less than 1 %. The number is set by ``LastRule_RS`` in ``ReinforcingSteel.h``, which must be divisible by 4, and OpenSees must be compiled again after a change.
+#. The stress and strain of a bar in a fiber section can be recorded with the response ``stressStrain``, and the work done on the material per unit volume with ``energy``. The damage cannot be recorded.
 #. A strain that is not a finite number or is below -0.95 gives an error.
 #. The buckling models have not been compared with laboratory tests of buckling bars in cyclic loading for this page.
 #. The tests of the material are in ``tests/test_reinforcing_steel.py`` in the OpenSees source code.
@@ -478,7 +483,7 @@ References
 .. [2] Dodd, L. and Restrepo-Posada, J. "Model for Predicting Cyclic Behavior of Reinforcing Steel", Journal of Structural Engineering, ASCE, 121(3), 433-445, 1995.
 .. [3] Gomes, A. and Appleton, J. "Nonlinear Cyclic Stress-Strain Relationship of Reinforcing Bars Including Buckling", Engineering Structures, 19(10), 822-826, 1997.
 .. [4] Dhakal, R. and Maekawa, K. "Modeling for Postyield Buckling of Reinforcement", Journal of Structural Engineering, ASCE, 128(9), 1139-1147, 2002.
-.. [5] Brown, J. and Kunnath, S.K. "Low Cycle Fatigue Behavior of Longitudinal Reinforcement in Reinforced Concrete Bridge Columns", NCEER Technical Report 00-0007, 2000.
+.. [5] Brown, J. and Kunnath, S.K. "Low Cycle Fatigue Behavior of Longitudinal Reinforcement in Reinforced Concrete Bridge Columns", Technical Report MCEER-00-0007, 2000.
 .. [6] Kunnath, S.K., Heo, Y. and Mohle, J.F. "Nonlinear Uniaxial Material Model for Reinforcing Steel Bars", Journal of Structural Engineering, ASCE, 135(4), 335-343, 2009.
 .. [7] Brown, J. and Kunnath, S.K. "Low-Cycle Fatigue Failure of Reinforcing Steel Bars", ACI Materials Journal, 101(6), 457-466, 2004.
 
