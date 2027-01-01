@@ -275,13 +275,15 @@ Verification Under Increasing-Amplitude and White-Noise Histories
 
 The cyclic formulation has been verified under the strain histories of the `OpenSees Digital uniaxial white-noise tests <https://openseesdigital.com/white-noise/uniaxial/>`_ by |mhscott| (increasing-amplitude cycles and 200-pulse Gaussian white noise with trapezoidal modulation, plus ``reset``, abandoned trial steps via ``revertToLastCommit``, and ``save``/``restore`` across process boundaries).
 
+The figure below shows these histories for the two concretes of the comparison with SeismoStruct: :math:`E_c = 24.87\ \mathrm{GPa}`, :math:`f_{ct} = 2.2\ \mathrm{MPa}`, :math:`e_t = 0`, and no crushing cutoff. The largest strain is :math:`3\,\varepsilon_c`. For the unconfined concrete this is 0.006, the same as in the OpenSees Digital tests. Most of the positive strain range is not shown, because the stress there is zero after cracking. For both concretes and 50 white-noise histories, the stress agrees with the independent Python reference to round-off.
+
 .. figure:: figures/Concrete04/cyclic_white_noise.svg
   :align: center
   :width: 98%
   :figclass: align-center
-  :alt: Response of Concrete04 under increasing-amplitude cycles and white-noise strain history
+  :alt: Strain histories with increasing amplitudes and white noise, and the stress-strain response of unconfined and confined concrete in MPa
 
-  Response to (a) increasing-amplitude cycles and (b) white-noise loading (``seed = 298650``) for the OpenSees Digital benchmark concrete (:math:`f'_c = -4\ \mathrm{ksi}`, :math:`\varepsilon_c = -0.002`, :math:`E_c = 3600\ \mathrm{ksi}`, no tension, :math:`\varepsilon_y = 0.0015`).
+  Strain histories relative to the strain at peak stress of each concrete: (a) increasing-amplitude cycles and (b) white noise (``seed = 298650``). Response of (c, d) unconfined concrete (:math:`f'_c = -28\ \mathrm{MPa}`, :math:`\varepsilon_c = -0.002`) and (e, f) confined concrete (:math:`f'_{cc} = -33.6\ \mathrm{MPa}`, :math:`\varepsilon_{cc} = -0.004`) with the default and the new rules.
 
 Code Developed by: Laura Lowes, University of Washington and Michael Berry, University of Washington. Cyclic rules of Martinez-Rueda and Elnashai added by Marin Grubišić.
 
