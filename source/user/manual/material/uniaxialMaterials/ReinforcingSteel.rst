@@ -60,7 +60,7 @@ Values outside these limits, and values that are not finite numbers, are rejecte
 Description
 -----------
 
-This command is used to construct a ReinforcingSteel material, based on the uniaxial steel model of Chang and Mander [1]_ and described by Kunnath et al. [6]_, for reinforcing bars in reinforced concrete fiber sections. It remembers up to 9 nested reversals. Within this limit the cycle counting matches rainflow counting (see `Notes`_).
+This command is used to construct a ReinforcingSteel material, based on the uniaxial steel model of Chang and Mander [1]_ and described by Kunnath et al. [6]_, for reinforcing bars in reinforced concrete fiber sections. It remembers up to 28 nested reversals. Within this limit the cycle counting matches rainflow counting (see `Notes`_).
 
 * **Backbone:** the backbone is defined in natural (true) stress and strain, so one curve describes both tension and compression, which differ in engineering stress and strain [2]_. Softening beyond :math:`\varepsilon_{ult}` (necking) is not modeled.
 * **Buckling:** either the model of Gomes and Appleton [3]_ or that of Dhakal and Maekawa [4]_ can be used, both based on the slenderness ratio :math:`l_{sr}` of the bar. Buckling is measured from the strain at which the stress is zero after unloading from tension.
@@ -395,7 +395,7 @@ Notes
 #. Suggested starting values for the fatigue parameters, from tests on bars with a slenderness ratio of 6 [5]_, are :math:`a = 0.506`, :math:`C_f = 0.26` and :math:`C_d = 0.389`; see also [7]_. The data are limited, and the parameters should be calibrated for bars embedded in concrete. Values from other sources can refer to the strain amplitude, which is half of the range used here, or to full cycles, and must be converted.
 #. This material can be computationally expensive, which can affect the performance of large models.
 #. With ``-CMFatigue``, the plastic strain of a half cycle is measured from the largest strain reached so far. If an envelope is left at a smaller strain, the damage, and with it the stress, changes suddenly at the reversal. The change is usually below 1 MPa (up to 9 MPa in the tests), but if the damage is close to 1.0 the bar can fracture at the reversal.
-#. The material remembers 9 nested reversals, as in earlier versions. In deeper sub-loops, which occur when the amplitude decreases slowly, the two innermost loops are dropped, and the stress is different until the loops are closed. This was compared with a deeper memory in 200 random strain histories of 120 half cycles, with amplitudes that first increase and then decrease: the difference was above 10 MPa in about 10 % of the steps and at most 149 MPa, and the dissipated energy differed by less than 1 %. The number is set by ``LastRule_RS`` in ``ReinforcingSteel.h``, which must be divisible by 4, and OpenSees must be compiled again after a change.
+#. The material remembers 28 nested reversals. In deeper sub-loops the two innermost loops are dropped, and the stress is different until the loops are closed. Such deep loops did not occur in 200 random strain histories of 120 half cycles, with amplitudes that first increase and then decrease. The number is set by ``LastRule_RS`` in ``ReinforcingSteel.h``, which must be divisible by 4, and OpenSees must be compiled again after a change.
 #. The stress and strain of a bar in a fiber section can be recorded with the response ``stressStrain``, and the work done on the material per unit volume with ``energy``. The damage cannot be recorded.
 #. A strain that is not a finite number or is below -0.95 gives an error.
 #. The buckling models have not been compared with laboratory tests of buckling bars in cyclic loading for this page.
@@ -412,6 +412,8 @@ The material was corrected in `pull request 1940 <https://github.com/OpenSees/Op
 * ``-DMBuck``: follows equations (2) and (3) of the paper. Jumps at reversals, tension caused by the reduction, a strength above that without buckling for small ``$lsr``, and a division by zero are removed.
 * **Tangent:** the derivative of the stress for all options. It was wrong with buckling and fatigue, by up to 1887 MPa.
 * **Reversal branches:** the result does not depend on the units, and repeated sub-loops return to the branch that they left.
+* **Nested sub-loops:** 28 nested reversals are remembered instead of 8. In earlier versions the stress was wrong in deeper loops, which are common when the amplitude decreases slowly.
+* **Large steps:** a reversal just after yielding is also recorded if the first step back goes below the yield strain. Before, the bar returned along the envelope.
 * **Backbone:** continuous for any length of the yield plateau. A short plateau (``$esh`` up to about 2 ``$fy/$Es``) gave a jump of 28 MPa for :math:`f_y = 420` MPa. Steel without a plateau, with a small ``$Esh``, or with ``$fu`` = ``$fy`` and ``$Esh`` = 0 can be used.
 * ``-IsoHard``: the plateau is shortened only when an envelope is left. Before, sub-loops changed it, with jumps of up to 8 MPa, and up to 14 MPa with buckling.
 * ``-CMFatigue``: an abandoned iteration cannot break the bar, and the damage is continuous when a sub-loop returns to an envelope. The jump could be 130 MPa after a damage of 1.0.
@@ -420,7 +422,10 @@ The material was corrected in `pull request 1940 <https://github.com/OpenSees/Op
 
 **Existing models:**
 
-* Without buckling, fatigue and ``-IsoHard``, and with a clear yield plateau, the results are practically the same: the largest difference was 0.07 MPa in 400 random strain histories with sub-loops. With a short plateau the difference is larger, because of the jump in earlier versions.
+* Without buckling, fatigue and ``-IsoHard``, and with a clear yield plateau, the results are practically the same if there are no more than 8 nested reversals and the steps are small: the largest difference was 0.1 MPa in 399 of 400 random strain histories with sub-loops. The remaining one had deeper loops.
+* With deeper loops the results differ also without any option. In the 200 histories described in `Notes`_, the difference from earlier versions was above 10 MPa in about 10 % of the steps and at most 149 MPa, and the dissipated energy differed by less than 1 %.
+* With large steps the difference after a reversal just beyond the yield strain can also be large, 183 MPa in one case with steps of 0.0013.
+* With a short plateau the difference is larger, because of the jump in earlier versions.
 * A model with this material that was saved with the ``database`` command in an earlier version of OpenSees cannot be restored. It gives an error.
 
 
