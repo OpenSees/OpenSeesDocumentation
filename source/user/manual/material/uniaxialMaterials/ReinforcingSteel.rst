@@ -227,11 +227,17 @@ Both models change the stress :math:`\sigma'` of the curves above and use the st
 
 where :math:`s = 1 - 0.1\,\max\left(0,\; 1 - 4\,|f_b - 1|\right)` rounds the corner at :math:`f_b = 1`. The reduction starts at :math:`f_b = 1.25`, which is :math:`e \approx -0.23\,(\beta/l_{sr})^2`, for example -0.23 % for :math:`l_{sr} = 10` and :math:`\beta = 1`. With :math:`r = 1` the curve without buckling is obtained.
 
-**Dhakal and Maekawa** (``-DMBuck``), for compressive stress and :math:`e < -\varepsilon'_y`:
+**Dhakal and Maekawa** (``-DMBuck``), for :math:`e < -\varepsilon'_y`:
 
 .. math::
 
-   \sigma'_b = \phi\,\sigma', \qquad
+   \sigma'_b = \sigma' - (1 - \phi)\,\sigma'_{env}(e)\,\frac{g(\sigma')}{g(\sigma'_{env}(e))}, \qquad
+   g(s) = w\,\ln\!\left(1 + \exp\!\left(\frac{f_{ref} - s}{w}\right)\right)
+
+with :math:`f_{ref} = 0.50\,f'_y`, :math:`w = 0.25\,f'_y`, and
+
+.. math::
+
    \phi =
    \begin{cases}
    1 - \left( 1 - \dfrac{f^*}{f^*_L} \right) \dfrac{e + \varepsilon'_y}{\varepsilon^* + \varepsilon'_y}, & e \ge \varepsilon^* \\[12pt]
@@ -247,7 +253,7 @@ where :math:`\sigma'_{env}` is the backbone, and
    f^*_L &= \sigma'_{env}(\varepsilon^*), & f^* &= \min\left( -0.2\,f'_y,\; f^*_L\,\min\left( 1,\; \alpha\,(1.1 - 0.016\,\lambda) \right) \right)
    \end{aligned}
 
-For :math:`E_s = 200` GPa, :math:`\lambda` is practically equal to the parameter :math:`l_{sr}\sqrt{f_y/100}` of the paper, with :math:`f_y` in MPa. In monotonic compression the stress follows equations (2) and (3) of the paper, including the residual stress of :math:`0.2\,f_y`. For the steel in the figures, a bar with :math:`l_{sr} \le 4` loses almost no strength up to a strain of 2.5 %, and from :math:`l_{sr} = 10` on the compressive strength is about equal to the yield stress.
+For :math:`E_s = 200` GPa, :math:`\lambda` is practically equal to the parameter :math:`l_{sr}\sqrt{f_y/100}` of the paper, with :math:`f_y` in MPa. In monotonic compression (:math:`\sigma' = \sigma'_{env}(e)`), :math:`g/g = 1` so :math:`\sigma'_b = \phi\,\sigma'_{env}` reproduces equations (2) and (3) of the paper identically, including the residual stress of :math:`-0.2\,f'_y`. On unloading from buckled compression into tension, the :math:`C^\infty` softplus factor :math:`g(\sigma')` eliminates any slope kink at :math:`\sigma = 0` with realistic degraded unloading stiffness, while vanishing exponentially in full tension (:math:`\sigma' \gg f_{ref}`) so tensile branches remain undistorted. For the steel in the figures, a bar with :math:`l_{sr} \le 4` loses almost no strength up to a strain of 2.5 %, and from :math:`l_{sr} = 10` on the compressive strength is about equal to the yield stress.
 
 Both models use the backbone with the full yield plateau, also with ``-IsoHard``.
 
@@ -395,19 +401,19 @@ The updated material was further verified in a controlled four-level OpenSees st
    :header: "Benchmark Level (ReinforcingSteel)", "Runs", "Completed (Orig -> Upd)", "Elem Failures", "Mat Failures", "Paired Wall Time"
    :widths: 34, 8, 22, 13, 13, 10
 
-   L1: Fiber sections (``zeroLengthSection``), 38, 23 -> 31, 0 -> 0, 158 -> 72, -24.1 %
-   L2: Cyclic RC cantilevers (disc./step/units), 78, 32 -> 70, 362 -> 80, 464 -> 492, -31.4 %
-   L3: Cyclic multistory RC frames (2S & 4S), 28, 5 -> 14, 1330 -> 51, 7610 -> 229, -57.2 %
-   L4: Dynamic NRHA (11 suites, 2S & 4S), 67, 44 -> 67 (100 %), 149 -> 2, 645 -> 12, -34.5 %
-   **All 4 levels combined**, **211**, **104 -> 182 (86.3 %)**, **1841 -> 133 (-92.8 %)**, **8877 -> 805 (-90.9 %)**, **-38.9 %**
+   L1: Fiber sections (``zeroLengthSection``), 38, 23 -> 31, 0 -> 0, 158 -> 60, -17.3 %
+   L2: Cyclic RC cantilevers (disc./step/units), 78, 32 -> 73, 362 -> 61, 464 -> 378, -33.9 %
+   L3: Cyclic multistory RC frames (2S & 4S), 28, 5 -> 15, 1330 -> 58, 7610 -> 288, -52.0 %
+   L4: Dynamic NRHA (11 suites, 2S & 4S), 67, 44 -> 67 (100 %), 149 -> 2, 645 -> 12, -25.1 %
+   **All 4 levels combined**, **211**, **104 -> 186 (88.2 %)**, **1841 -> 121 (-93.4 %)**, **8877 -> 738 (-91.7 %)**, **-31.1 %**
 
-On the baseline cyclic RC cantilever (500 x 500 mm, H = 3.5 m, two ``forceBeamColumn`` elements, P-Delta, 19 targets to ±4 % drift), all buckling and combined configurations—including ``-GABuck`` and ``-DMBuck`` combined with ``-CMFatigue`` and ``-IsoHard``—completed 19/19 under strict ``Newton`` (with smooth sequential bar fracture and 0 element compatibility failures for the ``-GABuck`` combination, and a 63x speedup on ``-DMBuck`` + ``-CMFatigue``). Unit-system invariance across ``N-mm``, ``kN-m``, and ``kip-in`` agreed to better than :math:`6 \times 10^{-7}\%` on peak base shear, and 4.74 million internal ``SetMP()`` solver calls across 167 structural analyses converged to dimensionless residuals below :math:`5 \times 10^{-8}`.
+On the baseline cyclic RC cantilever (500 x 500 mm, H = 3.5 m, two ``forceBeamColumn`` elements, P-Delta, 19 targets to ±4 % drift), all buckling and combined configurations—including ``-GABuck`` and ``-DMBuck`` combined with ``-CMFatigue`` and ``-IsoHard``—completed 19/19 under strict ``Newton`` (with smooth sequential bar fracture and 0 element compatibility failures for both triple combinations, 0 subdivisions for ``-DMBuck`` + ``-CMFatigue`` + ``-IsoHard``, and a 71x speedup on ``-DMBuck`` + ``-CMFatigue``). Unit-system invariance across ``N-mm``, ``kN-m``, and ``kip-in`` agreed to better than :math:`6 \times 10^{-7}\%` on peak base shear, and 4.74 million internal ``SetMP()`` solver calls across 167 structural analyses converged to dimensionless residuals below :math:`5 \times 10^{-8}`.
 
-The updated material was also validated against published uniaxial and structural benchmarks, including Monti and Nuti [8]_ / Dhakal and Maekawa [4]_ (reproducing Eqs. 2–3 to machine precision and removing a 657 MPa cyclic unloading jump), Bae et al. [9]_ (:math:`l_{sr} = 4\text{--}10`), Dodd and Restrepo-Posada [2]_ (exact closure of 16 nested partial loops), Brown and Kunnath [7]_ (constant-amplitude fatigue life and variable-amplitude continuity), Kashani et al. [10]_ (coupled buckling and fatigue), and PEER Lehman and Moehle [11]_ Circular Bridge Column 415 (completing 21/21 drift targets to ±5 % with ``-DMBuck``, ``-GABuck``, and combined buckling + fatigue + isotropic hardening).
+The updated material was also validated against published uniaxial and structural benchmarks, including Monti and Nuti [8]_ / Dhakal and Maekawa [4]_ (reproducing Eqs. 2–3 to machine precision, removing a 657 MPa cyclic unloading jump, and eliminating the zero-stress unloading kink), Bae et al. [9]_ (:math:`l_{sr} = 4\text{--}10`), Dodd and Restrepo-Posada [2]_ (exact closure of 16 nested partial loops), Brown and Kunnath [7]_ (constant-amplitude fatigue life and variable-amplitude continuity), Kashani et al. [10]_ (coupled buckling and fatigue), and PEER Lehman and Moehle [11]_ Circular Bridge Column 415 (completing 21/21 drift targets to ±5 % with ``-DMBuck`` at 0 element failures, ``-GABuck``, and combined buckling + fatigue + isotropic hardening).
 
 Solver and discretization advice:
 
-* The slope of the stress-strain curve still changes sharply at the onset of buckling, at :math:`\varepsilon^*`, and where the stress changes sign after buckling with ``-DMBuck``. In addition, at severe global P-Delta peak loads (:math:`dV/du = 0`), interior integration points switching between plastic loading and elastic unloading can stall pure ``Newton`` regardless of the steel material (observed identically with ``Steel02``). Using :ref:`NewtonLineSearch <NewtonLineSearch>` or :ref:`SecantNewton <SecantNewton>` (or fallback to :ref:`KrylovNewton <KrylovNewton>`) resolves these limit-point steps cleanly.
+* The slope of the stress-strain curve still changes sharply at the onset of buckling and at :math:`\varepsilon^*` with ``-DMBuck`` (whereas unloading across :math:`\sigma = 0` from compression into tension is now :math:`C^\infty`-smooth). In addition, at severe global P-Delta peak loads (:math:`dV/du = 0`), interior integration points switching between plastic loading and elastic unloading can stall pure ``Newton`` regardless of the steel material (observed identically with ``Steel02``). Using :ref:`NewtonLineSearch <NewtonLineSearch>` or :ref:`SecantNewton <SecantNewton>` (or fallback to :ref:`KrylovNewton <KrylovNewton>`) resolves these limit-point steps cleanly.
 * In softening force-based elements (``forceBeamColumn``), overly fine integration meshes where the base integration weight is much smaller than the section depth (e.g., 7 Gauss-Lobatto points on short elements) trigger well-known softening localization [12]_. Regularized plastic-hinge integration such as ``HingeRadau`` (or ``dispBeamColumn``) avoids localization and achieved 100 % completion across all material combinations.
 
 
@@ -421,7 +427,7 @@ Notes
 #. The stress and strain of a bar in a fiber section can be recorded with the response ``stressStrain``, and the work done on the material per unit volume with ``energy``. The damage cannot be recorded.
 #. A strain that is not a finite number or is below -0.95 gives an error.
 #. ``sendSelf()`` and ``recvSelf()`` serialize a versioned 458-double state vector (``formatVersion = 1``). Parallel (MPI) channels enforce exact size and version matching; ``FileDatastore`` (``database`` / ``restore``) also supports backward-compatible restoration of legacy 207-entry (``LastRule_RS = 20``) databases saved by earlier versions of OpenSees, reconstructing :math:`f_y`, :math:`f_u`, :math:`E_s`, and :math:`\varepsilon_{ult}` from natural coordinates and printing a once-per-process diagnostic for unstored legacy fields (``Energy``, buckling crossing strain, and envelope-reversal origins).
-#. The automated test suite in ``tests/test_reinforcing_steel.py`` contains 127 tests covering uniaxial physics, consistent tangents, variable-amplitude fatigue continuity, :math:`C^1` fracture smoothing, legacy 207-entry database restoration, cyclic RC cantilevers, a 2-story cyclic RC frame, and nonlinear dynamic response-history analysis.
+#. The automated test suite in ``tests/test_reinforcing_steel.py`` contains 128 tests covering uniaxial physics, consistent tangents, :math:`C^\infty` ``-DMBuck`` zero-stress unloading continuity, variable-amplitude fatigue continuity, :math:`C^1` fracture smoothing, legacy 207-entry database restoration, cyclic RC cantilevers, a 2-story cyclic RC frame, and nonlinear dynamic response-history analysis.
 
 
 Changes from earlier versions
@@ -431,7 +437,7 @@ The material was corrected in `pull request 1940 <https://github.com/OpenSees/Op
 
 * ``-GABuck``: ``$beta`` is used. It had no effect before.
 * **Start of buckling:** the strain at which the stress is zero is recorded at each reversal from tension. Before, two measures of strain were mixed, which gave a jump of the stress in unloading from tension after compression (703 MPa in the figure above) and delayed buckling in monotonic compression.
-* ``-DMBuck``: follows equations (2) and (3) of the paper. Jumps at reversals, tension caused by the reduction, a strength above that without buckling for small ``$lsr``, and a division by zero are removed.
+* ``-DMBuck``: follows equations (2) and (3) of the paper on monotonic compression, while a :math:`C^\infty` one-sided softplus tensile-reference mapping eliminates the zero-stress unloading slope kink without distorting full-tension branches. Jumps at reversals, tensile over-strengthening from the buckling reduction, a strength above that without buckling for small ``$lsr``, and a division by zero are removed.
 * **Tangent:** the derivative of the stress for all options. It was wrong with buckling and fatigue, by up to 1887 MPa.
 * **Reversal branches:** the result does not depend on the units, and repeated sub-loops return to the branch that they left.
 * **Nested sub-loops:** 28 nested reversals are remembered instead of 8. In earlier versions the stress was wrong in deeper loops, which are common when the amplitude decreases slowly.
