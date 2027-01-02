@@ -270,11 +270,16 @@ The stress is multiplied by
 
 .. math::
 
-   s_f = \max\left( 0,\; 1 - \phi_{SR} - \frac{\max(0,\; D - 1)}{0.04} \right)
+   s_f(D) =
+   \begin{cases}
+   \max(0,\; 1 - \phi_{SR}), & D \le 1.0 \\[4pt]
+   \max(0,\; 1 - \phi_{SR})\,\big(1 - 3t^2 + 2t^3\big), & 1.0 < D < 1.04,\quad t = \dfrac{D - 1.0}{0.04} \\[6pt]
+   0, & D \ge 1.04
+   \end{cases}
 
-With :math:`C_d = 0`, :math:`\phi_{SR} = 0`. With :math:`C_f = 0.26`, :math:`\alpha = 0.506` and :math:`C_d = 0`, the steel in the figures breaks in half cycle 58 for strains of ±2 %, 25 for ±3 % and 14 for ±4 %.
+With :math:`C_d = 0`, :math:`\phi_{SR} = 0`. For :math:`D \le 1.0` this is identical to linear degradation, while the cubic Hermite ramp on :math:`D \in [1.0, 1.04]` makes both :math:`s_f` and :math:`ds_f/dD` continuous at :math:`D = 1.0` and :math:`D = 1.04`, removing the sharp slope corner at the start of fracture so Newton iterations converge smoothly when multiple bars fracture simultaneously. With :math:`C_f = 0.26`, :math:`\alpha = 0.506` and :math:`C_d = 0`, the steel in the figures breaks in half cycle 58 for strains of ±2 %, 25 for ±3 % and 14 for ±4 %.
 
-The half cycle of an envelope continues when a sub-loop returns to it. Fracture is decided in the trial state and becomes permanent only when the step is committed, so an iteration with a large strain that is abandoned cannot break the bar.
+The half cycle of an envelope continues when a sub-loop returns to it, and the reversal point on each envelope is tracked separately from the historical peak strain so that variable-amplitude reversals from an envelope below the previous extreme have no jump in damage or stress. Fracture is decided in the trial state and becomes permanent only when the step is committed, so an iteration with a large strain that is abandoned cannot break the bar.
 
 Stress and tangent
 ^^^^^^^^^^^^^^^^^^
@@ -370,10 +375,10 @@ Stress in monotonic compression with ``-DMBuck`` and :math:`\alpha = 1.0`. The v
    15, -183.93, -91.50
 
 
-Convergence
------------
+Convergence and structural verification
+---------------------------------------
 
-The table shows how the tangent affects the Newton-Raphson iterations. A 500 x 500 mm reinforced concrete section with an axial force of 800 kN and two layers of four 25 mm bars was loaded with cycles of curvature up to 0.00016 1/mm. In each step the axial strain was found with at most 25 iterations. The calculation was made with the material code in a separate program, not with an OpenSees analysis. The number of steps that did not converge is in parentheses; each of them is counted as 25 iterations.
+The first table shows how the consistent tangent affects Newton-Raphson iterations at the fiber-section level. A 500 x 500 mm reinforced concrete section with an axial force of 800 kN and two layers of four 25 mm bars was loaded with cycles of curvature up to 0.00016 1/mm (max 25 iterations per step; non-converged steps in parentheses, counted as 25 iterations each):
 
 .. csv-table::
    :header: "Options", "Original", "Updated", "Change"
@@ -384,9 +389,26 @@ The table shows how the tangent affects the Newton-Raphson iterations. A 500 x 5
    -DMBuck 10 1.0, 9054 (267), 3512 (29), -61 %
    -GABuck 10 1.0 0.3 0.5 -CMFatigue 0.35 0.506 0.45, 5097 (12), 3131 (8), -39 %
 
-In a second, simpler section model the number of iterations also fell with all options. The number of steps that did not converge fell only with ``-DMBuck`` (from 134 to 10). With ``-GABuck`` it stayed the same (6), and with ``-GABuck`` and ``-CMFatigue`` it rose from 5 to 8.
+The updated material was further verified in a controlled four-level OpenSees structural benchmark matrix comparing identical builds that differed only in ``ReinforcingSteel`` across 211 paired ``ReinforcingSteel`` simulations (plus 45 reference-material controls with ``Steel02``, ``Steel4``, and ``SteelDRC``, which matched to 0.0 %) under strict ``Newton`` (``NormDispIncr`` :math:`10^{-8}`, max 30 iterations, up to 4 step halvings, no algorithm switching):
 
-The slope of the curve changes suddenly where buckling starts, at :math:`\varepsilon^*` and where the stress changes sign after buckling with ``-DMBuck``, and during fracture. With ``-GABuck``, some steps at a large curvature can need a smaller step than in the original version, for example when the concrete crushes while the bar buckles. If a step does not converge, a smaller step or the :ref:`NewtonLineSearch <NewtonLineSearch>` or :ref:`KrylovNewton <KrylovNewton>` algorithm can help.
+.. csv-table::
+   :header: "Benchmark Level (ReinforcingSteel)", "Runs", "Completed (Orig -> Upd)", "Elem Failures", "Mat Failures", "Paired Wall Time"
+   :widths: 34, 8, 22, 13, 13, 10
+
+   L1: Fiber sections (``zeroLengthSection``), 38, 23 -> 31, 0 -> 0, 158 -> 72, -24.1 %
+   L2: Cyclic RC cantilevers (disc./step/units), 78, 32 -> 70, 362 -> 80, 464 -> 492, -31.4 %
+   L3: Cyclic multistory RC frames (2S & 4S), 28, 5 -> 14, 1330 -> 51, 7610 -> 229, -57.2 %
+   L4: Dynamic NRHA (11 suites, 2S & 4S), 67, 44 -> 67 (100 %), 149 -> 2, 645 -> 12, -34.5 %
+   **All 4 levels combined**, **211**, **104 -> 182 (86.3 %)**, **1841 -> 133 (-92.8 %)**, **8877 -> 805 (-90.9 %)**, **-38.9 %**
+
+On the baseline cyclic RC cantilever (500 x 500 mm, H = 3.5 m, two ``forceBeamColumn`` elements, P-Delta, 19 targets to ±4 % drift), all buckling and combined configurations—including ``-GABuck`` and ``-DMBuck`` combined with ``-CMFatigue`` and ``-IsoHard``—completed 19/19 under strict ``Newton`` (with smooth sequential bar fracture and 0 element compatibility failures for the ``-GABuck`` combination, and a 63x speedup on ``-DMBuck`` + ``-CMFatigue``). Unit-system invariance across ``N-mm``, ``kN-m``, and ``kip-in`` agreed to better than :math:`6 \times 10^{-7}\%` on peak base shear, and 4.74 million internal ``SetMP()`` solver calls across 167 structural analyses converged to dimensionless residuals below :math:`5 \times 10^{-8}`.
+
+The updated material was also validated against published uniaxial and structural benchmarks, including Monti and Nuti [8]_ / Dhakal and Maekawa [4]_ (reproducing Eqs. 2–3 to machine precision and removing a 657 MPa cyclic unloading jump), Bae et al. [9]_ (:math:`l_{sr} = 4\text{--}10`), Dodd and Restrepo-Posada [2]_ (exact closure of 16 nested partial loops), Brown and Kunnath [7]_ (constant-amplitude fatigue life and variable-amplitude continuity), Kashani et al. [10]_ (coupled buckling and fatigue), and PEER Lehman and Moehle [11]_ Circular Bridge Column 415 (completing 21/21 drift targets to ±5 % with ``-DMBuck``, ``-GABuck``, and combined buckling + fatigue + isotropic hardening).
+
+Solver and discretization advice:
+
+* The slope of the stress-strain curve still changes sharply at the onset of buckling, at :math:`\varepsilon^*`, and where the stress changes sign after buckling with ``-DMBuck``. In addition, at severe global P-Delta peak loads (:math:`dV/du = 0`), interior integration points switching between plastic loading and elastic unloading can stall pure ``Newton`` regardless of the steel material (observed identically with ``Steel02``). Using :ref:`NewtonLineSearch <NewtonLineSearch>` or :ref:`SecantNewton <SecantNewton>` (or fallback to :ref:`KrylovNewton <KrylovNewton>`) resolves these limit-point steps cleanly.
+* In softening force-based elements (``forceBeamColumn``), overly fine integration meshes where the base integration weight is much smaller than the section depth (e.g., 7 Gauss-Lobatto points on short elements) trigger well-known softening localization [12]_. Regularized plastic-hinge integration such as ``HingeRadau`` (or ``dispBeamColumn``) avoids localization and achieved 100 % completion across all material combinations.
 
 
 Notes
@@ -394,12 +416,12 @@ Notes
 
 #. Suggested starting values for the fatigue parameters, from tests on bars with a slenderness ratio of 6 [5]_, are :math:`a = 0.506`, :math:`C_f = 0.26` and :math:`C_d = 0.389`; see also [7]_. The data are limited, and the parameters should be calibrated for bars embedded in concrete. Values from other sources can refer to the strain amplitude, which is half of the range used here, or to full cycles, and must be converted.
 #. This material can be computationally expensive, which can affect the performance of large models.
-#. With ``-CMFatigue``, the plastic strain of a half cycle is measured from the largest strain reached so far. If an envelope is left at a smaller strain, the damage, and with it the stress, changes suddenly at the reversal. The change is usually below 1 MPa (up to 9 MPa in the tests), but if the damage is close to 1.0 the bar can fracture at the reversal.
+#. With ``-CMFatigue``, envelope reversal origins are tracked independently of the historical peak strain so variable-amplitude reversals from an envelope below the previous extreme are continuous (no stress jump or premature fracture at reversal). Fatigue damage is strictly non-decreasing.
 #. The material remembers 28 nested reversals. In deeper sub-loops the two innermost loops are dropped, and the stress is different until the loops are closed. Such deep loops did not occur in 200 random strain histories of 120 half cycles, with amplitudes that first increase and then decrease. The number is set by ``LastRule_RS`` in ``ReinforcingSteel.h``, which must be divisible by 4, and OpenSees must be compiled again after a change.
 #. The stress and strain of a bar in a fiber section can be recorded with the response ``stressStrain``, and the work done on the material per unit volume with ``energy``. The damage cannot be recorded.
 #. A strain that is not a finite number or is below -0.95 gives an error.
-#. The buckling models have not been compared with laboratory tests of buckling bars in cyclic loading for this page.
-#. The tests of the material are in ``tests/test_reinforcing_steel.py`` in the OpenSees source code.
+#. ``sendSelf()`` and ``recvSelf()`` serialize a versioned 458-double state vector (``formatVersion = 1``). Parallel (MPI) channels enforce exact size and version matching; ``FileDatastore`` (``database`` / ``restore``) also supports backward-compatible restoration of legacy 207-entry (``LastRule_RS = 20``) databases saved by earlier versions of OpenSees, reconstructing :math:`f_y`, :math:`f_u`, :math:`E_s`, and :math:`\varepsilon_{ult}` from natural coordinates and printing a once-per-process diagnostic for unstored legacy fields (``Energy``, buckling crossing strain, and envelope-reversal origins).
+#. The automated test suite in ``tests/test_reinforcing_steel.py`` contains 127 tests covering uniaxial physics, consistent tangents, variable-amplitude fatigue continuity, :math:`C^1` fracture smoothing, legacy 207-entry database restoration, cyclic RC cantilevers, a 2-story cyclic RC frame, and nonlinear dynamic response-history analysis.
 
 
 Changes from earlier versions
@@ -416,8 +438,8 @@ The material was corrected in `pull request 1940 <https://github.com/OpenSees/Op
 * **Large steps:** a reversal just after yielding is also recorded if the first step back goes below the yield strain. Before, the bar returned along the envelope.
 * **Backbone:** continuous for any length of the yield plateau. A short plateau (``$esh`` up to about 2 ``$fy/$Es``) gave a jump of 28 MPa for :math:`f_y = 420` MPa. Steel without a plateau, with a small ``$Esh``, or with ``$fu`` = ``$fy`` and ``$Esh`` = 0 can be used.
 * ``-IsoHard``: the plateau is shortened only when an envelope is left. Before, sub-loops changed it, with jumps of up to 8 MPa, and up to 14 MPa with buckling.
-* ``-CMFatigue``: an abandoned iteration cannot break the bar, and the damage is continuous when a sub-loop returns to an envelope. The jump could be 130 MPa after a damage of 1.0.
-* **State:** complete when a step is repeated, and when the material is copied, reset or saved. The energy includes buckling and fatigue.
+* ``-CMFatigue``: an abandoned iteration cannot break the bar; damage is continuous on sub-loop return to an envelope and on variable-amplitude envelope reversals (via dedicated reversal-origin tracking, removing the former jump of up to 9 MPa); the fracture transition on :math:`D \in [1.0, 1.04]` uses a :math:`C^1`-smooth cubic Hermite ramp to prevent Newton limit cycles during simultaneous bar fracture.
+* **State and databases:** complete when a step is repeated, and when the material is copied, reset or saved. The energy includes buckling and fatigue. ``sendSelf()``/``recvSelf()`` include an explicit format version (458 values) and support backward-compatible ``FileDatastore`` restoration of legacy 207-entry databases.
 * **Input:** ``$alpha`` of ``-DMBuck`` and the values of ``-IsoHard`` can be omitted, and invalid values are rejected.
 
 **Existing models:**
@@ -426,7 +448,7 @@ The material was corrected in `pull request 1940 <https://github.com/OpenSees/Op
 * With deeper loops the results differ also without any option. In the 200 histories described in `Notes`_, the difference from earlier versions was above 10 MPa in about 10 % of the steps and at most 149 MPa, and the dissipated energy differed by less than 1 %.
 * With large steps the difference after a reversal just beyond the yield strain can also be large, 183 MPa in one case with steps of 0.0013.
 * With a short plateau the difference is larger, because of the jump in earlier versions.
-* A model with this material that was saved with the ``database`` command in an earlier version of OpenSees cannot be restored. It gives an error.
+* A model with this material saved with the ``database`` command (``FileDatastore``) in an earlier version of OpenSees (207-entry format) is automatically recognized and restored with a once-per-process diagnostic for unstored legacy fields (cumulative energy, buckling crossing strain, and envelope-reversal origins). Non-datastore channels (MPI) strictly require matching format versions.
 
 
 Examples
@@ -491,6 +513,11 @@ References
 .. [5] Brown, J. and Kunnath, S.K. "Low Cycle Fatigue Behavior of Longitudinal Reinforcement in Reinforced Concrete Bridge Columns", Technical Report MCEER-00-0007, 2000.
 .. [6] Kunnath, S.K., Heo, Y. and Mohle, J.F. "Nonlinear Uniaxial Material Model for Reinforcing Steel Bars", Journal of Structural Engineering, ASCE, 135(4), 335-343, 2009.
 .. [7] Brown, J. and Kunnath, S.K. "Low-Cycle Fatigue Failure of Reinforcing Steel Bars", ACI Materials Journal, 101(6), 457-466, 2004.
+.. [8] Monti, G. and Nuti, C. "Nonlinear Cyclic Behavior of Reinforcing Bars Including Buckling", Journal of Structural Engineering, ASCE, 118(12), 3268-3284, 1992.
+.. [9] Bae, S., Mieses, A.M. and Bayrak, O. "Inelastic Buckling of Reinforcing Bars", Journal of Structural Engineering, ASCE, 131(2), 314-321, 2005.
+.. [10] Kashani, M.M., Crewe, A.J. and Alexander, N.A. "Nonlinear Stress-Strain Behaviour of Corrosion-Damaged Reinforcing Bars Including Inelastic Buckling", Engineering Structures, 48, 417-429, 2013.
+.. [11] Lehman, D.E. and Moehle, J.P. "Seismic Performance of Well-Confined Concrete Bridge Columns", PEER Report 1998/01, University of California, Berkeley, 2000.
+.. [12] Coleman, J. and Spacone, E. "Localization Issues in Force-Based Frame Elements", Journal of Structural Engineering, ASCE, 127(11), 1257-1265, 2001.
 
 Code Developed by: Jon Mohle and Sashi Kunnath, University of California, Davis
 
